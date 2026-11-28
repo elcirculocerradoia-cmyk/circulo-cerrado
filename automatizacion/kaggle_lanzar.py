@@ -106,10 +106,31 @@ PORTADAS_PRUEBA = {
 }
 
 
+# Escenas de prueba con el estilo de las referencias del 28/11 (pruebas/referencias/estilo-28-11/).
+PERSONAJES_PRUEBA = {
+    "tu": "the main character: short solid black hair",
+    "jefe": "an older man: solid black hair combed back, thick black mustache, black suit with white shirt and tie",
+    "escolta": "a bodyguard: bald, black sunglasses, black suit with white shirt and tie",
+}
+ESCENAS_PRUEBA = [
+    ("tu", "standing on a street corner at dusk next to a closed shop, looking down at a glowing smartphone in his hands, police cars with flashing lights far behind"),
+    ("", "a kitchen table under a hanging lamp at night, a stack of banknotes and a pile of small plastic bags on the table"),
+    ("", "a two storey suburban house at night, warm yellow light in the windows, dark blue starry sky"),
+    ("tu", "seen from behind, the back of his big round head in the foreground on the right, looking at a gas station at orange pink sunset"),
+    ("jefe,escolta", "the boss standing in front of an elegant building at night, a bodyguard behind him, warm shop lights"),
+    ("tu", "seen from behind, the back of his big round head in the foreground on the left, holding a phone, a military truck driving down a foggy street at night"),
+    ("tu", "close medium shot looking to the side on an empty street at night, street lamps, a stray dog crossing the road"),
+    ("tu", "seen from above the shoulder, holding a glowing smartphone, a police car parked across a dark wet street"),
+    ("tu", "sitting alone on the edge of a bed in a dark bedroom, blue moonlight from the window, staring at the floor"),
+    ("", "a long dark motel corridor at night with one flickering ceiling light and closed doors"),
+    ("tu,jefe", "the boss and the main character sitting face to face at a small table in an empty diner at night, warm lamp light"),
+    ("tu", "close medium shot at a kitchen table at dawn, a cup of coffee, a sleeping child's drawing on the fridge behind"),
+]
+
+
 def prueba(solo_portadas=False):
     sys.path.insert(0, str(AQUI))
     from estilo import prompt_de, trabajos_portada
-    from pintor_cf import PERSONAJES_PRUEBA, ESCENAS_PRUEBA
     trabajos = [] if solo_portadas else [
         [f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1024, 576]
         for i, (quien, d) in enumerate(ESCENAS_PRUEBA, 1)]

@@ -44,8 +44,10 @@ escenas**.
 - **`parrafo`**: número de párrafo (1, 2, 3…), que solo sube. Un párrafo = un momento de la
   historia, de **8 a 25 escenas**. La voz se graba por párrafos, así que un párrafo no debe
   cortarse a mitad de frase.
-- **`imagen`** (**en inglés**, máximo 35 palabras): qué se ve. Encuadre, sitio, luz, lo que hace
-  el personaje y su expresión. **La imagen se recorta por arriba y por abajo** para que quede
+- **`imagen`** (**en inglés**, máximo 35 palabras): qué se ve. Encuadre, sitio, **la hora y la
+  luz** (casi siempre de noche o al atardecer: cielo azul marino, atardecer naranja, farolas,
+  ventanas amarillas, una lámpara colgando, luces de policía), lo que hace el personaje y su
+  expresión. **La imagen se recorta por arriba y por abajo** para que quede
   apaisada: pon lo importante en el centro y evita «de cuerpo entero de la cabeza a los pies». Concreto y fácil de dibujar. **No describas al personaje aquí**
   (eso va en `personajes`); di solo qué hace. Nada de texto, letreros, logos ni marcas en la
   imagen. Ni sangre ni nada gráfico. Armas, como mucho al fondo o colgadas, nunca apuntando ni en
@@ -59,18 +61,25 @@ escenas**.
   un objeto). Máximo dos personajes por imagen: más se dibujan mal.
 - **`personajes`** (en inglés, máximo 30 palabras cada uno): cómo es cada personaje que se repite.
   El protagonista **siempre** con la clave `tu`. **Ojo al estilo del canal: todos los personajes
-  son iguales**: cabeza perfectamente redonda gris-beige sin nariz, ojos de puntito, cuerpo de palo
-  negro. Eso ya lo pone el programa: **no lo describas**. A cada uno se le reconoce **solo por el
-  pelo y un rasgo**: pelo negro corto, calvo, canoso peinado hacia atrás, bigote, barba, gafas de
-  sol, gorra, casco… Rasgos que **no cambian** en toda la historia y que se distingan entre
+  son iguales**: cabeza redonda grande gris-beige sin nariz, ojos de puntito, cejas negras gruesas
+  y cuerpo de silueta negra. Eso ya lo pone el programa: **no lo describas**. A cada uno se le
+  reconoce **solo por el pelo y un rasgo**: el pelo es una mancha negra lisa («short solid black
+  hair», «solid black hair combed back») o nada («bald»), y un rasgo: bigote negro grueso, gafas
+  de sol negras, gorra, casco, traje negro con camisa blanca y corbata… Rasgos que **no cambian** en toda la historia y que se distingan entre
   personajes. Nada de colores de piel. Si el trabajo tiene algo típico en la cabeza (casco, gorra
   de policía, boina), puede ser su rasgo. El uniforme o el equipo de cada escena (chaleco, traje
   de buzo, mono naranja) se dice en `imagen`.
 - **Poses sobrias y escenas sencillas**: los personajes están quietos o se mueven con calma
   (de pie, sentados, mirando, andando despacio). Nada de poses exageradas, saltos, carreras
   dramáticas ni gestos de dibujos animados. Pocos objetos por escena: solo los que cuentan algo.
-- **Varía los planos**: generales del sitio, medios, primeros planos de la cara, detalles de
-  objetos (las botas, el casco, la taquilla, la pantalla del móvil, la nevera vacía de casa).
+- **Varía los planos, como en una serie de dibujos**:
+  - **Plano medio cerrado** del personaje mirando a cámara, con el sitio detrás (el más común).
+  - **Por encima del hombro** (una de cada cuatro o cinco escenas): el personaje de espaldas o de
+    perfil en primer plano a un lado del cuadro, mirando lo que pasa al fondo. Escríbelo así:
+    «seen from behind, the back of his big round head in the foreground on the left, looking at…».
+  - **Planos del sitio sin nadie**: la casa de noche con las ventanas encendidas, la mesa de la
+    cocina bajo la lámpara, la gasolinera al atardecer, la calle vacía con farolas.
+  - **Detalles de objetos** (las botas, el casco, la taquilla, la pantalla del móvil, la nevera vacía de casa).
   Que no salgan diez caras seguidas.
 
 **Largo total: entre 1.700 y 2.100 palabras** sumando todos los `texto` (la voz va a unas 2,3

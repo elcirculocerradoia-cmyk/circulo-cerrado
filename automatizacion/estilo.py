@@ -16,45 +16,43 @@ que se pide una composición ancha con lo importante en la franja del medio.
 FLUX entiende mejor el inglés, así que las descripciones van en inglés.
 """
 
-# Ilustración 2D tipo cómic oscuro, trazo negro grueso, fondos 2D reconocibles con contorno
-# negro, paleta apagada y una sola luz dramática. Nada de texto: FLUX tiende a escribir letras.
-# 28/11: en el vídeo del 27 se colaron imágenes FOTORREALISTAS (sobre todo paisajes y objetos):
-# por eso lo de «no es una foto» va AL PRINCIPIO (CLIP solo lee las primeras ~75 palabras).
+# 28/11 (noche): Rubén pasó 10 capturas de referencia (pruebas/referencias/estilo-28-11/) y
+# quiere que las imágenes se parezcan MUCHÍSIMO a ellas: dibujo animado 2D de serie para adultos,
+# líneas negras limpias, colores planos con sombreado suave, mucha luz de ambiente (noche azul
+# marino, atardecer naranja-rosa, ventanas y lámparas amarillas que brillan) y el fondo un poco
+# desenfocado. Nada de texto: FLUX tiende a escribir letras.
 BASE = (
-    "2D hand-drawn dark comic illustration, NOT a photograph, not photorealistic, no 3D render, "
-    "thick black ink outlines on every object, flat cel shading, "
-    "adult animation frame for a serious documentary story, "
-    "recognizable well-built 2D environment drawn with defined black lines, clean and not cluttered, "
-    "muted earthy greyish or dull blue-green palette, dramatic single light source such as a ceiling "
-    "lamp, a bathroom light or street lamps, simple soft shadows, "
-    "not cute, not childish, no bright saturated colors, "
+    "2D adult animated TV series frame, clean bold black outlines, flat colors with soft cel shading "
+    "and smooth gradient lighting, cinematic mood: deep navy blue night or orange pink dusk sky, warm "
+    "yellow glowing windows and lamps, soft light glow, slightly blurred background for depth, "
+    "not a photograph, not 3D, "
     "no text, no letters, no words, no watermark"
 )
 
-# 26/11: el estilo PERFECTO para Rubén es la imagen 01 de la 1.ª tanda de Kaggle
-# (pruebas/referencias/estilo-perfecto-kaggle-01-original.jpg). Poses sobrias, nada «goofy».
-# 28/11 (instrucciones nuevas de Rubén): stick-figure expresivo, cuerpos delgados negros,
-# cabezas redondas, expresiones claras (cejas marcadas, sudor, ojeras, seriedad, tensión).
-# NO escribir «no clothes» (Cloudflare lo rechazaba). Plano medio: si no, salen cabezas gigantes.
+# Los muñecos de las referencias: cabeza redonda GRANDE (tan ancha como los hombros) con borde
+# negro grueso, cara lisa gris-beige con sombra suave, el pelo como una sola mancha negra
+# brillante encima, sin nariz ni orejas, ojos de puntito, cejas negras gruesas inclinadas
+# (serio, enfadado), boca de una raya corta. El cuerpo: una silueta negra lisa y estrecha, brazos
+# largos finos y manos negras como manoplas. Planos medios cerrados: la cabeza grande en el cuadro.
+# NO escribir «no clothes» (Cloudflare lo rechazaba). Poses sobrias, nada «goofy».
 PERSONAS = (
-    "expressive stick figure characters: perfectly round head with a thick black outline and flat "
-    "grey-beige skin, no nose, no ears, small solid black dot eyes, thick marked eyebrows, "
-    "a simple line mouth, clear direct adult expression such as tension, seriousness, sweat drops "
-    "or dark circles under the eyes; thin solid black stick body, thin black stick arms and legs, "
-    "black hands; calm restrained pose, subtle natural body language, no exaggerated or dynamic poses; "
-    "medium shot from the waist up or full body, the black stick body clearly visible, "
-    "subject in the middle"
+    "minimalist stickman: a big perfectly round head as wide as the shoulders with a thick black "
+    "outline, smooth light grey-beige face with soft shading, any hair is one solid glossy black "
+    "shape on top of the head, no nose, no ears, two small solid black dot eyes, thick angled black "
+    "eyebrows, short straight line mouth, serious stern expression; the body is a narrow flat solid "
+    "black silhouette with long thin black arms and black mitten hands; calm still pose; close "
+    "medium shot, the big head large in the frame"
 )
 
-# Cuando no sale nadie (un paisaje, un objeto). Sin esto FLUX se inventa un muñeco, y sin
-# insistir en el dibujo le salen FOTOS (28/11).
+# Cuando no sale nadie (un sitio, un objeto): plano del lugar, como la casa de noche o la mesa
+# con la lámpara de las referencias. Sin esto FLUX se inventa un muñeco o hace FOTOS.
 SIN_PERSONAS = (
-    "wide establishing shot drawn in the same 2D comic style with black outlines, "
-    "no people, no characters, no faces, empty scene, the object or place in the middle"
+    "establishing shot of the place drawn in the same 2D animated style, no people, no characters, "
+    "the object or place in the middle"
 )
 
 # Lo primero que lee FLUX en cada imagen (CLIP solo mira el principio).
-AVISO = "2D hand-drawn dark comic illustration with thick black ink outlines, not a photo"
+AVISO = "2D adult animated cartoon frame with clean black outlines, not a photo"
 
 ESTILO = f"{BASE}, {PERSONAS}"      # se mantiene por compatibilidad
 
@@ -116,6 +114,7 @@ def prompt_de(descripcion: str, personajes: dict | None = None, quienes=None,
     quienes = [q for q in (quienes or []) if (personajes or {}).get(q)]
     aviso = [AVISO] if estilo is None else []      # la portada (fondo blanco) va sin él
     if estilo is None:
-        estilo = f"{BASE}, {PERSONAS}" if quienes else f"{BASE}, {SIN_PERSONAS}"
+        # El muñeco va antes que el fondo: si FLUX corta el texto por largo, que corte el fondo.
+        estilo = f"{PERSONAS}, {BASE}" if quienes else f"{SIN_PERSONAS}, {BASE}"
     partes = (aviso + [descripcion.strip()] + [personajes[q] for q in quienes] + [estilo])
     return ". ".join(p.rstrip(". ") for p in partes) + "."
