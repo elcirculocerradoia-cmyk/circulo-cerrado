@@ -105,8 +105,9 @@ def comprobar(carpeta: Path) -> list[str]:
         fallos.append(f"resumen.json: el título tiene {len(titulo)} caracteres (máximo 90).")
     if not (r.get("descripcion") or "").strip():
         fallos.append("resumen.json: falta 'descripcion'.")
-    elif "ficción" not in r["descripcion"]:
-        fallos.append("resumen.json: la descripción tiene que llevar la línea «Historia de ficción…».")
+    elif "recreación" not in r["descripcion"]:
+        fallos.append("resumen.json: la descripción tiene que llevar la línea «Basado en cómo es este "
+                      "trabajo de verdad. El protagonista es una recreación.».")
     tags = [h if h.startswith("#") else f"#{h}" for h in (r.get("hashtags") or [])]
     if not (3 <= len(tags) <= 5):
         fallos.append(f"resumen.json: {len(tags)} hashtags; tienen que ser de 3 a 5.")

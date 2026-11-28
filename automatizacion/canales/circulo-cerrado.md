@@ -3,99 +3,128 @@
 ## De qué va el canal
 
 - **Nombre:** Círculo Cerrado.
-- **De una frase:** historias inmersivas de 10-15 minutos, contadas de **tú**, en las que una
-  persona normal entra en el mundo oculto del lujo, el dinero y la élite creyendo que va a hacerse
-  rica o a vivir algo exclusivo… y descubre poco a poco que ha caído en una trampa de gente
-  intocable.
-- **Por qué funciona:** nadie hace thriller de élite y dinero en formato POV (todo el mundo hace
-  cárceles o terror). Mezcla **ambición** (dinero fácil, lujo) con **paranoia creciente**. Y habla
-  de finanzas, arte, negocios y lujo sin sangre: los anuncios pagan mejor.
-- **Son historias inventadas.** Ningún nombre real de persona, empresa, banco, club o marca.
-  Personajes y sitios con nombres inventados o sin nombre («el magnate», «la mansión de la
-  colina»).
+- **De una frase (28/11, cambio de Rubén):** **cómo es de verdad ser…** un Navy SEAL, un mafioso,
+  un agente SWAT, un legionario, un controlador aéreo… Vídeos de 12-15 minutos, contados de **tú**,
+  sobre **trabajos y mundos REALES de los que la gente sabe poco** y le dan curiosidad.
+- **Qué se cuenta:** la vida entera, no solo el trabajo: cómo entras, la selección, el
+  entrenamiento, el trabajo de verdad, un día normal, el dinero, la vida en casa (la pareja, los
+  hijos, los amigos, lo que no puedes contar) y **los problemas que ese trabajo te trae en cada
+  parte de tu vida** (el cuerpo, el sueño, la cabeza, la familia, el dinero, la ley).
+- **Por qué funciona:** curiosidad pura («¿cómo será eso por dentro?») y detalles que casi nadie
+  conoce. El que mira tiene que aprender algo nuevo cada minuto.
+- **Es real, pero el «tú» es una recreación.** El trabajo, la selección, las rutinas, los sueldos y
+  los problemas son **como son de verdad**. El protagonista es una persona inventada que junta lo
+  típico de ese trabajo. **Nunca nombres a personas reales** ni cuentes como ciertos sucesos
+  concretos que no puedas asegurar. Sí se pueden nombrar las unidades, cuerpos y organizaciones
+  (Navy SEAL, SWAT, la Legión, la Cosa Nostra), siempre en general.
 
-## La fórmula de cada vídeo: una ESCALERA
+## El gancho: los primeros segundos
 
-Como el vídeo de referencia del canal («cómo se siente ser cada rango de…»): el que mira **vive
-el proceso desde dentro, de tú, subiendo escalón a escalón**. Cada nivel da más dinero, más
-poder y más riesgo, y cada nivel cuesta algo más. Siempre dentro del mundo del canal: el dinero,
-el lujo y la élite, y lo que hay debajo.
+Es lo más importante del vídeo. Si los primeros 15 segundos no enganchan, el resto no existe.
 
-1. **Segundo 1: en plena acción.** Nada de saludos ni de «hoy te voy a contar». La primera frase
-   ya te mete dentro: «Nivel uno. Te pagan cuarenta euros por llevar un sobre que no puedes abrir.»
-2. **De 6 a 8 niveles numerados**, cada uno de ~1,5-2 minutos, que suben de escala. En cada uno:
-   - **qué haces** (la rutina mecánica, los horarios, los objetos de verdad: el móvil de prepago,
-     el traje, la llave de la caja, la agenda),
-   - **cuánto ganas** (cifras concretas: «cuatrocientos euros al mes», «doce mil por noche»),
-   - **quién está por encima** y quién por debajo,
-   - **lo que te cuesta**: cansancio, paranoia, frialdad, la familia que deja de llamarte, el
-     amigo al que ya no puedes contarle nada.
-3. **Contrastes brutales** entre lo cotidiano y lo extremo: «Por la mañana llevas a tu hija al
-   colegio. Por la noche firmas papeles que mueven cuarenta millones.»
-4. **El último nivel** es la cima… y ahí se ve el precio real de haber llegado.
-5. **Cierre reflexivo y circular:** el final conecta con el principio (vuelve el sobre del nivel
-   uno, el chaval que ahora empieza donde empezaste tú…). La última frase se queda en la cabeza.
-6. **Una pregunta al que mira**, que se conteste en pocas palabras: «¿Hasta qué nivel llegarías tú?».
+- **La primera frase ya dice de qué va el vídeo y te mete dentro.** Nada de saludos, nada de
+  «hoy te cuento», nada de «en este vídeo», nada de introducción. Directo al tema.
+- **Las tres o cuatro primeras escenas** (unos 15-20 segundos) son el momento más fuerte, más raro
+  o más sorprendente de ese trabajo, de tú y en presente, o un dato que nadie se espera:
+  - «Eres Navy SEAL. Llevas cinco días casi sin dormir y te quedan dos.»
+  - «Eres agente SWAT. Son las cinco de la mañana y estás delante de una puerta que no conoces.»
+  - «Entras en la mafia y lo primero que aprendes es que nunca vas a poder salir.»
+- Justo después, **una o dos frases que prometan lo que viene** sin hablar del vídeo: «Lo que
+  nadie te cuenta es lo que pasa cuando vuelves a casa.»
 
-## Ejemplos de escaleras (para ver la idea; no los copies tal cual)
+## Cómo va el resto
 
-- **Cada nivel del servicio de un multimillonario:** del que friega los platos del yate al que
-  sabe dónde están todas las cuentas.
-- **Cada rango de un club privado de inversión** donde nadie pierde nunca… hasta que te piden un favor.
-- **Cada escalón de un casino clandestino de lujo:** de aparcacoches a quien decide quién no sale.
-- **Cada nivel de un testaferro:** de firmar un papel por cien euros a tener cuarenta empresas a
-  tu nombre que no conoces.
-- **Cada nivel de una herencia envenenada**, de una subasta privada, de una isla sin cobertura…
+De **6 a 8 bloques**, de ~1,5-2 minutos cada uno, en orden de vida. Se pueden anunciar con una
+frase corta («Primero, tienes que entrar.», «Ahora, tu casa.») para que el que mira sepa dónde está:
 
-**Elige tú la escalera del día**, que no esté ya en el historial, y **varía el mundo**: no dos
-días seguidos del mismo (arte, finanzas, herencias, hoteles, yates, clubs, inmobiliarias, coches
-de lujo, vinos, joyas, casinos privados, fundaciones benéficas…).
+1. **Cómo entras:** requisitos, quién lo intenta, cuántos lo consiguen, la selección.
+2. **El entrenamiento o los primeros días:** lo duro, lo raro, lo que te cambia.
+3. **El trabajo de verdad:** qué haces, los horarios, las herramientas, la jerga, quién te manda.
+4. **Un día (o una noche, o una misión) normal**, de principio a fin.
+5. **El dinero:** cuánto se gana de verdad, y lo que no se ve en el sueldo.
+6. **La vida en casa:** la pareja, los hijos, los amigos, lo que no puedes contar, las fiestas
+   que te pierdes, el móvil que no apagas nunca.
+7. **Lo que te cuesta:** el cuerpo (lesiones, sueño), la cabeza (estrés, paranoia, no poder
+   desconectar), la familia, el riesgo legal o físico.
+8. **Cómo termina:** la retirada, lo que queda, en qué te has convertido.
+
+Y siempre:
+
+- **Datos concretos y verdaderos** en cada bloque: cifras, horarios, nombres de las pruebas, la
+  jerga. Escritos con letras. Si una cifra cambia según el país o la época, dilo («en Estados
+  Unidos», «hoy en día») o redondea («unos», «más o menos»). **No inventes estadísticas, frases
+  de nadie ni sucesos concretos**: si no estás seguro de un dato, no lo pongas.
+- **Contrastes brutales** entre lo cotidiano y lo extremo: «Por la mañana llevas a tu hija al
+  colegio. Por la noche entras por una ventana con un chaleco de doce kilos.»
+- **Cierre circular:** el final conecta con el principio y la última frase se queda en la cabeza.
+- **Una pregunta al que mira**, que se conteste en pocas palabras: «¿Tú aguantarías la selección?».
+
+## Ideas de temas (para ver la idea; elige tú cada día)
+
+- **Militares y policías:** Navy SEAL, SWAT, la Legión, francotirador, desactivador de bombas,
+  piloto de caza, submarinista militar, guardaespaldas de un presidente, agente encubierto,
+  guardia de una cárcel de máxima seguridad.
+- **Crimen organizado** (siempre como la trampa que es): mafioso, contable de un cártel, testigo
+  protegido que vive con otra identidad, preso en una cárcel de máxima seguridad.
+- **Oficios extremos:** plataforma petrolífera en alta mar, pescador de cangrejo en Alaska,
+  minero, limpiador de escenas del crimen, controlador aéreo, trabajador en la Antártida,
+  astronauta, médico de urgencias de noche, bombero forestal.
+- **Mundos cerrados:** guardaespaldas de un multimillonario, mayordomo de una familia rica,
+  crupier de un casino, piloto de jet privado, monje de clausura.
+
+**Que no esté ya en el historial**, y **varía el mundo**: no dos días seguidos del mismo
+(militar, policía, crimen, mar, medicina, aire, élite…).
 
 ## El tono
 
-- **De tú, en presente, español de España.** «Abres la puerta. Huele a cuero y a dinero.»
-- **Crudo, directo, frío y observacional**, con **ironía amarga**. Nada de moralina ni de
-  emoción fácil: cuenta lo que pasa y deja que pese.
+- **De tú, en presente, español de España.** «Te despiertas a las cuatro. No suena el
+  despertador: ya estabas despierto.»
+- **Crudo, directo, frío y observacional**, con **ironía amarga**. Ni héroes ni villanos de
+  película: cuenta lo que pasa y deja que pese. Nada de moralina.
 - **Voz grave y pausada**, como contándote un secreto. Frases cortas. Pausas.
 - **Pocas comas.** En la voz una coma es una pausa: pon solo las que haría alguien contándolo.
 - **Números concretos** y **escritos con letras** para que la voz los lea bien.
-- **Tensión sin violencia.** El miedo sale de lo que intuyes, del poder de esa gente y de las
-  consecuencias. No de sangre ni de golpes.
+- **Tensión sin gore.** El miedo y la dureza salen de la rutina, el cansancio, el riesgo y las
+  consecuencias. No de sangre ni de muertes descritas.
 
 ## Lo que no quiero
 
 Si la historia del día roza cualquiera de estos puntos, **cámbiala** en vez de intentar contarla
 con cuidado.
 
-- **Nada gráfico.** Ni sangre, ni torturas, ni muertes descritas, ni armas en primer plano. Una
-  amenaza se insinúa; no se enseña.
-- **Que el crimen no parezca bueno.** El blanqueo, el fraude o la estafa salen como una trampa que
-  te destroza, nunca como un plan que imitar. **Nunca cómo se hace de verdad**: ni pasos, ni
-  trucos, ni métodos reales de blanqueo, fraude, evasión o falsificación.
+- **Nada gráfico.** Ni sangre, ni torturas, ni muertes descritas, ni armas en primer plano. El
+  combate o la violencia se cuentan por lo que te dejan (el silencio, las manos que tiemblan, el
+  informe), no se enseñan.
+- **Que el crimen no parezca bueno.** La mafia, el narco o el fraude salen como la trampa que te
+  destroza, nunca como algo que imitar. **Nunca cómo se hace de verdad**: ni pasos, ni trucos, ni
+  métodos reales de tráfico, blanqueo, fabricación de drogas o armas, fraude o falsificación.
+- **Nada que sirva para hacer daño:** ni tácticas reales para atacar o burlar a la policía, ni
+  cómo fabricar o usar armas o explosivos. El desactivador de bombas cuenta su vida, no la técnica.
 - **Nada sexual** ni explícito. Tampoco trata de personas, menores o explotación: «lo que se
   reparten en la subasta» puede ser información, favores, votos, secretos, poder… nunca personas.
-- **Ninguna persona, empresa, banco o marca real.** Ni acusaciones contra nadie que exista.
+- **Ninguna persona real** (ni famosos, ni criminales conocidos, ni víctimas), ni empresas, bancos
+  o marcas. Ni acusaciones contra nadie que exista. Las unidades y organizaciones, solo en general.
 - **Odio, acoso o discriminación:** nada.
 - **Autolesiones o suicidio:** nada, ni como salida de la historia.
 - **Copyright:** nada de personajes, frases o tramas de películas, series o de otros canales.
 
-> Aviso: aunque no haya nada gráfico, YouTube puede limitar los anuncios en vídeos
-> sobre delitos. Por eso el foco va en el lujo, el dinero y la paranoia, no en el crimen.
+> Aviso: aunque no haya nada gráfico, YouTube puede limitar los anuncios en vídeos sobre
+> violencia o delitos. Por eso el foco va en la vida, la rutina y el precio que se paga, no en
+> la acción.
 
 ## Para subirlo
 
 En `resumen.json`:
 
-- **El título:** la escalera entera en una línea, con gancho. Menos de 90 caracteres.
-  «Cómo se siente ser cada nivel del servicio de un multimillonario» o «POV: Subes cada
-  nivel de un club donde nadie pierde nunca».
-- **La descripción:** tres o cuatro líneas que enganchen sin destripar el giro, la pregunta del
-  final y una línea fija: «Historia de ficción. Cualquier parecido con la realidad es
-  coincidencia.»
+- **El título:** directo, con el trabajo en las primeras palabras. Menos de 90 caracteres.
+  «Cómo es ser un Navy SEAL de verdad», «Lo que nadie te cuenta de ser agente SWAT», «POV: Eres
+  un mafioso y no puedes salir».
+- **La descripción:** tres o cuatro líneas que den ganas de verlo, la pregunta del final y una
+  línea fija: «Basado en cómo es este trabajo de verdad. El protagonista es una recreación.»
 - **Entre 3 y 5 hashtags**, en minúsculas, sin tildes y sin espacios:
   - **Fijo:** `#circulocerrado`.
-  - **Uno de formato:** `#pov` o `#historias`.
-  - **Uno o dos del mundo de la historia:** `#lujo`, `#dinero`, `#millonarios`, `#arte`…
+  - **Uno de formato:** `#pov`, `#historias` o `#comoesser`.
+  - **Uno o dos del tema:** `#navyseal`, `#swat`, `#mafia`, `#militar`, `#policia`…
   - **Nunca `#shorts`** (es vídeo largo) ni de relleno (`#viral`, `#fyp`, `#parati`).
 - **La portada:** como las miniaturas de referencia, y **cada día un diseño distinto**:
   retrato sobre fondo blanco con flecha y texto (rojo y negro), dos o tres caras en fila con su
