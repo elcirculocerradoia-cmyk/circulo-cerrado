@@ -1,0 +1,82 @@
+# La reseña de la semana: cada domingo a las 21:00 de Madrid saca los números de la semana de
+# YouTube, Claude escribe un análisis objetivo y te llega por GMAIL (copiado de Curiosidades
+# Animadas, 28/11). No va en una issue porque este repo es PÚBLICO: la leería cualquiera.
+#
+# No choca con el vídeo del día (9:45 de Madrid, ~1 h) ni con los shorts (4:30).
+# Para lanzarla a mano: Actions → «Reseña del domingo» → Run workflow.
+#
+# El registro es público: aquí solo salen pasos y cuántos vídeos hay, nunca títulos ni cifras.
+
+name: Reseña del domingo
+
+on:
+  schedule:
+    # 21:00 Madrid = 20:00 UTC en invierno y 19:00 UTC en verano: el primer paso deja pasar la buena.
+    - cron: "0 19 * * 0"
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hora:
+    runs-on: ubuntu-latest
+    outputs:
+      toca: ${{ steps.mira.outputs.toca }}
+    steps:
+      - id: mira
+        run: |
+          OFF=$(TZ=Europe/Madrid date +%z)
+          RELOJ="${{ github.event.schedule }}"
+          TOCA=no
+          if [ "${{ github.event_name }}" != "schedule" ]; then TOCA=si
+          elif [ "$OFF" = "+0100" ] && [ "$RELOJ" = "0 20 * * 0" ]; then TOCA=si
+          elif [ "$OFF" = "+0200" ] && [ "$RELOJ" = "0 19 * * 0" ]; then TOCA=si
+          fi
+          echo "toca=$TOCA" >> "$GITHUB_OUTPUT"
+
+  resena:
+    needs: hora
+    if: needs.hora.outputs.toca == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # El historial (título → mundo, tema y portada) va cifrado en el repo.
+      - name: Abrir el historial (cifrado)
+        env:
+          CLAVE_PRIVADA: ${{ secrets.CLAVE_PRIVADA }}
+        run: bash automatizacion/privado.sh abrir
+
+      - name: Los números de la semana
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node automatizacion/semana.mjs --salida "$RUNNER_TEMP/semana.json"
+
+      - name: Claude escribe la reseña (solo con esos números)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          cd "$RUNNER_TEMP"
+          {
+            cat "$GITHUB_WORKSPACE/automatizacion/resena.md"
+            echo; echo '## semana.json'; echo; echo '```json'; cat semana.json; echo '```'
+          } > encargo.md
+          claude -p "$(cat encargo.md)" --model claude-sonnet-5-5 --max-turns 3 > resena.md 2> claude.err
+          test -s resena.md || { echo "Claude no ha escrito nada."; exit 1; }
+
+      - name: Mandarla a tu Gmail
+        env:
+          GMAIL_CORREO: ${{ secrets.GMAIL_CORREO }}
+          GMAIL_CLAVE_APP: ${{ secrets.GMAIL_CLAVE_APP }}
+        run: python3 automatizacion/mandar_correo.py "$RUNNER_TEMP/resena.md" "$RUNNER_TEMP/semana.json"
