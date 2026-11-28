@@ -76,7 +76,10 @@ if (descripcion.length > 5000) morir("La descripción pasa de los 5.000 caracter
 
 // ── Cuándo sale ──────────────────────────────────────────────────────────────
 const cuando = JSON.parse(
-  execFileSync(process.execPath, [join(AQUI, "cuando.mjs"), "--json", "--programados", LEDGER], { encoding: "utf8" }),
+  // Margen de 3 h entre que se sube y que sale: YouTube necesita tiempo para procesar el
+  // vídeo (petición de Rubén, 28/11). Si acaba a las 16:00, sale a partir de las 19:00.
+  execFileSync(process.execPath, [join(AQUI, "cuando.mjs"), "--json", "--programados", LEDGER,
+    "--margen", process.env.MARGEN_MIN || "180"], { encoding: "utf8" }),
 );
 
 const cuerpo = {
