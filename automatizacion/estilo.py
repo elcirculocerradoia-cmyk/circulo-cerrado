@@ -62,10 +62,11 @@ ESTILO = f"{BASE}, {PERSONAS}"      # se mantiene por compatibilidad
 # que se note que están MAL: ojeras hondas, piel pálida, sudor, barba de días, mirada rota.
 # Nada de mejillas sonrosadas ni medias sonrisas: un jefe de cártel tampoco sonríe.
 # (FLUX schnell no tiene «prompt negativo»: se describe lo que SÍ queremos, sin nombrar lo que no.)
+# Ojo: con «purple circles» pintaba los OJOS morados (28/11): ojos marrones y ojeras grises.
 CARA_PORTADA = (
     "detailed adult 2D cartoon illustration like a dark documentary YouTube thumbnail, bold clean "
     "black ink outlines, muted realistic colors with soft cel shading, realistic adult proportions, "
-    "very detailed expressive face: deep dark purple circles and heavy bags under bloodshot tired eyes, "
+    "very detailed expressive face: dark brown eyes, heavy dark grey bags and shadows under the tired eyes, "
     "pale sallow greyish skin, sweat on the forehead, unshaven stubble, messy hair, grim haunted "
     "exhausted stare, mouth tightly closed in a worried frown, he looks broken, scared and in deep "
     "trouble, serious, not cute, not childish, no text, no letters, no words, no watermark"
@@ -79,7 +80,8 @@ ESTILO_PORTADA = (
 
 # Caras para poner dos o tres en fila (diseños «dos» y «tres»).
 ESTILO_CARA = (
-    f"{CARA_PORTADA}, head and shoulders close-up, the face big and centered, "
+    f"{CARA_PORTADA}, head and shoulders portrait, the whole head and hair visible with white space "
+    "above the head, the face big and centered, "
     "plain pure white background, nothing else in the image"
 )
 

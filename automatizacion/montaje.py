@@ -6,10 +6,12 @@ Paso 4: el montaje con ffmpeg. Imágenes fijas con zoom lento (Ken Burns) + la v
 Lee imagenes/001.jpg… (una por escena), tiempos.json y assets/voz.wav.
 Deja video.mp4: 1920×1080, 30 fps, H.264 + AAC.
 
-Cada imagen se escala a 4K antes del zoom: con zoompan a 1080 el movimiento lento
-va a saltitos; a 4K no se nota. Los clips se hacen a la vez (uno por núcleo) y se
-pegan sin volver a comprimir. Los cortes van en el fotograma exacto del segundo
-que dio voz.py, así que la imagen cambia con la frase.
+Cada fotograma del zoom lo calcula Pillow con precisión de FRACCIÓN de píxel y se le pasa
+a ffmpeg ya hecho (28/11). Antes lo hacía el filtro zoompan de ffmpeg, que solo recorta en
+píxeles enteros: el zoom avanzaba a tirones de 1-2 píxeles y, con el trazo negro grueso del
+dibujo, las líneas parecían PARPADEAR. Los clips se hacen a la vez (uno por núcleo) y se
+pegan sin volver a comprimir. Los cortes van en el fotograma exacto del segundo que dio
+voz.py, así que la imagen cambia con la frase.
 """
 
 import json
@@ -19,24 +21,22 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from PIL import Image
+
 FPS = 30
+ANCHO, ALTO = 1920, 1080
 ZOOM = 0.08          # cuánto se acerca (o se aleja) en cada imagen: del 100 % al 108 % (28/11)
 
-# Movimientos, por turnos, para que no sean todos iguales.
-# `on` es el fotograma dentro del clip y N el total de fotogramas del clip.
+# Movimientos, por turnos, para que no sean todos iguales. Cada uno da, para t de 0 a 1
+# (principio y final del clip), el zoom y dónde está la ventana: fx y fy van de 0 (pegada a
+# la izquierda / arriba) a 1 (pegada a la derecha / abajo).
 MOVIMIENTOS = [
-    # acercarse al centro
-    ("1+{z}*on/{N}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
-    # alejarse desde el centro
-    ("1+{z}-{z}*on/{N}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
-    # acercarse un poco y deslizarse de izquierda a derecha
-    ("1+{z}", "(iw-iw/zoom)*on/{N}", "ih/2-(ih/zoom/2)"),
-    # acercarse a la parte de arriba (caras)
-    ("1+{z}*on/{N}", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*0.3"),
-    # deslizarse de derecha a izquierda
-    ("1+{z}", "(iw-iw/zoom)*(1-on/{N})", "ih/2-(ih/zoom/2)"),
+    lambda t: (1 + ZOOM * t, 0.5, 0.5),                  # acercarse al centro
+    lambda t: (1 + ZOOM * (1 - t), 0.5, 0.5),            # alejarse desde el centro
+    lambda t: (1 + ZOOM, t, 0.5),                        # deslizarse de izquierda a derecha
+    lambda t: (1 + ZOOM * t, 0.5, 0.3),                  # acercarse a la parte de arriba (caras)
+    lambda t: (1 + ZOOM, 1 - t, 0.5),                    # deslizarse de derecha a izquierda
 ]
-
 
 def morir(m):
     print(f"\nERROR: {m}", file=sys.stderr)
@@ -47,17 +47,44 @@ def morir(m):
 CAMARA = {"acercar": 0, "alejar": 1, "derecha": 2, "arriba": 3, "izquierda": 4}
 
 
+def suave(t):
+    """Arranca y frena muy suave (sin tirón al empezar el clip)."""
+    return t * t * (3 - 2 * t) * 0.35 + t * 0.65
+
+
 def clip(mov, img, n, destino):
-    z, x, y = (s.format(z=ZOOM, N=max(n - 1, 1)) for s in MOVIMIENTOS[mov])
-    filtro = (f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,"
-              f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s=1920x1080:fps={FPS},"
-              f"format=yuv420p")
-    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(img), "-vf", filtro,
-                        "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast",
-                        "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "1", str(destino)],
-                       capture_output=True, text=True)
-    if p.returncode:
-        raise RuntimeError(f"clip {destino.stem}: {p.stderr[-400:]}")
+    fuente = Image.open(img).convert("RGB")
+    sw, sh = fuente.size
+    # La parte de la imagen que se ve sin zoom: 16:9, recortada por el centro.
+    if sw / sh > ANCHO / ALTO:
+        bw, bh = sh * ANCHO / ALTO, sh
+    else:
+        bw, bh = sw, sw * ALTO / ANCHO
+    bx, by = (sw - bw) / 2, (sh - bh) / 2
+
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{ANCHO}x{ALTO}", "-r", str(FPS), "-i", "-",
+                           "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast",
+                           "-crf", "20", "-bf", "0",   # sin fotogramas B: con ellos la nitidez late cada 4 cuadros
+                           "-pix_fmt", "yuv420p", "-threads", "1", str(destino)],
+                          stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        for k in range(n):
+            z, fx, fy = MOVIMIENTOS[mov](suave(k / max(n - 1, 1)))
+            vw, vh = bw / z, bh / z                       # la ventana que se ve, en la imagen
+            x0 = bx + (bw - vw) * fx
+            y0 = by + (bh - vh) * fy
+            e = vw / ANCHO                                # píxeles de la imagen por píxel de vídeo
+            # Pixel de vídeo (X, Y) → punto de la imagen, con decimales (centros de píxel).
+            datos = (e, 0, x0 + 0.5 * e - 0.5, 0, e, y0 + 0.5 * e - 0.5)
+            cuadro = fuente.transform((ANCHO, ALTO), Image.AFFINE, datos, resample=Image.BICUBIC)
+            ff.stdin.write(cuadro.tobytes())
+        ff.stdin.close()
+    except BrokenPipeError:
+        pass
+    err = ff.stderr.read().decode(errors="replace")
+    if ff.wait():
+        raise RuntimeError(f"clip {destino.stem}: {err[-400:]}")
 
 
 def main():
