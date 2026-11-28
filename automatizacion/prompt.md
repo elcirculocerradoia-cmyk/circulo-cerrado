@@ -82,8 +82,9 @@ entera, con todos sus niveles.
   "hashtags": ["#circulocerrado", "#pov", "#lujo", "#millonarios"],
   "etiquetas": ["historia pov", "millonarios", "isla privada", "thriller"],
   "portada": {
-    "texto": "No Mires",
-    "imagen": "the main character, a young man with short messy black hair and a thin black mustache, dark circles under the eyes, sweating, terrified, wearing a white shirt"
+    "diseno": "retrato",
+    "texto": "No Mires|Arriba",
+    "imagen": "the main character, a young man with short messy black hair and a thin black mustache, wearing a sweaty white chef jacket, holding a kitchen knife close to his chest"
   },
   "tema": "Chef en una isla privada que descubre quién llega los viernes",
   "mundo": "islas privadas"
@@ -92,13 +93,29 @@ entera, con todos sus niveles.
 
 - `titulo`, `descripcion` y `hashtags` con las reglas del apartado «Para subirlo» del brief.
 - `etiquetas`: de 5 a 12, en minúsculas, para el buscador de YouTube.
-- `portada.texto`: **dos o tres palabras**, con la primera letra de cada palabra en mayúscula
-  («No Firmes», «Es Una Trampa», «Muerto En Vida»). La primera palabra sale en rojo y el resto en
-  negro, sobre fondo blanco.
-- `portada.imagen` (en inglés, máximo 40 palabras): **un retrato del protagonista, del pecho para
-  arriba**, más detallado que en el vídeo: aquí sí es una persona dibujada, con su pelo, bigote,
-  ropa y una **expresión muy marcada** (miedo, agotamiento, sorpresa). **Solo él**: nada de fondo ni
-  objetos (va sobre blanco). Que tenga el mismo pelo y bigote que el `tu` de `personajes`.
+- `portada`: la miniatura. **Cambia de diseño cada día**: mira en el historial (` · portada: …`)
+  cuál salió ayer y **no repitas**. Hay cuatro (`diseno`):
+  - **`retrato`**: el protagonista grande sobre fondo blanco, con flecha y texto al lado.
+    `texto`: de dos a cuatro palabras en Title Case. Lo que va antes de `|` sale en **rojo** y lo
+    de después en **negro** («Sin Vuelta|Atrás», «Muerto|En Vida», «No Firmes|Nada»).
+    `imagen`: el protagonista del pecho para arriba; puede llevar **un** objeto de la historia en
+    la mano (un sobre de billetes, una llave, un teléfono, un reloj de oro).
+  - **`dos`**: dos caras en fila con una etiqueta encima de cada una, en mayúsculas gruesas:
+    el antes y el después, el primer nivel y el último, el empleado y el jefe («NIVEL 1» /
+    «NIVEL 8», «EL CHÓFER» / «EL DUEÑO»). Va con `personajes`: dos `{"etiqueta", "imagen"}`.
+  - **`tres`**: tres caras, la del medio más grande, cada una con su etiqueta: tres escalones o
+    tres personajes de la historia. `personajes`: tres, en orden izquierda, centro, derecha.
+  - **`escena`**: una ilustración a toda pantalla, sin fondo blanco: un momento clave en plano
+    cerrado (unas manos con un vaso bajo una lámpara y un móvil sonando, una maleta abierta
+    llena de billetes). `imagen`: la escena; `texto` opcional, de 0 a 3 palabras.
+  Etiquetas: de 1 a 3 palabras, máximo 16 letras. Sin `texto` largo en los diseños `dos` y `tres`.
+- Cómo son las caras de la portada (`imagen` de `retrato` y de cada personaje, en inglés,
+  máximo 40 palabras): aquí sí son **personas dibujadas con detalle**, con su pelo, bigote, ropa y
+  edad, y el mismo pelo y bigote que en `personajes`. **Tienen que estar MAL**: ojeras hondas,
+  agotados, sudando, asustados, rotos; también el jefe o el rico, que se le note el precio que
+  paga. **Nunca sonriendo, ni con las mejillas sonrosadas, ni con cara amable.** El estilo
+  (dibujo, ojeras, fondo blanco) lo añade el programa: tú describe **quién es, qué lleva y qué
+  tiene en la mano**, sin fondo. **Nada de sangre, heridas ni violencia en la portada.**
 - `tema`: una línea para el historial. `mundo`: de qué mundo va (arte, finanzas, herencias…),
   para no repetirlo mañana.
 

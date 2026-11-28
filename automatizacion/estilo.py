@@ -58,17 +58,52 @@ AVISO = "2D hand-drawn dark comic illustration with thick black ink outlines, no
 
 ESTILO = f"{BASE}, {PERSONAS}"      # se mantiene por compatibilidad
 
-# La portada, como la miniatura de referencia (25/11): retrato del protagonista sobre fondo
-# BLANCO liso, más detallado que en el vídeo y con la expresión muy marcada. La imagen
-# cuadrada se pega a la izquierda de la miniatura y el texto va a la derecha (portada.py).
-ESTILO_PORTADA = (
-    "detailed adult 2D cartoon illustration, bold black ink outlines, muted realistic colors "
-    "with soft cel shading, realistic proportions, chest-up portrait of one man facing slightly "
-    "to the right, very expressive tired or scared face with dark circles under the eyes, "
-    "detailed face and hair, not cute, not childish, "
-    "plain pure white background, nothing else in the image, centered, "
-    "no text, no letters, no words, no watermark"
+# Las portadas (28/11, Rubén con miniaturas de referencia): personajes MUY bien dibujados, pero
+# que se note que están MAL: ojeras hondas, piel pálida, sudor, barba de días, mirada rota.
+# Nada de mejillas sonrosadas ni medias sonrisas: un jefe de cártel tampoco sonríe.
+# (FLUX schnell no tiene «prompt negativo»: se describe lo que SÍ queremos, sin nombrar lo que no.)
+CARA_PORTADA = (
+    "detailed adult 2D cartoon illustration like a dark documentary YouTube thumbnail, bold clean "
+    "black ink outlines, muted realistic colors with soft cel shading, realistic adult proportions, "
+    "very detailed expressive face: deep dark purple circles and heavy bags under bloodshot tired eyes, "
+    "pale sallow greyish skin, sweat on the forehead, unshaven stubble, messy hair, grim haunted "
+    "exhausted stare, mouth tightly closed in a worried frown, he looks broken, scared and in deep "
+    "trouble, serious, not cute, not childish, no text, no letters, no words, no watermark"
 )
+
+# Retrato grande (diseño «retrato»): del pecho para arriba, puede llevar UN objeto en la mano.
+ESTILO_PORTADA = (
+    f"{CARA_PORTADA}, chest-up portrait facing slightly to the side, "
+    "plain pure white background, nothing else in the image, centered"
+)
+
+# Caras para poner dos o tres en fila (diseños «dos» y «tres»).
+ESTILO_CARA = (
+    f"{CARA_PORTADA}, head and shoulders close-up, the face big and centered, "
+    "plain pure white background, nothing else in the image"
+)
+
+# Escena a toda pantalla (diseño «escena»): manos y objetos, luz de una lámpara.
+ESTILO_ESCENA_PORTADA = (
+    "detailed adult 2D cartoon illustration like a dark documentary YouTube thumbnail, bold clean "
+    "black ink outlines, muted dark realistic colors with soft cel shading, a single dramatic warm "
+    "lamp light from above, deep shadows, cinematic close-up, tense atmosphere, not cute, "
+    "not childish, no text, no letters, no words, no watermark"
+)
+
+
+def trabajos_portada(port: dict) -> list:
+    """Las imágenes que hay que pintar para la portada, según su diseño (resumen.json → portada).
+    Devuelve [nombre, prompt, ancho, alto]; portada.py las monta."""
+    diseno = port.get("diseno") or "retrato"
+    if diseno in ("dos", "tres"):
+        return [[f"portada-{i}.jpg", prompt_de(p.get("imagen", "a scared tired man"), estilo=ESTILO_CARA), 768, 768]
+                for i, p in enumerate(port.get("personajes") or [], 1)]
+    if diseno == "escena":
+        return [["portada.jpg", prompt_de(port.get("imagen", "hands on a table under a lamp"),
+                                          estilo=ESTILO_ESCENA_PORTADA), 1280, 720]]
+    return [["portada.jpg", prompt_de(port.get("imagen", "a terrified young man, chest-up"),
+                                      estilo=ESTILO_PORTADA), 768, 768]]
 
 
 def prompt_de(descripcion: str, personajes: dict | None = None, quienes=None,

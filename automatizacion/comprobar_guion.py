@@ -115,16 +115,46 @@ def comprobar(carpeta: Path) -> list[str]:
     for t in tags:
         if t != t.lower() or re.search(r"[áéíóúüñ\s]", t) or t in RELLENO:
             fallos.append(f"resumen.json: el hashtag {t} no vale (minúsculas, sin tildes, nada de relleno ni #shorts).")
-    port = r.get("portada") or {}
-    if not port.get("texto") or not (1 <= len(port["texto"].split()) <= 3):
-        fallos.append("resumen.json: portada.texto tiene que ser de 1 a 3 palabras.")
-    if not port.get("imagen"):
-        fallos.append("resumen.json: falta portada.imagen.")
+    fallos += fallos_portada(r.get("portada") or {})
     for k in ("tema", "mundo"):
         if not (r.get(k) or "").strip():
             fallos.append(f"resumen.json: falta '{k}'.")
     return fallos
 
+
+
+DISENOS = {"retrato", "dos", "tres", "escena"}
+
+
+def fallos_portada(port: dict) -> list:
+    """Los cuatro diseños de portada (28/11): retrato, dos, tres y escena."""
+    f = []
+    diseno = port.get("diseno") or "retrato"
+    if diseno not in DISENOS:
+        return [f"resumen.json: portada.diseno «{diseno}» no existe (retrato, dos, tres o escena)."]
+    palabras = len((port.get("texto") or "").replace("|", " ").split())
+    if diseno == "retrato":
+        if not (1 <= palabras <= 4):
+            f.append("resumen.json: portada.texto tiene que ser de 1 a 4 palabras.")
+        if not port.get("imagen"):
+            f.append("resumen.json: falta portada.imagen.")
+    elif diseno == "escena":
+        if palabras > 3:
+            f.append("resumen.json: en la portada «escena», el texto, de 0 a 3 palabras.")
+        if not port.get("imagen"):
+            f.append("resumen.json: falta portada.imagen.")
+    else:
+        n = 2 if diseno == "dos" else 3
+        pers = port.get("personajes") or []
+        if len(pers) != n:
+            f.append(f"resumen.json: la portada «{diseno}» necesita {n} portada.personajes.")
+        for i, p in enumerate(pers, 1):
+            et = (p.get("etiqueta") or "").strip()
+            if not et or len(et.split()) > 3 or len(et) > 16:
+                f.append(f"resumen.json: portada.personajes[{i}].etiqueta: de 1 a 3 palabras, máximo 16 letras.")
+            if not p.get("imagen"):
+                f.append(f"resumen.json: falta portada.personajes[{i}].imagen.")
+    return f
 
 def main():
     carpeta = Path(sys.argv[1] if len(sys.argv) > 1 else ".")

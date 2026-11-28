@@ -29,7 +29,7 @@ from pathlib import Path
 AUTO = Path(__file__).resolve().parent
 RAIZ = AUTO.parent
 sys.path.insert(0, str(AUTO))
-from estilo import prompt_de, ESTILO_PORTADA  # noqa: E402
+from estilo import prompt_de, trabajos_portada  # noqa: E402
 from kaggle_lanzar import lanzar  # noqa: E402
 
 ANCHO_K, ALTO_K = 1024, 576    # 16:9, múltiplos de 64
@@ -92,14 +92,13 @@ def main():
     trabajos = [[f"{i:03d}.jpg", prompt_de(s["imagen"], pers, s.get("quien")), ANCHO_K, ALTO_K]
                 for i, s in enumerate(e["escenas"], 1)]
     port = r.get("portada", {})
-    trabajos.append(["portada.jpg", prompt_de(port.get("imagen", "a terrified young man, chest-up"),
-                                              estilo=ESTILO_PORTADA), 768, 768])
+    trabajos += trabajos_portada(port)   # 1 a 3 imágenes, según el diseño de la portada (28/11)
     (carpeta / "prompts.json").write_text(json.dumps(trabajos, indent=1, ensure_ascii=False), encoding="utf-8")
     log(f"==> Kaggle pinta {len(trabajos)} imágenes (semilla {hoy:%Y%m%d})\n")
     informe = lanzar(trabajos, carpeta, semilla=int(f"{hoy:%Y%m%d}"), espera_max=300 * 60)  # 28/11: un sábado Kaggle tuvo ~3,5 h de cola
     # Las que falten (Kaggle descarta las que salen negras): la de al lado.
     imgs = carpeta / "imagenes"
-    faltan = [t[0] for t in trabajos[:-1] if not (imgs / t[0]).exists()]
+    faltan = [t[0] for t in trabajos if t[0][:3].isdigit() and not (imgs / t[0]).exists()]
     if len(faltan) > max(1, len(trabajos) // 10):
         log(f"\nERROR: Kaggle no ha pintado {len(faltan)} de {len(trabajos)} imágenes.\n")
         sys.exit(1)
@@ -118,7 +117,8 @@ def main():
     paso("5. Portada", [sys.executable, str(AUTO / "portada.py")])
 
     with open(historial, "a", encoding="utf-8") as h:
-        h.write(f"- {hoy:%Y-%m-%d} · {r.get('mundo', '?')} · {r['titulo']} — {r.get('tema', '')}\n")
+        h.write(f"- {hoy:%Y-%m-%d} · {r.get('mundo', '?')} · {r['titulo']} — {r.get('tema', '')}"
+                f" · portada: {port.get('diseno') or 'retrato'}\n")
 
     if os.environ.get("SIN_SUBIR"):
         log("\nSIN_SUBIR: el vídeo se queda hecho, sin subir.\n")

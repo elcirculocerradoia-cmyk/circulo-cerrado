@@ -1,16 +1,22 @@
-# Prueba: las 20 imágenes (+ portada) pintadas con la GPU gratis de Kaggle.
+# Prueba: imágenes pintadas con la GPU gratis de Kaggle.
 # GitHub manda las descripciones a un cuaderno PRIVADO de Kaggle, espera y se trae las
 # imágenes y los tiempos. A mano: Actions → «Prueba de imágenes en Kaggle» → Run workflow.
+# Con «solo_portadas» pinta solo los cuatro diseños de portada de ejemplo (28/11).
 
 name: Prueba de imágenes en Kaggle
 
 on:
   workflow_dispatch:
+    inputs:
+      solo_portadas:
+        description: "Pintar solo las portadas de ejemplo"
+        type: boolean
+        default: true
 
 jobs:
   prueba:
     runs-on: ubuntu-24.04
-    timeout-minutes: 130
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -22,13 +28,16 @@ jobs:
           mkdir -p ~/.fonts
           curl -fsSL -o ~/.fonts/PatrickHand-Regular.ttf \
             https://github.com/google/fonts/raw/main/ofl/patrickhand/PatrickHand-Regular.ttf || true
+          curl -fsSL -o ~/.fonts/Anton-Regular.ttf \
+            https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || true
       - name: Pintar en Kaggle
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           FUENTE_PORTADA: /home/runner/.fonts/PatrickHand-Regular.ttf
-        run: python automatizacion/kaggle_lanzar.py --prueba
+          FUENTE_TITULOS: /home/runner/.fonts/Anton-Regular.ttf
+        run: python automatizacion/kaggle_lanzar.py --prueba ${{ inputs.solo_portadas && '--portadas' || '' }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:

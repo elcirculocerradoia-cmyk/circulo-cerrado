@@ -1,7 +1,8 @@
 """
 Manda a Kaggle una lista de imágenes para que las pinte con su GPU, espera y se las trae.
 
-    python kaggle_lanzar.py --prueba                 # las 20 imágenes de prueba + portada
+    python kaggle_lanzar.py --prueba                 # las 20 imágenes de prueba + portadas
+    python kaggle_lanzar.py --prueba --portadas      # solo los 4 diseños de portada
     python kaggle_lanzar.py --trabajos t.json --salida carpeta/
 
 Necesita (secretos de GitHub): KAGGLE_USERNAME, KAGGLE_KEY y HF_TOKEN.
@@ -80,33 +81,67 @@ def lanzar(trabajos, salida: Path, semilla=1234, espera_max=110 * 60):
     return informe
 
 
-def prueba():
+# Una portada de ejemplo de cada diseño (28/11), como las escribiría Claude en resumen.json.
+PORTADAS_PRUEBA = {
+    "retrato": {"diseno": "retrato", "texto": "Sin Vuelta|Atrás",
+                "imagen": "a man in his forties with messy curly black hair and a black mustache, "
+                          "wearing a wrinkled security guard uniform, holding a thick envelope of cash "
+                          "close to his chest"},
+    "dos": {"diseno": "dos", "personajes": [
+        {"etiqueta": "NIVEL 1", "imagen": "a young man in his twenties with short messy brown hair, "
+                                          "wearing a cheap grey hoodie, holding a cardboard delivery box"},
+        {"etiqueta": "NIVEL 8", "imagen": "the same man ten years older with short messy brown hair and "
+                                          "grey temples, wearing an expensive black suit and a gold watch"}]},
+    "tres": {"diseno": "tres", "personajes": [
+        {"etiqueta": "EL CHÓFER", "imagen": "a bald man in his fifties with a grey mustache, wearing a "
+                                            "black chauffeur cap and jacket"},
+        {"etiqueta": "EL DUEÑO", "imagen": "an older man with slicked-back white hair, wearing a navy "
+                                           "suit with an open collar and a heavy gold chain"},
+        {"etiqueta": "EL CONTABLE", "imagen": "a thin man in his thirties with round glasses and neat "
+                                              "black hair, wearing a white shirt and a loose tie"}]},
+    "escena": {"diseno": "escena", "texto": "No Contestes",
+               "imagen": "first person view of a man's hand resting on a dark wooden table next to a glass "
+                         "of whisky with ice under a hanging lamp, his other hand holding a ringing "
+                         "smartphone with a green and a red call button"},
+}
+
+
+def prueba(solo_portadas=False):
     sys.path.insert(0, str(AQUI))
-    from estilo import prompt_de, ESTILO_PORTADA
-    from pintor_cf import PERSONAJES_PRUEBA, ESCENAS_PRUEBA, PORTADA_PRUEBA
-    trabajos = [[f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1024, 576]
-                for i, (quien, d) in enumerate(ESCENAS_PRUEBA, 1)]
-    trabajos.append(["portada-base.jpg", prompt_de(PORTADA_PRUEBA, estilo=ESTILO_PORTADA), 768, 768])
+    from estilo import prompt_de, trabajos_portada
+    from pintor_cf import PERSONAJES_PRUEBA, ESCENAS_PRUEBA
+    trabajos = [] if solo_portadas else [
+        [f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1024, 576]
+        for i, (quien, d) in enumerate(ESCENAS_PRUEBA, 1)]
+    for nombre, port in PORTADAS_PRUEBA.items():
+        trabajos += [[f"{nombre}__{t[0]}", *t[1:]] for t in trabajos_portada(port)]
     salida = AQUI.parent / "pruebas" / "imagenes-kaggle"
-    informe = lanzar(trabajos, salida)
+    informe = lanzar(trabajos, salida, espera_max=280 * 60)
     print(json.dumps(informe, indent=1, ensure_ascii=False))
     media = informe.get("s_por_imagen_efectivo")
     if media:
         print(f"==> {media:.1f} s por imagen (con {informe.get('gpus')} GPU) → 150 imágenes ≈ "
-              f"{150 * media / 60:.0f} min pintando (+ {informe['fases'].get('bajar_modelo', 0) / 60:.0f} "
-              f"min bajando el modelo).")
-    # La portada de prueba montada
-    tmp = salida / "portada"
-    (tmp / "imagenes").mkdir(parents=True, exist_ok=True)
-    base = salida / "imagenes" / "portada-base.jpg"
-    if base.exists():
-        (tmp / "imagenes" / "portada.jpg").write_bytes(base.read_bytes())
-        (tmp / "resumen.json").write_text(json.dumps({"portada": {"texto": "No Mires"}}), encoding="utf-8")
+              f"{150 * media / 60:.0f} min pintando.")
+    montar_portadas(salida)
+
+
+def montar_portadas(salida):
+    """Monta cada portada de ejemplo con portada.py: salida/portadas/<diseño>.jpg."""
+    hechas = salida / "portadas"
+    hechas.mkdir(parents=True, exist_ok=True)
+    for nombre, port in PORTADAS_PRUEBA.items():
+        tmp = salida / "portada" / nombre
+        (tmp / "imagenes").mkdir(parents=True, exist_ok=True)
+        for f in (salida / "imagenes").glob(f"{nombre}__*.jpg"):
+            (tmp / "imagenes" / f.name.split("__", 1)[1]).write_bytes(f.read_bytes())
+        (tmp / "resumen.json").write_text(json.dumps({"portada": port}, ensure_ascii=False), encoding="utf-8")
         subprocess.run([sys.executable, str(AQUI / "portada.py")], cwd=tmp, check=False)
+        if (tmp / "portada.jpg").exists():
+            (hechas / f"{nombre}.jpg").write_bytes((tmp / "portada.jpg").read_bytes())
 
 
 if __name__ == "__main__":
     if "--prueba" in sys.argv:
-        prueba()
+        prueba(solo_portadas="--portadas" in sys.argv)
     else:
         print(__doc__)
