@@ -39,7 +39,7 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 355     # el máximo de GitHub es 360; Kaggle puede tener horas de cola (28/11)
     steps:
       - uses: actions/checkout@v5
         with:

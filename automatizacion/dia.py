@@ -96,7 +96,7 @@ def main():
                                               estilo=ESTILO_PORTADA), 768, 768])
     (carpeta / "prompts.json").write_text(json.dumps(trabajos, indent=1, ensure_ascii=False), encoding="utf-8")
     log(f"==> Kaggle pinta {len(trabajos)} imágenes (semilla {hoy:%Y%m%d})\n")
-    informe = lanzar(trabajos, carpeta, semilla=int(f"{hoy:%Y%m%d}"), espera_max=240 * 60)
+    informe = lanzar(trabajos, carpeta, semilla=int(f"{hoy:%Y%m%d}"), espera_max=300 * 60)  # 28/11: un sábado Kaggle tuvo ~3,5 h de cola
     # Las que falten (Kaggle descarta las que salen negras): la de al lado.
     imgs = carpeta / "imagenes"
     faltan = [t[0] for t in trabajos[:-1] if not (imgs / t[0]).exists()]
