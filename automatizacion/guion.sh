@@ -32,7 +32,8 @@ fi
   printf '\n---\n\n## El brief del canal\n\n'
   cat "$BRIEF"
   printf '\n---\n\n## Lo que ya has contado en este canal (no lo repitas)\n\n'
-  if [ -s "$HISTORIAL" ]; then cat "$HISTORIAL"; else echo "Todavía nada: este es el primero."; fi
+  # Solo los últimos 90 días (28/11): el historial crece cada día y se lee entero en cada vídeo.
+  if [ -s "$HISTORIAL" ]; then tail -n 90 "$HISTORIAL"; else echo "Todavía nada: este es el primero."; fi
   if [ -n "$IDEA" ]; then
     printf '\n---\n\n## La idea de hoy (manda sobre la elección de historia)\n\n%s\n' "$IDEA"
   fi
