@@ -29,14 +29,21 @@ const CANAL = flag("canal", "circulo-cerrado");
 const { YT_CLIENT_ID: ID, YT_CLIENT_SECRET: SECRETO, YT_REFRESH_TOKEN: REFRESCO } = process.env;
 if (!ID || !SECRETO || !REFRESCO) { console.error("Faltan YT_CLIENT_ID, YT_CLIENT_SECRET o YT_REFRESH_TOKEN."); process.exit(1); }
 
-const tk = await (await fetch("https://oauth2.googleapis.com/token", {
+// Reintenta: el 29/11 la primera conexión a Google desde GitHub se cortó (ETIMEDOUT).
+const fetchR = async (url, op = {}) => {
+  for (let i = 1; ; i++) {
+    try { return await fetch(url, op); }
+    catch (e) { if (i >= 4) throw e; await new Promise((r) => setTimeout(r, 5000 * i)); }
+  }
+};
+const tk = await (await fetchR("https://oauth2.googleapis.com/token", {
   method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
   body: new URLSearchParams({ client_id: ID, client_secret: SECRETO, refresh_token: REFRESCO, grant_type: "refresh_token" }),
 })).json();
 if (!tk.access_token) { console.error("No he podido entrar:", tk.error); process.exit(1); }
 const H = { Authorization: `Bearer ${tk.access_token}` };
 const api = async (url) => {
-  const r = await fetch(url, { headers: H });
+  const r = await fetchR(url, { headers: H });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`${r.status} ${d.error?.message || ""} — ${url.split("?")[0]}`);
   return d;

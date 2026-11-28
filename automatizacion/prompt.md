@@ -63,8 +63,9 @@ escenas**.
   El protagonista **siempre** con la clave `tu`. **Ojo al estilo del canal: todos los personajes
   son iguales**: cabeza redonda grande gris-beige sin nariz, ojos de puntito, cejas negras gruesas
   y cuerpo de silueta negra. Eso ya lo pone el programa: **no lo describas**. A cada uno se le
-  reconoce **solo por el pelo y un rasgo**: el pelo es una mancha negra lisa («short solid black
-  hair», «solid black hair combed back») o nada («bald»), y un rasgo: bigote negro grueso, gafas
+  reconoce **solo por el pelo y un rasgo**: el pelo es un casco negro liso que tapa la parte de
+  arriba y de atrás de la cabeza («thick solid black helmet hair with a side fringe», «solid black
+  hair combed back») o nada («bald»), y un rasgo: bigote negro grueso, gafas
   de sol negras, gorra, casco, traje negro con camisa blanca y corbata… Rasgos que **no cambian** en toda la historia y que se distingan entre
   personajes. Nada de colores de piel. Si el trabajo tiene algo típico en la cabeza (casco, gorra
   de policía, boina), puede ser su rasgo. El uniforme o el equipo de cada escena (chaleco, traje
@@ -76,7 +77,8 @@ escenas**.
   - **Plano medio cerrado** del personaje mirando a cámara, con el sitio detrás (el más común).
   - **Por encima del hombro** (una de cada cuatro o cinco escenas): el personaje de espaldas o de
     perfil en primer plano a un lado del cuadro, mirando lo que pasa al fondo. Escríbelo así:
-    «seen from behind, the back of his big round head in the foreground on the left, looking at…».
+    «seen from behind, the back of his head covered by black hair in the foreground on the left,
+    looking at…».
   - **Planos del sitio sin nadie**: la casa de noche con las ventanas encendidas, la mesa de la
     cocina bajo la lámpara, la gasolinera al atardecer, la calle vacía con farolas.
   - **Detalles de objetos** (las botas, el casco, la taquilla, la pantalla del móvil, la nevera vacía de casa).

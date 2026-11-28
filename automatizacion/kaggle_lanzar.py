@@ -108,7 +108,7 @@ PORTADAS_PRUEBA = {
 
 # Escenas de prueba con el estilo de las referencias del 28/11 (pruebas/referencias/estilo-28-11/).
 PERSONAJES_PRUEBA = {
-    "tu": "the main character: short solid black hair",
+    "tu": "the main character: thick solid black helmet hair with a side fringe",
     "jefe": "an older man: solid black hair combed back, thick black mustache, black suit with white shirt and tie",
     "escolta": "a bodyguard: bald, black sunglasses, black suit with white shirt and tie",
 }
@@ -116,9 +116,9 @@ ESCENAS_PRUEBA = [
     ("tu", "standing on a street corner at dusk next to a closed shop, looking down at a glowing smartphone in his hands, police cars with flashing lights far behind"),
     ("", "a kitchen table under a hanging lamp at night, a stack of banknotes and a pile of small plastic bags on the table"),
     ("", "a two storey suburban house at night, warm yellow light in the windows, dark blue starry sky"),
-    ("tu", "seen from behind, the back of his big round head in the foreground on the right, looking at a gas station at orange pink sunset"),
+    ("tu", "seen from behind, the back of his head covered by black hair in the foreground on the right, looking at a gas station at orange pink sunset"),
     ("jefe,escolta", "the boss standing in front of an elegant building at night, a bodyguard behind him, warm shop lights"),
-    ("tu", "seen from behind, the back of his big round head in the foreground on the left, holding a phone, a military truck driving down a foggy street at night"),
+    ("tu", "seen from behind, the back of his head covered by black hair in the foreground on the left, holding a phone, a military truck driving down a foggy street at night"),
     ("tu", "close medium shot looking to the side on an empty street at night, street lamps, a stray dog crossing the road"),
     ("tu", "seen from above the shoulder, holding a glowing smartphone, a police car parked across a dark wet street"),
     ("tu", "sitting alone on the edge of a bed in a dark bedroom, blue moonlight from the window, staring at the floor"),

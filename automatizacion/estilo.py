@@ -35,13 +35,17 @@ BASE = (
 # (serio, enfadado), boca de una raya corta. El cuerpo: una silueta negra lisa y estrecha, brazos
 # largos finos y manos negras como manoplas. Planos medios cerrados: la cabeza grande en el cuadro.
 # NO escribir «no clothes» (Cloudflare lo rechazaba). Poses sobrias, nada «goofy».
+# 29/11 (1.ª prueba): salían caras NARANJAS y el pelo como un mechón (de espaldas, una bola lisa):
+# cara «pale light grey» y pelo «casco negro que tapa arriba y atrás». «every character is the same»
+# para que, con dos personajes, el segundo no salga como un dibujo normal.
 PERSONAS = (
-    "minimalist stickman: a big perfectly round head as wide as the shoulders with a thick black "
-    "outline, smooth light grey-beige face with soft shading, any hair is one solid glossy black "
-    "shape on top of the head, no nose, no ears, two small solid black dot eyes, thick angled black "
-    "eyebrows, short straight line mouth, serious stern expression; the body is a narrow flat solid "
-    "black silhouette with long thin black arms and black mitten hands; calm still pose; close "
-    "medium shot, the big head large in the frame"
+    "every character is the same minimalist stickman: a big perfectly round head as wide as the "
+    "shoulders with a thick black outline, smooth pale light grey face with soft shading, hair is a "
+    "thick solid glossy black helmet shape covering the top and the back of the head with a short "
+    "fringe, no nose, no ears, two small solid black dot eyes, thick angled black eyebrows, short "
+    "straight line mouth, serious stern expression; the body and arms are a narrow flat solid black "
+    "silhouette with black mitten hands; calm still pose; close medium shot, the big head large in "
+    "the frame"
 )
 
 # Cuando no sale nadie (un sitio, un objeto): plano del lugar, como la casa de noche o la mesa
