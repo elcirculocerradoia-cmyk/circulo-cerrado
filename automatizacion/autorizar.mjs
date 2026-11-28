@@ -5,7 +5,7 @@
 //
 // Antes, en console.cloud.google.com (gratis):
 //   1. Crea un proyecto.
-//   2. APIs y servicios → Biblioteca → activa "YouTube Data API v3".
+//   2. APIs y servicios → Biblioteca → activa "YouTube Data API v3" y "YouTube Analytics API".
 //   3. Pantalla de consentimiento OAuth → Externo → pon tu correo. En "Usuarios de
 //      prueba" añade TU PROPIO correo, el del canal. (Sin publicar la app, solo los
 //      usuarios de prueba pueden entrar, y tú te basta.)
@@ -18,8 +18,8 @@
 // Al terminar te imprime un token largo. Ese token es el que guardas como
 // YT_REFRESH_TOKEN y no caduca mientras no le quites el permiso a la app.
 //
-// El permiso que se pide es el mínimo: subir vídeos y ponerles portada. No puede
-// leer tus datos, ni borrar nada, ni tocar vídeos que ya estén publicados.
+// Permisos: subir vídeos y ponerles portada, y LEER el canal y sus estadísticas (para la
+// reseña de los domingos). No puede borrar nada ni tocar vídeos que ya estén publicados.
 
 import { createServer } from "node:http";
 import { randomBytes, createHash } from "node:crypto";
@@ -31,7 +31,12 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 
 const ID = process.env.YT_CLIENT_ID;
 const SECRETO = process.env.YT_CLIENT_SECRET;
-const PERMISO = "https://www.googleapis.com/auth/youtube.upload";
+// Subir vídeos + LEER las estadísticas para la reseña de los domingos (28/11): solo lectura.
+const PERMISO = [
+  "https://www.googleapis.com/auth/youtube.upload",
+  "https://www.googleapis.com/auth/youtube.readonly",
+  "https://www.googleapis.com/auth/yt-analytics.readonly",
+].join(" ");
 
 if (!ID || !SECRETO) {
   console.error("Faltan YT_CLIENT_ID y YT_CLIENT_SECRET. Mira las instrucciones de arriba.");
