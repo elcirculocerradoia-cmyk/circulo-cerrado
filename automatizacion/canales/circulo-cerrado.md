@@ -3,10 +3,16 @@
 ## De qué va el canal
 
 - **Nombre:** Círculo Cerrado.
-- **De una frase (28/11, cambio de Rubén):** **cómo es de verdad ser…** un Navy SEAL, un mafioso,
-  un agente SWAT, un legionario, un controlador aéreo… Vídeos de 12-15 minutos, contados de **tú**,
-  sobre **trabajos y mundos REALES de los que la gente sabe poco** y le dan curiosidad.
-- **Qué se cuenta:** la vida entera, no solo el trabajo: cómo entras, la selección, el
+- **De una frase (28/11, cambio de Rubén):** **cómo es de verdad ser…** un narco, un agente SWAT,
+  el hijo de un narco, un espía… Vídeos de 12-15 minutos, contados de **tú**, sobre **vidas REALES
+  y TURBIAS**: oscuras, peligrosas, secretas, que la gente no conoce y le dan morbo.
+- **Siempre turbio (29/11, Rubén):** nada de oficios normales aunque sean curiosos (controlador
+  aéreo, minero, pescador, astronauta, mayordomo… NO). Tiene que haber peligro, secreto, crimen,
+  violencia cerca o una vida que te destroza.
+- **Las emociones van primero:** el miedo, la culpa, la paranoia, la soledad, el orgullo, la
+  adrenalina, el vacío. Qué sientes dentro del trabajo y qué sientes fuera, en casa, en la cama, en
+  una cena con amigos a los que no puedes contar nada.
+- **Qué se cuenta:** la vida entera, dentro y fuera del trabajo, y lo que sientes en cada parte: cómo entras, la selección, el
   entrenamiento, el trabajo de verdad, un día normal, el dinero, la vida en casa (la pareja, los
   hijos, los amigos, lo que no puedes contar) y **los problemas que ese trabajo te trae en cada
   parte de tu vida** (el cuerpo, el sueño, la cabeza, la familia, el dinero, la ley).
@@ -59,21 +65,23 @@ Y siempre:
 - **Cierre circular:** el final conecta con el principio y la última frase se queda en la cabeza.
 - **Una pregunta al que mira**, que se conteste en pocas palabras: «¿Tú aguantarías la selección?».
 
-## Ideas de temas (para ver la idea; elige tú cada día)
+## Ideas de temas (para ver la idea; elige tú cada día). TODOS turbios.
 
-- **Militares y policías:** Navy SEAL, SWAT, la Legión, francotirador, desactivador de bombas,
-  piloto de caza, submarinista militar, guardaespaldas de un presidente, agente encubierto,
-  guardia de una cárcel de máxima seguridad.
-- **Crimen organizado** (siempre como la trampa que es): mafioso, contable de un cártel, testigo
-  protegido que vive con otra identidad, preso en una cárcel de máxima seguridad.
-- **Oficios extremos:** plataforma petrolífera en alta mar, pescador de cangrejo en Alaska,
-  minero, limpiador de escenas del crimen, controlador aéreo, trabajador en la Antártida,
-  astronauta, médico de urgencias de noche, bombero forestal.
-- **Mundos cerrados:** guardaespaldas de un multimillonario, mayordomo de una familia rica,
-  crupier de un casino, piloto de jet privado, monje de clausura.
+- **Crimen** (siempre como la trampa que es): narco, sicario de un cártel (sin contar cómo
+  mata: su vida y su miedo), mafioso, contable de un cártel, mula, preso en una cárcel de máxima
+  seguridad, testigo protegido con otra identidad, miembro de una banda, falsificador retirado.
+- **Las familias del crimen:** el hijo de un narco, la mujer de un mafioso, el hermano de un
+  sicario, crecer en una familia de la mafia.
+- **Espías y secretos:** espía de la KGB en Occidente, agente encubierto infiltrado en un cártel,
+  agente del Mossad, espía de la Stasi, topo en la policía, informante de la mafia.
+- **Fuerzas especiales y policía al límite:** SWAT, Navy SEAL, la Legión, francotirador,
+  mercenario privado, policía de narcóticos en la frontera, guardia de una cárcel de máxima
+  seguridad, guardaespaldas de un narco o de un dictador.
+- **Lo más oscuro de lo legal:** limpiador de escenas del crimen, negociador de secuestros,
+  forense, cazarrecompensas, verdugo en otra época, periodista que investiga a un cártel.
 
 **Que no esté ya en el historial**, y **varía el mundo**: no dos días seguidos del mismo
-(militar, policía, crimen, mar, medicina, aire, élite…).
+(crimen, familia del crimen, espionaje, militar, policía, cárcel…).
 
 ## El tono
 
@@ -128,6 +136,7 @@ En `resumen.json`:
   - **Nunca `#shorts`** (es vídeo largo) ni de relleno (`#viral`, `#fyp`, `#parati`).
 - **La portada:** como las miniaturas de referencia, y **cada día un diseño distinto**:
   retrato sobre fondo blanco con flecha y texto (rojo y negro), dos o tres caras en fila con su
-  etiqueta en mayúsculas gruesas, o una escena a toda pantalla. Los personajes, muy bien dibujados
-  pero **que se note que están mal**: ojeras, sudor, cara de agotamiento o miedo. Nunca sonriendo
-  ni con mejillas sonrosadas, ni siquiera el jefe. Nada de sangre ni heridas.
+  etiqueta en mayúsculas gruesas, o una escena a toda pantalla. **Las personas de la portada NO son
+  monigotes ni muñecos monos (29/11, Rubén):** parecen **personas de verdad**, normales o
+  **destrozadas**: caras realistas, ojeras, sudor, barba de días, mirada rota. Nunca sonriendo ni
+  con mejillas sonrosadas, ni siquiera el jefe. Nada de sangre ni heridas.

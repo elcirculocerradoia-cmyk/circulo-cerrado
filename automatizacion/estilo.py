@@ -65,13 +65,16 @@ ESTILO = f"{BASE}, {PERSONAS}"      # se mantiene por compatibilidad
 # Nada de mejillas sonrosadas ni medias sonrisas: un jefe de cártel tampoco sonríe.
 # (FLUX schnell no tiene «prompt negativo»: se describe lo que SÍ queremos, sin nombrar lo que no.)
 # Ojo: con «purple circles» pintaba los OJOS morados (28/11): ojos marrones y ojeras grises.
+# 29/11, Rubén: «que no pongas a los personajes monos, que parezcan personas normales o personas
+# destrozadas»: fuera el dibujo animado, ahora pintura digital semirrealista de true crime.
 CARA_PORTADA = (
-    "detailed adult 2D cartoon illustration like a dark documentary YouTube thumbnail, bold clean "
-    "black ink outlines, muted realistic colors with soft cel shading, realistic adult proportions, "
-    "very detailed expressive face: dark brown eyes, heavy dark grey bags and shadows under the tired eyes, "
+    "gritty semi-realistic digital painting of a real ordinary man like a dark true crime documentary "
+    "YouTube thumbnail, realistic human face and proportions, realistic skin texture and pores, "
+    "dramatic hard side light, muted desaturated colors, "
+    "very detailed realistic face: dark brown eyes, heavy dark grey bags and shadows under the tired eyes, "
     "pale sallow greyish skin, sweat on the forehead, unshaven stubble, messy hair, grim haunted "
     "exhausted stare, mouth tightly closed in a worried frown, he looks broken, scared and in deep "
-    "trouble, serious, not cute, not childish, no text, no letters, no words, no watermark"
+    "trouble, serious, not cartoon, not cute, not childish, no text, no letters, no words, no watermark"
 )
 
 # Retrato grande (diseño «retrato»): del pecho para arriba, puede llevar UN objeto en la mano.
@@ -89,9 +92,9 @@ ESTILO_CARA = (
 
 # Escena a toda pantalla (diseño «escena»): manos y objetos, luz de una lámpara.
 ESTILO_ESCENA_PORTADA = (
-    "detailed adult 2D cartoon illustration like a dark documentary YouTube thumbnail, bold clean "
-    "black ink outlines, muted dark realistic colors with soft cel shading, a single dramatic warm "
-    "lamp light from above, deep shadows, cinematic close-up, tense atmosphere, not cute, "
+    "gritty semi-realistic digital painting like a dark true crime documentary YouTube thumbnail, "
+    "realistic people, muted dark desaturated colors, a single dramatic warm "
+    "lamp light from above, deep shadows, cinematic close-up, tense atmosphere, not cartoon, not cute, "
     "not childish, no text, no letters, no words, no watermark"
 )
 
@@ -99,6 +102,13 @@ ESTILO_ESCENA_PORTADA = (
 def trabajos_portada(port: dict) -> list:
     """Las imágenes que hay que pintar para la portada, según su diseño (resumen.json → portada).
     Devuelve [nombre, prompt, ancho, alto]; portada.py las monta."""
+    # En la portada van personas de verdad: si el guion copia «a round-headed stickman» de los
+    # muñecos del vídeo, se quita (29/11).
+    import re
+    limpia = lambda t: re.sub(r"(?i)(a\s+)?round[- ]headed\s+stickman[:,]?\s*|stickman", "a man ",
+                                re.sub(r"(?i)\s*helmet(?= hair)", "", t or "")).strip() or None
+    port = {**port, "imagen": limpia(port.get("imagen")),
+            "personajes": [{**x, "imagen": limpia(x.get("imagen"))} for x in (port.get("personajes") or [])]}
     diseno = port.get("diseno") or "retrato"
     if diseno in ("dos", "tres"):
         return [[f"portada-{i}.jpg", prompt_de(p.get("imagen", "a scared tired man"), estilo=ESTILO_CARA), 768, 768]
