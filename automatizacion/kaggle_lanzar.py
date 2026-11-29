@@ -82,27 +82,24 @@ def lanzar(trabajos, salida: Path, semilla=1234, espera_max=110 * 60):
 
 
 # Una portada de ejemplo de cada diseño (28/11), como las escribiría Claude en resumen.json.
-PORTADAS_PRUEBA = {
-    "retrato": {"diseno": "retrato", "texto": "Sin Vuelta|Atrás",
-                "imagen": "a man in his forties with messy curly black hair and a black mustache, "
-                          "wearing a wrinkled security guard uniform, holding a thick envelope of cash "
-                          "close to his chest"},
+PORTADAS_PRUEBA = {     # 29/11: temas turbios y personas realistas
+    "retrato": {"diseno": "retrato", "texto": "Hijo De|Un Narco",
+                "imagen": "a young man in his twenties with short black hair and a thin mustache, "
+                          "wearing an expensive white shirt with a gold chain, holding a small "
+                          "black velvet watch box close to his chest"},
     "dos": {"diseno": "dos", "personajes": [
-        {"etiqueta": "NIVEL 1", "imagen": "a young man in his twenties with short messy brown hair, "
-                                          "wearing a cheap grey hoodie, holding a cardboard delivery box"},
-        {"etiqueta": "NIVEL 8", "imagen": "the same man ten years older with short messy brown hair and "
-                                          "grey temples, wearing an expensive black suit and a gold watch"}]},
+        {"etiqueta": "EN EL CÁRTEL", "imagen": "a man in his thirties with short black hair and stubble, "
+                                               "wearing a dark leather jacket"},
+        {"etiqueta": "EN CASA", "imagen": "the same man with short black hair, wearing a wrinkled white "
+                                          "t-shirt, sitting awake at night"}]},
     "tres": {"diseno": "tres", "personajes": [
-        {"etiqueta": "EL CHÓFER", "imagen": "a bald man in his fifties with a grey mustache, wearing a "
-                                            "black chauffeur cap and jacket"},
-        {"etiqueta": "EL DUEÑO", "imagen": "an older man with slicked-back white hair, wearing a navy "
-                                           "suit with an open collar and a heavy gold chain"},
-        {"etiqueta": "EL CONTABLE", "imagen": "a thin man in his thirties with round glasses and neat "
-                                              "black hair, wearing a white shirt and a loose tie"}]},
-    "escena": {"diseno": "escena", "texto": "No Contestes",
-               "imagen": "first person view of a man's hand resting on a dark wooden table next to a glass "
-                         "of whisky with ice under a hanging lamp, his other hand holding a ringing "
-                         "smartphone with a green and a red call button"},
+        {"etiqueta": "ESPÍA", "imagen": "a man in his forties with neat grey hair, wearing a grey trench coat"},
+        {"etiqueta": "TRAIDOR", "imagen": "the same man older with thin grey hair, wearing a dark suit, "
+                                          "staring straight ahead"},
+        {"etiqueta": "SOLO", "imagen": "the same man old with white hair, wearing a cheap cardigan"}]},
+    "escena": {"diseno": "escena", "texto": "No Salgas",
+               "imagen": "first person view of a man's hands on a kitchen table at night counting stacks of "
+                         "banknotes under a hanging lamp, a phone lighting up next to them"},
 }
 
 
