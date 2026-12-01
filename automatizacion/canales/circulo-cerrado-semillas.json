@@ -1,0 +1,37 @@
+{
+  "_nota": "Banco de semillas (01/12, Rubén): cada día guion.sh elige al azar 1 entorno y 1 fallo crítico, sin repetir el entorno del día anterior. Se pueden añadir entornos y fallos aquí.",
+  "entornos": {
+    "Buceo en cuevas / cenotes": [
+      "se levanta el sedimento y la visibilidad cae a cero",
+      "se rompe el hilo guía",
+      "falla el regulador secundario"
+    ],
+    "Alta montaña / Ártico": [
+      "una grieta oculta en el glaciar",
+      "pierdes los guantes en plena ventisca",
+      "hipotermia en fase dos",
+      "una avalancha de noche"
+    ],
+    "Alta mar / barco a la deriva": [
+      "una vía de agua en la sala de máquinas",
+      "la balsa salvavidas está pinchada",
+      "una tormenta eléctrica sin radio"
+    ],
+    "Espeleología / minas abandonadas": [
+      "se derrumba la galería",
+      "gas metano y falta de oxígeno",
+      "la batería del frontal está al diez por ciento",
+      "crecida de agua subterránea"
+    ],
+    "Desierto / selva remota": [
+      "una picadura venenosa sin antídoto",
+      "deshidratación severa",
+      "pierdes el rumbo tras una tormenta de arena o de lluvia"
+    ],
+    "Estructuras aisladas (faro, torre, estación)": [
+      "incendio en la sala de generadores",
+      "bloqueado durante días por la nieve o el oleaje extremo",
+      "una fuga tóxica"
+    ]
+  }
+}

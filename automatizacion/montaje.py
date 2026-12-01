@@ -3,7 +3,8 @@ Paso 4: el montaje con ffmpeg. Imágenes fijas con zoom lento (Ken Burns) + la v
 
     cd CARPETA_DEL_VIDEO && python3 .../automatizacion/montaje.py
 
-Lee imagenes/001.jpg… (una por escena), tiempos.json y assets/voz.wav.
+Lee imagenes/NNN.jpg (una por cada escena que estrena imagen: 01/12, ~24 planos de ~35 s),
+tiempos.json, escenas.json y assets/voz.wav.
 Deja video.mp4: 1920×1080, 30 fps, H.264 + AAC.
 
 Cada fotograma del zoom lo calcula Pillow con precisión de FRACCIÓN de píxel y se le pasa
@@ -30,13 +31,20 @@ ZOOM = 0.08          # cuánto se acerca (o se aleja) en cada imagen: del 100 % 
 # Movimientos, por turnos, para que no sean todos iguales. Cada uno da, para t de 0 a 1
 # (principio y final del clip), el zoom y dónde está la ventana: fx y fy van de 0 (pegada a
 # la izquierda / arriba) a 1 (pegada a la derecha / abajo).
+# 01/12: con planos de ~35 s el 8 % apenas se nota: en los largos se acerca hasta un 20 %.
 MOVIMIENTOS = [
-    lambda t: (1 + ZOOM * t, 0.5, 0.5),                  # acercarse al centro
-    lambda t: (1 + ZOOM * (1 - t), 0.5, 0.5),            # alejarse desde el centro
-    lambda t: (1 + ZOOM, t, 0.5),                        # deslizarse de izquierda a derecha
-    lambda t: (1 + ZOOM * t, 0.5, 0.3),                  # acercarse a la parte de arriba (caras)
-    lambda t: (1 + ZOOM, 1 - t, 0.5),                    # deslizarse de derecha a izquierda
+    lambda t, Z: (1 + Z * t, 0.5, 0.5),                  # acercarse al centro
+    lambda t, Z: (1 + Z * (1 - t), 0.5, 0.5),            # alejarse desde el centro
+    lambda t, Z: (1 + Z, t, 0.5),                        # deslizarse de izquierda a derecha
+    lambda t, Z: (1 + Z * t, 0.5, 0.3),                  # acercarse a la parte de arriba (caras)
+    lambda t, Z: (1 + Z, 1 - t, 0.5),                    # deslizarse de derecha a izquierda
 ]
+
+
+def zoom_para(n):
+    """8 % en un plano de 4-5 s; 20 % en uno de 30 s o más."""
+    seg = n / FPS
+    return ZOOM + (0.20 - ZOOM) * min(1, max(0, (seg - 5) / 25))
 
 def morir(m):
     print(f"\nERROR: {m}", file=sys.stderr)
@@ -70,7 +78,7 @@ def clip(mov, img, n, destino):
                           stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         for k in range(n):
-            z, fx, fy = MOVIMIENTOS[mov](suave(k / max(n - 1, 1)))
+            z, fx, fy = MOVIMIENTOS[mov](suave(k / max(n - 1, 1)), zoom_para(n))
             vw, vh = bw / z, bh / z                       # la ventana que se ve, en la imagen
             x0 = bx + (bw - vw) * fx
             y0 = by + (bh - vh) * fy
@@ -93,23 +101,31 @@ def main():
         escenas = json.loads(Path("escenas.json").read_text(encoding="utf-8"))["escenas"]
     except (FileNotFoundError, KeyError):
         escenas = []
-    movs = [CAMARA.get((escenas[i].get("camara") if i < len(escenas) else "") or "", i % len(MOVIMIENTOS))
-            for i in range(len(tiempos))]
-    imgs = sorted(Path("imagenes").glob("[0-9][0-9][0-9].jpg"))   # no la de la portada
-    if len(imgs) != len(tiempos):
-        morir(f"Hay {len(imgs)} imágenes y {len(tiempos)} escenas en tiempos.json.")
+    # 01/12: una escena sin «imagen» sigue con la de la escena anterior: se juntan en un PLANO.
+    # planos = [(primera escena, última escena + 1)]. Si todas tienen imagen, un plano por escena.
+    if escenas and len(escenas) != len(tiempos):
+        morir(f"Hay {len(escenas)} escenas en escenas.json y {len(tiempos)} en tiempos.json.")
+    starts = [i for i in range(len(tiempos))
+              if not escenas or i == 0 or (escenas[i].get("imagen") or "").strip()]
+    planos = list(zip(starts, starts[1:] + [len(tiempos)]))
+    imgs = [Path("imagenes") / f"{a + 1:03d}.jpg" for a, _ in planos]
+    falta = [x.name for x in imgs if not x.exists()]
+    if falta:
+        morir(f"Faltan imágenes: {falta[:10]}")
+    movs = [CAMARA.get((escenas[a].get("camara") if escenas else "") or "", k % len(MOVIMIENTOS))
+            for k, (a, _) in enumerate(planos)]
     if not Path("assets/voz.wav").exists():
         morir("Falta assets/voz.wav.")
 
     # Fotogramas exactos: el corte de cada escena se redondea al fotograma, sobre el
     # tiempo ACUMULADO, para que en 12 minutos no se descuadre con la voz.
     cortes = [round(t["inicio"] * FPS) for t in tiempos] + [round(tiempos[-1]["fin"] * FPS)]
-    cuadros = [max(1, b - a) for a, b in zip(cortes, cortes[1:])]
+    cuadros = [max(1, cortes[b] - cortes[a]) for a, b in planos]
 
     tmp = Path("clips")
     tmp.mkdir(exist_ok=True)
     trabajos = os.cpu_count() or 4
-    print(f"==> Montando {len(imgs)} clips con zoom lento ({trabajos} a la vez)", flush=True)
+    print(f"==> Montando {len(imgs)} planos ({len(tiempos)} frases) con zoom lento ({trabajos} a la vez)", flush=True)
     with ThreadPoolExecutor(trabajos) as ex:
         futuros = [ex.submit(clip, movs[i], img, n, tmp / f"{i + 1:03d}.mp4")
                    for i, (img, n) in enumerate(zip(imgs, cuadros))]
@@ -118,7 +134,7 @@ def main():
                 f.result()
             except RuntimeError as e:
                 morir(str(e))
-            if k % 25 == 0:
+            if k % 5 == 0:
                 print(f"  {k}/{len(futuros)}", flush=True)
 
     lista = tmp / "lista.txt"

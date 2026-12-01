@@ -36,6 +36,23 @@ fi
   if [ -s "$HISTORIAL" ]; then tail -n 90 "$HISTORIAL"; else echo "Todavía nada: este es el primero."; fi
   if [ -n "$IDEA" ]; then
     printf '\n---\n\n## La idea de hoy (manda sobre la elección de historia)\n\n%s\n' "$IDEA"
+  else
+    # 01/12: banco de semillas. Al azar, 1 entorno + 1 fallo crítico, sin repetir el entorno de ayer.
+    printf '\n---\n\n## La semilla de hoy (obligatoria)\n\n'
+    python3 - "$AQUI/canales/circulo-cerrado-semillas.json" "$HISTORIAL" <<'PY'
+import json, random, sys
+from pathlib import Path
+banco = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["entornos"]
+h = Path(sys.argv[2])
+lineas = [l for l in (h.read_text(encoding="utf-8").splitlines() if h.exists() else []) if l.startswith("- ")]
+ayer = (lineas[-1].split(" · ")[1].strip() if lineas and len(lineas[-1].split(" · ")) > 1 else "")
+opciones = [e for e in banco if e != ayer] or list(banco)
+entorno = random.choice(opciones)
+fallo = random.choice(banco[entorno])
+print(f"- **Entorno:** {entorno}\n- **Fallo crítico:** {fallo}\n")
+print(f"Pon `\"mundo\": \"{entorno}\"` en resumen.json, tal cual. El lugar concreto, el país, la época y "
+      "el resto de lo que sale mal los eliges tú; que no se parezca a ningún vídeo del historial.")
+PY
   fi
 } > encargo.md
 

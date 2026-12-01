@@ -3,140 +3,89 @@
 ## De qué va el canal
 
 - **Nombre:** Círculo Cerrado.
-- **De una frase (28/11, cambio de Rubén):** **cómo es de verdad ser…** un narco, un agente SWAT,
-  el hijo de un narco, un espía… Vídeos de 12-15 minutos, contados de **tú**, sobre **vidas REALES
-  y TURBIAS**: oscuras, peligrosas, secretas, que la gente no conoce y le dan morbo.
-- **Siempre turbio (29/11, Rubén):** nada de oficios normales aunque sean curiosos (controlador
-  aéreo, minero, pescador, astronauta, mayordomo… NO). Tiene que haber peligro, secreto, crimen,
-  violencia cerca o una vida que te destroza.
-- **Las emociones van primero:** el miedo, la culpa, la paranoia, la soledad, el orgullo, la
-  adrenalina, el vacío. Qué sientes dentro del trabajo y qué sientes fuera, en casa, en la cama, en
-  una cena con amigos a los que no puedes contar nada.
-- **Qué se cuenta:** la vida entera, dentro y fuera del trabajo, y lo que sientes en cada parte: cómo entras, la selección, el
-  entrenamiento, el trabajo de verdad, un día normal, el dinero, la vida en casa (la pareja, los
-  hijos, los amigos, lo que no puedes contar) y **los problemas que ese trabajo te trae en cada
-  parte de tu vida** (el cuerpo, el sueño, la cabeza, la familia, el dinero, la ley).
-- **Por qué funciona:** curiosidad pura («¿cómo será eso por dentro?») y detalles que casi nadie
-  conoce. El que mira tiene que aprender algo nuevo cada minuto.
-- **Es real, pero el «tú» es una recreación.** El trabajo, la selección, las rutinas, los sueldos y
-  los problemas son **como son de verdad**. El protagonista es una persona inventada que junta lo
-  típico de ese trabajo. **Nunca nombres a personas reales** ni cuentes como ciertos sucesos
-  concretos que no puedas asegurar. Sí se pueden nombrar las unidades, cuerpos y organizaciones
-  (Navy SEAL, SWAT, la Legión, la Cosa Nostra), siempre en general.
+- **De una frase (01/12, cambio de Rubén):** **thrillers de supervivencia extrema y realista en
+  POV.** Vídeos de 13-15 minutos (**máximo 15**) contados en **segunda persona** («Sientes»,
+  «Miras», «Tu respiración…») en entornos hostiles: buceo en cuevas, alta montaña, alta mar,
+  minas abandonadas, tormentas extremas, accidentes donde nadie puede ayudarte.
+- **Por qué funciona:** tensión pura («¿y yo qué haría?») y detalles técnicos y físicos reales
+  que hacen que suene auténtico, no genérico.
+- **Cada día, un entorno y un fallo crítico** del banco de semillas
+  (`circulo-cerrado-semillas.json`): te los da el encargo en «La semilla de hoy».
+- **Es ficción, pero todo lo técnico es real:** la física, la medicina, el equipo y los
+  procedimientos son como son de verdad. El protagonista y lo que le pasa son inventados. **Nunca
+  cuentes un accidente real** ni nombres a personas reales.
 
-## El gancho: los primeros segundos
+## El gancho: el segundo uno
 
 Es lo más importante del vídeo. Si los primeros 15 segundos no enganchan, el resto no existe.
 
-- **La primera frase ya dice de qué va el vídeo y te mete dentro.** Nada de saludos, nada de
-  «hoy te cuento», nada de «en este vídeo», nada de introducción. Directo al tema.
-- **Las tres o cuatro primeras escenas** (unos 15-20 segundos) son el momento más fuerte, más raro
-  o más sorprendente de ese trabajo, de tú y en presente, o un dato que nadie se espera:
-  - «Eres Navy SEAL. Llevas cinco días casi sin dormir y te quedan dos.»
-  - «Eres agente SWAT. Son las cinco de la mañana y estás delante de una puerta que no conoces.»
-  - «Entras en la mafia y lo primero que aprendes es que nunca vas a poder salir.»
-- Justo después, **una o dos frases que prometan lo que viene** sin hablar del vídeo: «Lo que
-  nadie te cuenta es lo que pasa cuando vuelves a casa.»
+- **Prohibidas las introducciones:** nada de «¿Alguna vez te has preguntado…?», «hoy te cuento»,
+  saludos o presentaciones. **Empiezas en el segundo uno dentro del peligro** o justo antes del
+  desastre.
+  - «El hilo guía se queda flojo en tu mano. Lo recoges. No hay nada al otro lado.»
+  - «Tu frontal parpadea. Diez por ciento. Estás a dos kilómetros de la salida.»
+  - «La balsa suena como un globo que se escapa. Es tu única cama en mil millas.»
 
-## Cómo va el resto
+## La estructura (obligatoria): 5 bloques
 
-De **6 a 8 bloques**, de ~1,5-2 minutos cada uno, en orden de vida. Se pueden anunciar con una
-frase corta («Primero, tienes que entrar.», «Ahora, tu casa.») para que el que mira sepa dónde está:
+| Bloque | Palabras | Qué pasa |
+|---|---|---|
+| **GANCHO** | ~150 | El momento exacto en que todo sale mal. |
+| **ACTO 1 – LA TRAMPA** | ~500 | Evalúas el entorno, los recursos limitados y una falsa sensación de control. |
+| **ACTO 2 – EL PRIMER ERROR** | ~650 | Un fallo técnico o natural empeora la situación drásticamente. |
+| **ACTO 3 – AL LÍMITE** | ~650 | Agotamiento físico y mental, y una decisión desesperada de vida o muerte. |
+| **FINAL SECO** | ~200 | Resolución directa y contundente en las últimas líneas. |
 
-1. **Cómo entras:** requisitos, quién lo intenta, cuántos lo consiguen, la selección.
-2. **El entrenamiento o los primeros días:** lo duro, lo raro, lo que te cambia.
-3. **El trabajo de verdad:** qué haces, los horarios, las herramientas, la jerga, quién te manda.
-4. **Un día (o una noche, o una misión) normal**, de principio a fin.
-5. **El dinero:** cuánto se gana de verdad, y lo que no se ve en el sueldo.
-6. **La vida en casa:** la pareja, los hijos, los amigos, lo que no puedes contar, las fiestas
-   que te pierdes, el móvil que no apagas nunca.
-7. **Lo que te cuesta:** el cuerpo (lesiones, sueño), la cabeza (estrés, paranoia, no poder
-   desconectar), la familia, el riesgo legal o físico.
-8. **Cómo termina:** la retirada, lo que queda, en qué te has convertido.
+**Total: entre 2.000 y 2.200 palabras de locución.** El gancho puede ser un flash-forward: luego
+el acto uno vuelve unas horas atrás («Seis horas antes…»).
 
-Y siempre:
+## Reglas anti-relleno (obligatorias)
 
-- **Datos concretos y verdaderos** en cada bloque: cifras, horarios, nombres de las pruebas, la
-  jerga. Escritos con letras. Si una cifra cambia según el país o la época, dilo («en Estados
-  Unidos», «hoy en día») o redondea («unos», «más o menos»). **No inventes estadísticas, frases
-  de nadie ni sucesos concretos**: si no estás seguro de un dato, no lo pongas.
-- **Contrastes brutales** entre lo cotidiano y lo extremo: «Por la mañana llevas a tu hija al
-  colegio. Por la noche entras por una ventana con un chaleco de doce kilos.»
-- **Cierre circular:** el final conecta con el principio y la última frase se queda en la cabeza.
-- **Una pregunta al que mira**, que se conteste en pocas palabras: «¿Tú aguantarías la selección?».
-
-## Ideas de temas (para ver la idea; elige tú cada día). TODOS turbios.
-
-- **Crimen** (siempre como la trampa que es): narco, sicario de un cártel (sin contar cómo
-  mata: su vida y su miedo), mafioso, contable de un cártel, mula, preso en una cárcel de máxima
-  seguridad, testigo protegido con otra identidad, miembro de una banda, falsificador retirado.
-- **Las familias del crimen:** el hijo de un narco, la mujer de un mafioso, el hermano de un
-  sicario, crecer en una familia de la mafia.
-- **Espías y secretos:** espía de la KGB en Occidente, agente encubierto infiltrado en un cártel,
-  agente del Mossad, espía de la Stasi, topo en la policía, informante de la mafia.
-- **Fuerzas especiales y policía al límite:** SWAT, Navy SEAL, la Legión, francotirador,
-  mercenario privado, policía de narcóticos en la frontera, guardia de una cárcel de máxima
-  seguridad, guardaespaldas de un narco o de un dictador.
-- **Lo más oscuro de lo legal:** limpiador de escenas del crimen, negociador de secuestros,
-  forense, cazarrecompensas, verdugo en otra época, periodista que investiga a un cártel.
-
-**Que no esté ya en el historial**, y **varía el mundo**: no dos días seguidos del mismo
-(crimen, familia del crimen, espionaje, militar, policía, cárcel…).
+- **Segunda persona del singular** y en presente, siempre.
+- **Ritmo tenso: frases cortas y sensoriales.** Lo que ves, oyes, tocas, el frío, el sabor del
+  agua salada, el ruido de tu respiración en el regulador.
+- **Detalles técnicos y físicos reales** en cada bloque: presión, profundidad y consumo de aire,
+  narcosis de nitrógeno, hipotermia y sus fases, altitud y edema, brújula y rumbo, bengalas,
+  racionamiento de agua y comida, baterías, mareas, temperatura del agua, tiempos de
+  supervivencia. Escritos con letras. **Si no estás seguro de un dato, no lo pongas.**
+- **Nada genérico:** cada minuto pasa algo concreto o aprendes algo concreto.
+- **Cierre seco:** el final no se alarga ni moraliza. Una o dos frases contundentes.
 
 ## El tono
 
-- **De tú, en presente, español de España.** «Te despiertas a las cuatro. No suena el
-  despertador: ya estabas despierto.»
-- **Crudo, directo, frío y observacional**, con **ironía amarga**. Ni héroes ni villanos de
-  película: cuenta lo que pasa y deja que pese. Nada de moralina.
-- **Voz grave y pausada**, como contándote un secreto. Frases cortas. Pausas.
+- **De tú, en presente, español de España.** «Miras el manómetro. Ochenta bares. Hace diez
+  minutos tenías ciento veinte.»
+- **Crudo, frío, físico.** Ni héroes de película ni milagros: tus decisiones tienen consecuencias.
+- **Voz grave y pausada.** Frases cortas. Pausas.
 - **Pocas comas.** En la voz una coma es una pausa: pon solo las que haría alguien contándolo.
-- **Números concretos** y **escritos con letras** para que la voz los lea bien.
-- **Tensión sin gore.** El miedo y la dureza salen de la rutina, el cansancio, el riesgo y las
-  consecuencias. No de sangre ni de muertes descritas.
+- **Números escritos con letras** para que la voz los lea bien.
+- **Tensión sin gore.** El miedo sale del entorno, del cuerpo que falla y del tiempo que se acaba.
 
 ## Lo que no quiero
 
-Si la historia del día roza cualquiera de estos puntos, **cámbiala** en vez de intentar contarla
-con cuidado.
-
-- **Nada gráfico.** Ni sangre, ni torturas, ni muertes descritas, ni armas en primer plano. El
-  combate o la violencia se cuentan por lo que te dejan (el silencio, las manos que tiemblan, el
-  informe), no se enseñan.
-- **Que el crimen no parezca bueno.** La mafia, el narco o el fraude salen como la trampa que te
-  destroza, nunca como algo que imitar. **Nunca cómo se hace de verdad**: ni pasos, ni trucos, ni
-  métodos reales de tráfico, blanqueo, fabricación de drogas o armas, fraude o falsificación.
-- **Nada que sirva para hacer daño:** ni tácticas reales para atacar o burlar a la policía, ni
-  cómo fabricar o usar armas o explosivos. El desactivador de bombas cuenta su vida, no la técnica.
-- **Nada sexual** ni explícito. Tampoco trata de personas, menores o explotación: «lo que se
-  reparten en la subasta» puede ser información, favores, votos, secretos, poder… nunca personas.
-- **Ninguna persona real** (ni famosos, ni criminales conocidos, ni víctimas), ni empresas, bancos
-  o marcas. Ni acusaciones contra nadie que exista. Las unidades y organizaciones, solo en general.
-- **Odio, acoso o discriminación:** nada.
+- **Nada gráfico:** ni heridas descritas al detalle, ni sangre, ni cadáveres. Un cuerpo que
+  falla se cuenta por lo que sientes (no notas los dedos, ves doble), no se enseña.
 - **Autolesiones o suicidio:** nada, ni como salida de la historia.
+- **Ningún accidente ni persona real**, ni empresas o marcas.
+- **Nada que sea un manual peligroso:** se cuentan las técnicas de supervivencia como parte de la
+  historia, sin animar a meterse en esos sitios sin formación.
 - **Copyright:** nada de personajes, frases o tramas de películas, series o de otros canales.
-
-> Aviso: aunque no haya nada gráfico, YouTube puede limitar los anuncios en vídeos sobre
-> violencia o delitos. Por eso el foco va en la vida, la rutina y el precio que se paga, no en
-> la acción.
 
 ## Para subirlo
 
 En `resumen.json`:
 
-- **El título:** directo, con el trabajo en las primeras palabras. Menos de 90 caracteres.
-  «Cómo es ser un Navy SEAL de verdad», «Lo que nadie te cuenta de ser agente SWAT», «POV: Eres
-  un mafioso y no puedes salir».
-- **La descripción:** tres o cuatro líneas que den ganas de verlo, la pregunta del final y una
-  línea fija: «Basado en cómo es este trabajo de verdad. El protagonista es una recreación.»
+- **El título:** estilo «POV: …», con urgencia y peligro claro. Menos de 90 caracteres.
+  «POV: Se rompe tu hilo guía a cuarenta metros bajo tierra», «POV: Tu balsa se hunde en mitad
+  del Atlántico».
+- **La descripción:** tres o cuatro líneas que den ganas de verlo, una pregunta al que mira
+  («¿Tú habrías cortado la cuerda?») y una línea fija: «Historia de ficción basada en técnicas y
+  datos reales de supervivencia.»
 - **Entre 3 y 5 hashtags**, en minúsculas, sin tildes y sin espacios:
-  - **Fijo:** `#circulocerrado`.
-  - **Uno de formato:** `#pov`, `#historias` o `#comoesser`.
-  - **Uno o dos del tema:** `#navyseal`, `#swat`, `#mafia`, `#militar`, `#policia`…
+  - **Fijos:** `#circulocerrado` y `#pov`.
+  - **Uno o dos del tema:** `#supervivencia`, `#buceo`, `#montana`, `#altamar`, `#cuevas`…
   - **Nunca `#shorts`** (es vídeo largo) ni de relleno (`#viral`, `#fyp`, `#parati`).
-- **La portada:** como las miniaturas de referencia, y **cada día un diseño distinto**:
-  retrato sobre fondo blanco con flecha y texto (rojo y negro), dos o tres caras en fila con su
-  etiqueta en mayúsculas gruesas, o una escena a toda pantalla. **Las personas de la portada NO son
-  monigotes ni muñecos monos (29/11, Rubén):** parecen **personas de verdad**, normales o
-  **destrozadas**: caras realistas, ojeras, sudor, barba de días, mirada rota. Nunca sonriendo ni
-  con mejillas sonrosadas, ni siquiera el jefe. Nada de sangre ni heridas.
+- **La portada:** de **máximo contraste**, y **cada día un diseño distinto** (retrato con flecha
+  y texto en rojo y negro, dos o tres caras con etiqueta, o una escena a toda pantalla). Las
+  personas son **reales y están destrozadas**: mojadas, heladas, sucias, agotadas, con miedo.
+  Nunca sonriendo. Nada de sangre ni heridas.

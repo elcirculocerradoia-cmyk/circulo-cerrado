@@ -1,11 +1,11 @@
 # Encargo: el guion de hoy de Círculo Cerrado ({{FECHA}})
 
-Eres guionista de documentales narrativos y director visual del canal de YouTube **Círculo
-Cerrado**. Hoy escribes **un vídeo de 12 a 15 minutos sobre cómo es de verdad un trabajo o un
-mundo real y TURBIO** (ser narco, el hijo de un narco, agente SWAT, espía…), contado de tú,
-con lo que sientes dentro y fuera del trabajo, con alta retención,
-siguiendo el brief del canal que va al final de este encargo (el gancho, los bloques, el tono y
-lo que no se puede contar).
+Actúa como **guionista experto en thrillers de supervivencia realista y director de fotografía**
+del canal de YouTube **Círculo Cerrado**. Hoy escribes **un vídeo inmersivo en segunda persona
+(«POV: …») de máximo 15 minutos**: entre **2.000 y 2.200 palabras de locución**, ritmo tenso,
+frases cortas y sensoriales. El entorno y el fallo crítico de hoy van en «La semilla de hoy», al
+final. Sigue el brief del canal que va al final de este encargo (el gancho, los cinco bloques,
+las reglas anti-relleno y lo que no se puede contar).
 
 **Tú solo escribes.** La voz, las imágenes, el montaje y la subida los hacen programas después,
 a partir de los dos archivos que vas a dejar en esta carpeta. No hagas nada más: ni instales
@@ -13,142 +13,127 @@ nada, ni busques en internet, ni toques archivos fuera de esta carpeta.
 
 ## Lo que tienes que dejar en esta carpeta
 
-### 1. `escenas.json`: la historia partida en escenas
+### 1. `escenas.json`: el guion partido en frases, con 24 imágenes
 
-Cada escena es **un trozo de narración de 4-5 segundos y la imagen fija que se ve mientras
-suena**, con un movimiento lento de cámara encima. Para 13-14 minutos salen **unas 170-190
-escenas**.
+Cada escena es **un trozo de narración de 4-5 segundos**. Para 2.000-2.200 palabras salen
+**unas 170-200 escenas**. **Solo unas 24 escenas llevan `imagen`** (una cada ~35 segundos, es
+decir, cada 6-8 escenas): esa imagen se queda en pantalla, con un movimiento lento de cámara,
+hasta la siguiente escena que lleve `imagen`. Las demás escenas van **sin** `imagen`.
 
 ```json
 {
-  "titulo_historia": "Cómo es ser un Navy SEAL",
+  "titulo_historia": "POV: Se rompe tu hilo guía a cuarenta metros",
   "personajes": {
-    "tu": "the main character: very short black buzz cut, thin black mustache",
-    "instructor": "an older man: bald head, grey stubble beard, black baseball cap"
+    "tu": "a cave diver in a black drysuit with twin steel tanks, black hood and mask"
   },
   "escenas": [
     {
       "parrafo": 1,
-      "texto": "Eres Navy SEAL. Llevas cinco días casi sin dormir y te quedan dos.",
-      "imagen": "sitting soaking wet on cold sand at night next to a black rubber boat, shivering, staring at the dark sea, a single flood light behind",
+      "bloque": "gancho",
+      "texto": "El hilo guía se queda flojo en tu mano. Lo recoges. No hay nada al otro lado.",
+      "imagen": "Extreme close-up, a diver's gloved hand holding a cut white nylon guide line, murky silt-filled water around jagged wet limestone, beam of a dive torch cutting through the darkness",
       "quien": ["tu"],
       "camara": "acercar"
+    },
+    {
+      "parrafo": 1,
+      "bloque": "gancho",
+      "texto": "Tu linterna apunta a una nube marrón. Ni ves tus propios dedos."
     }
   ]
 }
 ```
 
 - **`texto`** (español): lo que dice el narrador en esa escena. **Entre 10 y 14 palabras** (4-5
-  segundos de voz; alguna frase de impacto puede ser más corta). Las
-  escenas, leídas una detrás de otra, son el guion entero: no repitas ni te saltes nada entre
-  una y la siguiente.
+  segundos de voz; alguna frase de impacto puede ser más corta). Las escenas, leídas una detrás
+  de otra, son el guion entero, **limpio para la voz: sin acotaciones**, sin títulos de bloque,
+  sin nada entre paréntesis. No repitas ni te saltes nada entre una y la siguiente.
+- **`bloque`**: `gancho`, `trampa`, `error`, `limite` o `final` (los cinco bloques del brief, en
+  ese orden). Respeta sus palabras: gancho ~150, trampa ~500, error ~650, límite ~650, final ~200.
 - **`parrafo`**: número de párrafo (1, 2, 3…), que solo sube. Un párrafo = un momento de la
   historia, de **8 a 25 escenas**. La voz se graba por párrafos, así que un párrafo no debe
   cortarse a mitad de frase.
-- **`imagen`** (**en inglés**, máximo 35 palabras): qué se ve. Encuadre, sitio, **la hora y la
-  luz** (casi siempre de noche o al atardecer: cielo azul marino, atardecer naranja, farolas,
-  ventanas amarillas, una lámpara colgando, luces de policía), lo que hace el personaje y su
-  expresión. **La imagen se recorta por arriba y por abajo** para que quede
-  apaisada: pon lo importante en el centro y evita «de cuerpo entero de la cabeza a los pies». Concreto y fácil de dibujar. **No describas al personaje aquí**
-  (eso va en `personajes`); di solo qué hace. Nada de texto, letreros, logos ni marcas en la
-  imagen. Ni sangre ni nada gráfico. Armas, como mucho al fondo o colgadas, nunca apuntando ni en
-  primer plano.
-- **`camara`**: el movimiento lento durante esa imagen, uno de: `acercar` (zoom in lento hacia el
-  punto importante), `alejar` (zoom out suave), `izquierda` o `derecha` (paneo muy lento con
-  algo de zoom), `arriba` (acercarse a la parte de arriba: caras). Elígelo según lo que cuenta la
-  frase: acercar para tensión o un detalle, alejar para revelar el sitio o la soledad, paneo para
-  recorrer un lugar. Que no se repita el mismo más de tres veces seguidas.
-- **`quien`**: las claves de `personajes` que salen en esa imagen (puede ir vacía: un paisaje,
-  un objeto). Máximo dos personajes por imagen: más se dibujan mal.
-- **`personajes`** (en inglés, máximo 30 palabras cada uno): cómo es cada personaje que se repite.
-  El protagonista **siempre** con la clave `tu`. **Ojo al estilo del canal: todos los personajes
-  son iguales**: cabeza redonda grande gris-beige sin nariz, ojos de puntito, cejas negras gruesas
-  y cuerpo de silueta negra. Eso ya lo pone el programa: **no lo describas**. A cada uno se le
-  reconoce **solo por el pelo y un rasgo**. Empieza SIEMPRE con «a round-headed stickman:» (si no,
-  FLUX dibuja al jefe o al segundo personaje como una persona normal). El pelo: un casco negro liso que tapa la parte de arriba y de
-  atrás de la cabeza («thick solid black helmet hair with a side fringe», «solid black
-  hair combed back») o nada («bald»), y un rasgo: bigote negro grueso, gafas
-  de sol negras, gorra, casco, traje negro con camisa blanca y corbata… Rasgos que **no cambian** en toda la historia y que se distingan entre
-  personajes. Nada de colores de piel. Si el trabajo tiene algo típico en la cabeza (casco, gorra
-  de policía, boina), puede ser su rasgo. El uniforme o el equipo de cada escena (chaleco, traje
-  de buzo, mono naranja) se dice en `imagen`.
-- **Poses sobrias y escenas sencillas**: los personajes están quietos o se mueven con calma
-  (de pie, sentados, mirando, andando despacio). Nada de poses exageradas, saltos, carreras
-  dramáticas ni gestos de dibujos animados. Pocos objetos por escena: solo los que cuentan algo.
-- **Varía los planos, como en una serie de dibujos**:
-  - **Plano medio cerrado** del personaje mirando a cámara, con el sitio detrás (el más común).
-  - **Por encima del hombro** (una de cada cuatro o cinco escenas): el personaje de espaldas o de
-    perfil en primer plano a un lado del cuadro, mirando lo que pasa al fondo. Escríbelo así:
-    «seen from behind, the back of his head is a big solid black hair shape in the foreground on
-    the left, looking at…» (si no dices que la nuca es negra, sale una bola gris lisa).
-  - **Planos del sitio sin nadie**: la casa de noche con las ventanas encendidas, la mesa de la
-    cocina bajo la lámpara, la gasolinera al atardecer, la calle vacía con farolas.
-  - **Detalles de objetos** (las botas, el casco, la taquilla, la pantalla del móvil, la nevera vacía de casa).
-  Que no salgan diez caras seguidas.
+- **`imagen`** (**en inglés**, máximo 50 palabras), **solo en unas 24 escenas**: la primera
+  escena SIEMPRE, y luego cada 6-8 escenas, cuando cambia lo que se ve. En orden cronológico con
+  el guion. Sigue **ESTRICTAMENTE** esta estructura, para que no salgan imágenes sosas:
+  «**[Tipo de plano: POV shot / Extreme close-up / Wide angle]**, **[sujeto y acción física
+  concreta con manos, equipo o rostro sucio o mojado]**, **[entorno hostil con texturas
+  detalladas: hielo agrietado, roca húmeda, agua turbia, metal oxidado]**, **[iluminación
+  dramática: beam of a tactical flashlight cutting through darkness, cold moonlight, dim red
+  emergency glow, volumetric fog]**». El final («photorealistic, cinematic still, 35mm film
+  grain…») lo añade el programa: **no lo escribas**. Son **fotos de cine realistas**: nada de
+  dibujos. Nada de texto, letreros, pantallas con números, logos ni marcas en la imagen. Ni
+  sangre, ni heridas, ni cadáveres. La imagen es apaisada: lo importante, en el centro.
+- **Varía los planos:** muchos **POV shot** (lo que ves con tus ojos: tus manos, tu equipo, el
+  manómetro, la cuerda), **Extreme close-up** (unos dedos azules de frío, una brújula mojada, un
+  regulador que burbujea) y **Wide angle** (lo pequeño que eres en ese sitio: la balsa sola en
+  el mar, el frontal en una galería enorme). Que no salgan tres iguales seguidos.
+- **`camara`** (solo en las escenas con `imagen`): el movimiento lento durante esa imagen, uno
+  de: `acercar` (tensión, un detalle), `alejar` (revelar el sitio o la soledad), `izquierda` o
+  `derecha` (recorrer un lugar), `arriba` (acercarse a la parte de arriba). Varíalo.
+- **`quien`** (solo en las escenas con `imagen`): `["tu"]` si se te ve a ti (tus manos, tu
+  equipo, tu cara); vacío si es solo el sitio o un objeto.
+- **`personajes`**: solo `tu` (máximo 30 palabras, en inglés): **tu equipo y tu aspecto**, que no
+  cambian en todo el vídeo (el traje, el color del casco, las botellas, la chaqueta). Sin nombre.
+  Si hay otra persona que se ve (un compañero), añádela con otra clave.
 
-**Largo total: entre 1.700 y 2.100 palabras** sumando todos los `texto` (la voz va a unas 2,3
-palabras por segundo, medido: eso son 12-15 minutos). **No recortes ni resumas**: el vídeo
-entero, con todos sus bloques.
+**Largo total: entre 2.000 y 2.200 palabras** sumando todos los `texto` (la voz va a unas 2,3
+palabras por segundo, medido: eso son unos 15 minutos). **No recortes ni resumas.**
 
 ### 2. `resumen.json`: los datos para YouTube
 
 ```json
 {
-  "titulo": "Cómo es ser un Navy SEAL de verdad",
-  "descripcion": "Tres o cuatro líneas...\n\n¿Tú aguantarías la selección?\n\nBasado en cómo es este trabajo de verdad. El protagonista es una recreación.",
-  "hashtags": ["#circulocerrado", "#comoesser", "#navyseal", "#militar"],
-  "etiquetas": ["navy seal", "como es ser navy seal", "fuerzas especiales", "vida militar"],
+  "titulo": "POV: Se rompe tu hilo guía a cuarenta metros bajo tierra",
+  "descripcion": "Tres o cuatro líneas...\n\n¿Tú habrías seguido nadando?\n\nHistoria de ficción basada en técnicas y datos reales de supervivencia.",
+  "hashtags": ["#circulocerrado", "#pov", "#supervivencia", "#buceo"],
+  "etiquetas": ["buceo en cuevas", "supervivencia", "pov", "cenote", "historia de supervivencia"],
   "portada": {
     "diseno": "retrato",
-    "texto": "Sin Dormir|Siete Días",
-    "imagen": "the main character, a young man with a very short black buzz cut and a thin black mustache, soaking wet camouflage uniform, holding a heavy wooden log on his shoulder"
+    "texto": "Sin Aire|Sin Salida",
+    "imagen": "a terrified cave diver in his thirties, wet black hood pulled back, diving mask pushed up on his forehead, soaked exhausted face, holding a cut white guide line"
   },
-  "tema": "Navy SEAL: selección, misiones y lo que pasa al volver a casa",
-  "mundo": "militar"
+  "tema": "Buceo en cenote: el sedimento borra la visibilidad y el hilo guía se rompe",
+  "mundo": "Buceo en cuevas / cenotes"
 }
 ```
 
 - `titulo`, `descripcion` y `hashtags` con las reglas del apartado «Para subirlo» del brief.
 - `etiquetas`: de 5 a 12, en minúsculas, para el buscador de YouTube.
-- `portada`: la miniatura. **Cambia de diseño cada día**: mira en el historial (` · portada: …`)
-  cuál salió ayer y **no repitas**. Hay cuatro (`diseno`):
+- `portada`: la miniatura, de **máximo contraste**. **Cambia de diseño cada día**: mira en el
+  historial (` · portada: …`) cuál salió ayer y **no repitas**. Hay cuatro (`diseno`):
   - **`retrato`**: el protagonista grande sobre fondo blanco, con flecha y texto al lado.
     `texto`: de dos a cuatro palabras en Title Case. Lo que va antes de `|` sale en **rojo** y lo
-    de después en **negro** («Sin Vuelta|Atrás», «Muerto|En Vida», «No Firmes|Nada»).
+    de después en **negro** («Sin Aire|Sin Salida», «Diez Por Ciento|De Batería»).
     `imagen`: el protagonista del pecho para arriba; puede llevar **un** objeto de la historia en
-    la mano (un sobre de billetes, una llave, un teléfono, un reloj de oro).
+    la mano (una brújula, una bengala, un frontal, una cuerda cortada).
   - **`dos`**: dos caras en fila con una etiqueta encima de cada una, en mayúsculas gruesas:
-    el antes y el después, el trabajo y la casa, el novato y el veterano («DÍA 1» / «AÑO 20»,
-    «EN EL TRABAJO» / «EN CASA»). Va con `personajes`: dos `{"etiqueta", "imagen"}`.
-  - **`tres`**: tres caras, la del medio más grande, cada una con su etiqueta: tres etapas o
-    tres caras del trabajo («SELECCIÓN» / «MISIÓN» / «CASA»). `personajes`: tres, en orden izquierda, centro, derecha.
-  - **`escena`**: una ilustración a toda pantalla, sin fondo blanco: un momento clave en plano
-    cerrado (unas manos con un vaso bajo una lámpara y un móvil sonando, unas botas llenas de
-    barro junto a una cuna). `imagen`: la escena; `texto` opcional, de 0 a 3 palabras.
+    el antes y el después («HORA 1» / «HORA 30», «BAJANDO» / «ATRAPADO»). Va con `personajes`:
+    dos `{"etiqueta", "imagen"}`.
+  - **`tres`**: tres caras, la del medio más grande, cada una con su etiqueta: tres momentos
+    («DÍA 1» / «DÍA 3» / «DÍA 6»). `personajes`: tres, en orden izquierda, centro, derecha.
+  - **`escena`**: una foto a toda pantalla, sin fondo blanco: el momento clave en plano cerrado
+    (una mano con un frontal que parpadea en una galería inundada, una balsa naranja sola en
+    olas negras). `imagen`: la escena; `texto` opcional, de 0 a 3 palabras.
   Etiquetas: de 1 a 3 palabras, máximo 16 letras. Sin `texto` largo en los diseños `dos` y `tres`.
 - Cómo son las caras de la portada (`imagen` de `retrato` y de cada personaje, en inglés,
-  máximo 40 palabras): aquí **NO son los muñecos del vídeo**: son **personas de verdad**, normales o
-  destrozadas, con cara realista, (**nunca** escribas «stickman» aquí), con su pelo, bigote, ropa y
-  edad, y el mismo pelo y bigote que en `personajes`. **Tienen que estar MAL**: ojeras hondas,
-  agotados, sudando, asustados, rotos; también el jefe o el veterano, que se le note el precio
-  que paga. **Nunca sonriendo, ni con las mejillas sonrosadas, ni con cara amable.** El estilo
-  (dibujo, ojeras, fondo blanco) lo añade el programa: tú describe **quién es, qué lleva y qué
-  tiene en la mano**, sin fondo. **Nada de sangre, heridas ni violencia en la portada.**
-- `tema`: una línea para el historial. `mundo`: de qué mundo va (crimen, familia del crimen,
-  espionaje, militar, policía, cárcel…), para no repetirlo mañana.
+  máximo 40 palabras): **personas reales y destrozadas**: mojadas, heladas, sucias, agotadas,
+  aterradas, con el mismo equipo que en `personajes`. **Nunca sonriendo.** El estilo (realista,
+  ojeras, fondo blanco) lo añade el programa: tú describe **quién es, qué lleva y qué tiene en la
+  mano**, sin fondo. **Nada de sangre ni heridas en la portada.**
+- `tema`: una línea para el historial (el entorno concreto y lo que sale mal). `mundo`: el
+  entorno de «La semilla de hoy», tal cual.
 
 ## Cómo trabajar
 
-1. Lee el historial del final y **elige un trabajo o mundo real y TURBIO que no esté** (nada de
-   oficios normales: ni controlador aéreo ni parecidos) y de **otro mundo** que el de ayer. Elige uno del que **sepas datos de verdad**: si no conoces bien cómo es, elige
-   otro.
-2. Antes de escribir, piensa: **el gancho** (el momento o dato más fuerte, para las tres o cuatro
-   primeras escenas), los 6-8 bloques (entrar, entrenamiento, el trabajo, un día normal, el
-   dinero, la casa, lo que te cuesta, cómo termina), los **datos reales** que vas a contar en
-   cada uno, **qué sientes en cada bloque** (miedo, culpa, paranoia, soledad, adrenalina, vacío),
-   tanto dentro del trabajo como fuera (en casa, con la pareja, los hijos, los amigos), y cómo el
-   final conecta con el principio. Que cada bloque tenga su propio escenario
-   visual reconocible.
+1. Lee «La semilla de hoy» y el historial del final. Con ese entorno y ese fallo, elige un lugar
+   y una situación concretos que **no se parezcan a nada del historial**. Elige lo que **sepas
+   de verdad**: si no conoces bien la técnica de ese entorno, cambia el lugar, no te inventes
+   datos.
+2. Antes de escribir, piensa: el **gancho** (el momento exacto en que todo sale mal), qué
+   recursos tienes y cuáles faltan, **el primer error**, **la decisión desesperada** del acto
+   tres, el **final seco**, y los **datos técnicos reales** de cada bloque. Después, las **24
+   imágenes**: qué se ve cada ~35 segundos.
 3. Escribe `escenas.json` y `resumen.json` con la herramienta Write (JSON válido, UTF-8).
 4. Compruébalos con:
 
@@ -161,14 +146,12 @@ entero, con todos sus bloques.
 
 ## Recuerda
 
-- **El gancho, lo primero de todo.** La primera frase dice de qué va el vídeo y te mete dentro
-  («Eres Navy SEAL.», «Entras en la mafia…»). Sin saludos, sin presentaciones, sin «en este
-  vídeo».
-- **Que el que mira aprenda algo nuevo cada minuto**: datos reales, la jerga, cómo funciona por
-  dentro. Nada inventado: si no estás seguro de un dato, no lo pongas.
-- **La vida entera, no solo el trabajo**: la casa, la pareja, los hijos, los amigos, el cuerpo y
-  la cabeza, y los problemas que el trabajo trae a cada una.
-- **Números con letras** en `texto` («quince mil euros», no «15.000 €»): la voz los lee mejor.
-- Frases cortas, pocas comas, en presente y de tú.
-- Ningún nombre real de persona, empresa, banco o marca (las unidades y organizaciones, sí).
-- Todo lo de «Lo que no quiero» del brief. Ante la duda, cambia de tema.
+- **El segundo uno ya es peligro.** Sin «¿Alguna vez te has preguntado…?», sin saludos, sin
+  presentaciones, sin «en este vídeo».
+- **Segunda persona y presente:** «Sientes», «Miras», «Tu respiración…».
+- **Detalles técnicos y físicos reales** en cada bloque (presión, narcosis de nitrógeno,
+  hipotermia, brújula, bengalas, racionamiento…). Nada inventado.
+- **Números con letras** en `texto` («ochenta bares», no «80 bar»): la voz los lee mejor.
+- Frases cortas, sensoriales, pocas comas.
+- Ningún accidente real ni nombre real de persona, empresa o marca.
+- Todo lo de «Lo que no quiero» del brief.

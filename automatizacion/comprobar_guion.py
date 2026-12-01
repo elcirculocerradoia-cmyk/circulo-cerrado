@@ -14,7 +14,9 @@ import re
 import sys
 from pathlib import Path
 
-PALABRAS_MIN, PALABRAS_MAX = 1700, 2100
+PALABRAS_MIN, PALABRAS_MAX = 1950, 2200     # 01/12: 2.000-2.200 palabras (máximo ~15 min)
+IMAGENES_MIN, IMAGENES_MAX = 20, 28         # 01/12: unas 24 imágenes, una cada ~35 s
+IMAGEN_MAX_PALABRAS = 50
 ESCENA_MIN, ESCENA_MAX = 10, 15         # palabras por escena (≈ 4-6 s de voz a 2,3 palabras/s)
 ESCENAS_MIN, ESCENAS_MAX = 140, 230
 CAMARAS = {"acercar", "alejar", "izquierda", "derecha", "arriba"}
@@ -64,10 +66,12 @@ def comprobar(carpeta: Path) -> list[str]:
             cortas.append(i)
         elif n > ESCENA_MAX:
             largas.append(i)
-        if not img:
-            fallos.append(f"La escena {i} no tiene 'imagen'.")
-        elif palabras(img) > 35:
-            fallos.append(f"La imagen de la escena {i} tiene {palabras(img)} palabras (máximo 35).")
+        if i == 1 and not img:
+            fallos.append("La escena 1 tiene que llevar 'imagen' (es la primera del vídeo).")
+        elif palabras(img) > IMAGEN_MAX_PALABRAS:
+            fallos.append(f"La imagen de la escena {i} tiene {palabras(img)} palabras (máximo {IMAGEN_MAX_PALABRAS}).")
+        elif img and re.search(r"(?i)stickman|cartoon|anime", img):
+            fallos.append(f"La imagen de la escena {i} pide dibujo: tienen que ser fotos realistas.")
         if re.search(r"\d", t):
             fallos.append(f"La escena {i} tiene cifras: escribe los números con letras («{t[:50]}…»).")
         if not isinstance(p, int) or p < anterior:
@@ -81,6 +85,22 @@ def comprobar(carpeta: Path) -> list[str]:
                 fallos.append(f"La escena {i} usa el personaje '{q}', que no está en 'personajes'.")
         if len(s.get("quien") or []) > 2:
             fallos.append(f"La escena {i} tiene más de dos personajes.")
+    # 01/12: los cinco bloques, en orden.
+    orden = ["gancho", "trampa", "error", "limite", "final"]
+    bloques = [s.get("bloque") for s in esc]
+    if any(x not in orden for x in bloques):
+        fallos.append(f"Cada escena lleva 'bloque': uno de {orden}.")
+    elif [orden.index(x) for x in bloques] != sorted(orden.index(x) for x in bloques) or set(bloques) != set(orden):
+        fallos.append(f"Los bloques tienen que salir todos y en este orden: {orden}.")
+    # 01/12: unas 24 imágenes, repartidas (una cada ~7 escenas: ninguna más de ~50 s).
+    con_img = [i for i, s in enumerate(esc, 1) if (s.get("imagen") or "").strip()]
+    if not (IMAGENES_MIN <= len(con_img) <= IMAGENES_MAX):
+        fallos.append(f"Hay {len(con_img)} escenas con 'imagen' y tienen que ser entre {IMAGENES_MIN} y "
+                      f"{IMAGENES_MAX} (≈24, una cada 6-8 escenas). Las demás van sin 'imagen'.")
+    huecos = [b - a for a, b in zip(con_img, con_img[1:] + [len(esc) + 1])]
+    if con_img and max(huecos) > 12:
+        k = huecos.index(max(huecos))
+        fallos.append(f"La imagen de la escena {con_img[k]} dura {max(huecos)} escenas (máximo 12): pon otra antes.")
     # Unas pocas fuera de rango se toleran (una frase corta de impacto queda bien).
     if len(cortas) > len(esc) // 10:
         fallos.append(f"Demasiadas escenas con menos de {ESCENA_MIN} palabras: {cortas[:15]}")
@@ -105,9 +125,9 @@ def comprobar(carpeta: Path) -> list[str]:
         fallos.append(f"resumen.json: el título tiene {len(titulo)} caracteres (máximo 90).")
     if not (r.get("descripcion") or "").strip():
         fallos.append("resumen.json: falta 'descripcion'.")
-    elif "recreación" not in r["descripcion"]:
-        fallos.append("resumen.json: la descripción tiene que llevar la línea «Basado en cómo es este "
-                      "trabajo de verdad. El protagonista es una recreación.».")
+    elif "ficción" not in r["descripcion"]:
+        fallos.append("resumen.json: la descripción tiene que llevar la línea «Historia de ficción "
+                      "basada en técnicas y datos reales de supervivencia.».")
     tags = [h if h.startswith("#") else f"#{h}" for h in (r.get("hashtags") or [])]
     if not (3 <= len(tags) <= 5):
         fallos.append(f"resumen.json: {len(tags)} hashtags; tienen que ser de 3 a 5.")

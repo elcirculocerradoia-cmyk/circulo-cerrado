@@ -8,7 +8,7 @@ cada día a las 9:45 de Madrid; también se puede lanzar en un PC con todo insta
 
   1. Claude (Sonnet, plan Pro) escribe la historia: escenas.json + resumen.json.   guion.sh
   2. Gemini pone la voz por trozos y whisper dice dónde empieza cada escena.        voz.py
-  3. FLUX.1-schnell en la GPU de Kaggle pinta ~150 imágenes + la portada.    kaggle_lanzar.py
+  3. FLUX.1-schnell en la GPU de Kaggle pinta ~24 imágenes + la portada.     kaggle_lanzar.py
   4. ffmpeg monta el vídeo con zoom lento en cada imagen.                           montaje.py
   5. La portada con el texto y la flecha.                                           portada.py
   6. Lo sube a YouTube privado y programado (solo si todo lo anterior salió bien).  subir.mjs
@@ -32,7 +32,8 @@ sys.path.insert(0, str(AUTO))
 from estilo import prompt_de, trabajos_portada  # noqa: E402
 from kaggle_lanzar import lanzar  # noqa: E402
 
-ANCHO_K, ALTO_K = 1024, 576    # 16:9, múltiplos de 64
+ANCHO_K, ALTO_K = 1344, 768    # casi 16:9, múltiplos de 64. 01/12: son ~24 imágenes de ~35 s cada
+                               # una (antes ~170 de 4 s), así que se pintan más grandes
 
 CANAL = "circulo-cerrado"
 
@@ -89,8 +90,10 @@ def main():
     pers = e.get("personajes", {})
     # [nombre, descripción completa, ancho, alto]: 16:9 directo para el vídeo; la portada,
     # cuadrada (portada.py la pega a la izquierda de la miniatura).
+    # 01/12: solo las escenas que ESTRENAN imagen la llevan; las demás siguen con la de antes
+    # (montaje.py las junta en un solo plano). El archivo se llama como la escena que la estrena.
     trabajos = [[f"{i:03d}.jpg", prompt_de(s["imagen"], pers, s.get("quien")), ANCHO_K, ALTO_K]
-                for i, s in enumerate(e["escenas"], 1)]
+                for i, s in enumerate(e["escenas"], 1) if (s.get("imagen") or "").strip()]
     port = r.get("portada", {})
     trabajos += trabajos_portada(port)   # 1 a 3 imágenes, según el diseño de la portada (28/11)
     (carpeta / "prompts.json").write_text(json.dumps(trabajos, indent=1, ensure_ascii=False), encoding="utf-8")

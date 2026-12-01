@@ -82,46 +82,40 @@ def lanzar(trabajos, salida: Path, semilla=1234, espera_max=110 * 60):
 
 
 # Una portada de ejemplo de cada diseño (28/11), como las escribiría Claude en resumen.json.
-PORTADAS_PRUEBA = {     # 29/11: temas turbios y personas realistas
-    "retrato": {"diseno": "retrato", "texto": "Hijo De|Un Narco",
-                "imagen": "a young man in his twenties with short black hair and a thin mustache, "
-                          "wearing an expensive white shirt with a gold chain, holding a small "
-                          "black velvet watch box close to his chest"},
+PORTADAS_PRUEBA = {     # 01/12: supervivencia extrema, personas reales y destrozadas
+    "retrato": {"diseno": "retrato", "texto": "Sin Aire|Sin Salida",
+                "imagen": "a terrified cave diver in his thirties, wet black hood pulled back, diving mask "
+                          "pushed up on his forehead, soaked exhausted face, holding a cut white guide line"},
     "dos": {"diseno": "dos", "personajes": [
-        {"etiqueta": "EN EL CÁRTEL", "imagen": "a man in his thirties with short black hair and stubble, "
-                                               "wearing a dark leather jacket"},
-        {"etiqueta": "EN CASA", "imagen": "the same man with short black hair, wearing a wrinkled white "
-                                          "t-shirt, sitting awake at night"}]},
+        {"etiqueta": "HORA 1", "imagen": "a mountaineer in his forties with a red down jacket and a short "
+                                         "brown beard, focused face"},
+        {"etiqueta": "HORA 30", "imagen": "the same mountaineer in a red down jacket, beard full of ice, "
+                                          "frostbitten pale face, hollow exhausted eyes"}]},
     "tres": {"diseno": "tres", "personajes": [
-        {"etiqueta": "ESPÍA", "imagen": "a man in his forties with neat grey hair, wearing a grey trench coat"},
-        {"etiqueta": "TRAIDOR", "imagen": "the same man older with thin grey hair, wearing a dark suit, "
-                                          "staring straight ahead"},
-        {"etiqueta": "SOLO", "imagen": "the same man old with white hair, wearing a cheap cardigan"}]},
-    "escena": {"diseno": "escena", "texto": "No Salgas",
-               "imagen": "first person view of a man's hands on a kitchen table at night counting stacks of "
-                         "banknotes under a hanging lamp, a phone lighting up next to them"},
+        {"etiqueta": "DÍA 1", "imagen": "a sailor in his thirties in a yellow rain jacket, wet hair, worried"},
+        {"etiqueta": "DÍA 4", "imagen": "the same sailor in a torn yellow rain jacket, sunburnt cracked lips, "
+                                        "staring blankly"},
+        {"etiqueta": "DÍA 9", "imagen": "the same sailor very thin, in a torn yellow rain jacket, skeletal "
+                                        "exhausted face, salt crusted skin"}]},
+    "escena": {"diseno": "escena", "texto": "Diez Por Ciento",
+               "imagen": "Extreme close-up, a dirty hand holding a flickering headlamp in a flooded abandoned "
+                         "mine tunnel, rotten wooden beams, black water up to the chest"},
 }
 
 
-# Escenas de prueba con el estilo de las referencias del 28/11 (pruebas/referencias/estilo-28-11/).
+# Escenas de prueba con el estilo del 01/12 (supervivencia, fotograma de cine realista).
 PERSONAJES_PRUEBA = {
-    "tu": "a round-headed stickman, the main character: thick solid black helmet hair with a side fringe",
-    "jefe": "a round-headed stickman, the boss: solid black hair combed back, thick black mustache, black suit with white shirt and tie",
-    "escolta": "a round-headed stickman, a bodyguard: bald, black sunglasses, black suit with white shirt and tie",
+    "tu": "a cave diver in a black drysuit with twin steel tanks, black hood and mask",
 }
 ESCENAS_PRUEBA = [
-    ("tu", "standing on a street corner at dusk next to a closed shop, looking down at a glowing smartphone in his hands, police cars with flashing lights far behind"),
-    ("", "a kitchen table under a hanging lamp at night, a stack of banknotes and a pile of small plastic bags on the table"),
-    ("", "a two storey suburban house at night, warm yellow light in the windows, dark blue starry sky"),
-    ("tu", "seen from behind, the back of his head is a big solid black hair shape in the foreground on the right, looking at a gas station at orange pink sunset"),
-    ("jefe,escolta", "the boss standing in front of an elegant building at night, a bodyguard behind him, warm shop lights"),
-    ("tu", "seen from behind, the back of his head is a big solid black hair shape in the foreground on the left, holding a phone, a military truck driving down a foggy street at night"),
-    ("tu", "close medium shot looking to the side on an empty street at night, street lamps, a stray dog crossing the road"),
-    ("tu", "seen from above the shoulder, holding a glowing smartphone, a police car parked across a dark wet street"),
-    ("tu", "sitting alone on the edge of a bed in a dark bedroom, blue moonlight from the window, staring at the floor"),
-    ("", "a long dark motel corridor at night with one flickering ceiling light and closed doors"),
-    ("tu,jefe", "the boss and the main character sitting face to face at a small table in an empty diner at night, warm lamp light"),
-    ("tu", "close medium shot at a kitchen table at dawn, a cup of coffee, a sleeping child's drawing on the fridge behind"),
+    ("tu", "Extreme close-up, a diver's gloved hand holding a cut white nylon guide line, murky silt-filled water around jagged wet limestone, beam of a dive torch cutting through the darkness"),
+    ("tu", "POV shot, your gloved hand holding a pressure gauge with the needle low, brown silt cloud, narrow underwater cave passage, dim torch light"),
+    ("", "Wide angle, an orange life raft alone on huge black waves at night, cold moonlight, sea spray, storm clouds"),
+    ("", "POV shot, a frozen glacier crevasse opening below the boots, cracked blue ice walls, volumetric fog, cold dawn light"),
+    ("", "Extreme close-up, a wet brass compass on a gloved palm, sand storm in the background, dim orange haze"),
+    ("", "Wide angle, a flooded abandoned mine tunnel with rusted rails and rotten wooden beams, a single headlamp beam cutting through darkness"),
+    ("", "Wide angle, a lonely lighthouse in a violent storm at night, giant waves crashing on black rocks, dim red emergency glow in a window"),
+    ("tu", "POV shot, your trembling blue fingers lighting a red flare on a tiny rocky ledge at night, cold mist, sea below"),
 ]
 
 
@@ -129,7 +123,7 @@ def prueba(solo_portadas=False):
     sys.path.insert(0, str(AQUI))
     from estilo import prompt_de, trabajos_portada
     trabajos = [] if solo_portadas else [
-        [f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1024, 576]
+        [f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1344, 768]
         for i, (quien, d) in enumerate(ESCENAS_PRUEBA, 1)]
     for nombre, port in PORTADAS_PRUEBA.items():
         trabajos += [[f"{nombre}__{t[0]}", *t[1:]] for t in trabajos_portada(port)]

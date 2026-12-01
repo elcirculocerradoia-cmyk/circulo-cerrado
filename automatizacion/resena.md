@@ -3,10 +3,11 @@
 Abajo tienes `semana.json`: los números REALES del canal sacados de YouTube. Escribe la reseña de la
 semana para Rubén, el dueño del canal. La lee en el móvil un domingo por la noche.
 
-El canal: vídeos LARGOS (12-15 minutos, horizontales) contados de tú, con dibujos de muñecos y voz
-en off. Desde el 29/11 van de «cómo es de verdad ser…» (Navy SEAL, mafioso, SWAT…); los de antes
-eran historias de ficción sobre lujo y élite. Cada vídeo lleva su `mundo`, su `tema` y el diseño de
-su portada (`diseno_portada`: retrato, dos, tres o escena) cuando el historial lo tiene.
+El canal: vídeos LARGOS (12-15 minutos, horizontales) contados de tú, con voz en off. Desde el 01/12
+son thrillers de supervivencia extrema en POV con fotos realistas (el `mundo` es el entorno: buceo en
+cuevas, alta montaña, alta mar…). Del 29/11 al 30/11 fueron «cómo es de verdad ser…» con dibujos de
+muñecos, y antes historias de ficción sobre lujo y élite. Cada vídeo lleva su `mundo`, su `tema` y el
+diseño de su portada (`diseno_portada`: retrato, dos, tres o escena) cuando el historial lo tiene.
 
 ## Reglas (no se negocian)
 

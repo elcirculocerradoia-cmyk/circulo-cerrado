@@ -16,49 +16,25 @@ que se pide una composición ancha con lo importante en la franja del medio.
 FLUX entiende mejor el inglés, así que las descripciones van en inglés.
 """
 
-# 28/11 (noche): Rubén pasó 10 capturas de referencia (pruebas/referencias/estilo-28-11/) y
-# quiere que las imágenes se parezcan MUCHÍSIMO a ellas: dibujo animado 2D de serie para adultos,
-# líneas negras limpias, colores planos con sombreado suave, mucha luz de ambiente (noche azul
-# marino, atardecer naranja-rosa, ventanas y lámparas amarillas que brillan) y el fondo un poco
-# desenfocado. Nada de texto: FLUX tiende a escribir letras.
+# 01/12: el canal pasa a SUPERVIVENCIA EXTREMA en POV (buceo en cuevas, alta montaña, alta mar…)
+# y las imágenes a FOTOGRAMA DE CINE realista, con la plantilla que pasó Rubén: tipo de plano,
+# sujeto y acción con manos o equipo, entorno hostil con texturas, luz dramática + este final.
+# (Hasta el 30/11 eran muñecos 2D de cabeza redonda: está en el historial de git.)
 BASE = (
-    "2D adult animated TV series frame, clean bold black outlines, flat colors with soft cel shading "
-    "and smooth gradient lighting, cinematic mood: deep navy blue night or orange pink dusk sky, warm "
-    "yellow glowing windows and lamps, soft light glow, slightly blurred background for depth, "
-    "not a photograph, not 3D, "
-    "no text, no letters, no words, no watermark"
+    "photorealistic, cinematic still, 35mm film grain, dark moody atmosphere, high contrast, "
+    "desaturated cold colors, hyper-detailed, no text, no watermark"
 )
 
-# Los muñecos de las referencias: cabeza redonda GRANDE (tan ancha como los hombros) con borde
-# negro grueso, cara lisa gris-beige con sombra suave, el pelo como una sola mancha negra
-# brillante encima, sin nariz ni orejas, ojos de puntito, cejas negras gruesas inclinadas
-# (serio, enfadado), boca de una raya corta. El cuerpo: una silueta negra lisa y estrecha, brazos
-# largos finos y manos negras como manoplas. Planos medios cerrados: la cabeza grande en el cuadro.
-# NO escribir «no clothes» (Cloudflare lo rechazaba). Poses sobrias, nada «goofy».
-# 29/11 (1.ª prueba): salían caras NARANJAS y el pelo como un mechón (de espaldas, una bola lisa):
-# cara «pale light grey» y pelo «casco negro que tapa arriba y atrás». «every character is the same»
-# para que, con dos personajes, el segundo no salga como un dibujo normal.
-PERSONAS = (
-    "every character is the same minimalist stickman: a big perfectly round head as wide as the "
-    "shoulders with a thick black outline, smooth pale light grey face with soft shading, hair is a "
-    "thick solid glossy black helmet shape covering the top and the back of the head with a short "
-    "fringe, no nose, no ears, two small solid black dot eyes, thick angled black eyebrows, short "
-    "straight line mouth, serious stern expression; the body and arms are a narrow flat solid black "
-    "silhouette with black mitten hands; calm still pose; close medium shot, the big head large in "
-    "the frame"
-)
+# Con personaje: el protagonista es «tú» (POV): manos, equipo, como mucho la cara sucia o mojada.
+PERSONAS = "realistic human, real skin texture, wet dirty gear"
 
-# Cuando no sale nadie (un sitio, un objeto): plano del lugar, como la casa de noche o la mesa
-# con la lámpara de las referencias. Sin esto FLUX se inventa un muñeco o hace FOTOS.
-SIN_PERSONAS = (
-    "establishing shot of the place drawn in the same 2D animated style, no people, no characters, "
-    "the object or place in the middle"
-)
+# Sin nadie: el sitio o el objeto.
+SIN_PERSONAS = "realistic environment detail"
 
 # Lo primero que lee FLUX en cada imagen (CLIP solo mira el principio).
-AVISO = "2D adult animated cartoon frame with clean black outlines, not a photo"
+AVISO = "Photorealistic cinematic film still"
 
-ESTILO = f"{BASE}, {PERSONAS}"      # se mantiene por compatibilidad
+ESTILO = f"{BASE}"      # se mantiene por compatibilidad
 
 # Las portadas (28/11, Rubén con miniaturas de referencia): personajes MUY bien dibujados, pero
 # que se note que están MAL: ojeras hondas, piel pálida, sudor, barba de días, mirada rota.
