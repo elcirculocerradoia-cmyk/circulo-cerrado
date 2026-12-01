@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 PALABRAS_MIN, PALABRAS_MAX = 1950, 2200     # 01/12: 2.000-2.200 palabras (máximo ~15 min)
-IMAGENES_MIN, IMAGENES_MAX = 20, 28         # 01/12: unas 24 imágenes, una cada ~35 s
+IMAGENES_MIN, IMAGENES_MAX = 108, 132       # 01/12: 110-130 imágenes, una cada ~7 s
 IMAGEN_MAX_PALABRAS = 50
 ESCENA_MIN, ESCENA_MAX = 10, 15         # palabras por escena (≈ 4-6 s de voz a 2,3 palabras/s)
 ESCENAS_MIN, ESCENAS_MAX = 140, 230
@@ -70,8 +70,8 @@ def comprobar(carpeta: Path) -> list[str]:
             fallos.append("La escena 1 tiene que llevar 'imagen' (es la primera del vídeo).")
         elif palabras(img) > IMAGEN_MAX_PALABRAS:
             fallos.append(f"La imagen de la escena {i} tiene {palabras(img)} palabras (máximo {IMAGEN_MAX_PALABRAS}).")
-        elif img and re.search(r"(?i)stickman|cartoon|anime", img):
-            fallos.append(f"La imagen de la escena {i} pide dibujo: tienen que ser fotos realistas.")
+        elif img and re.search(r"(?i)photo|realistic|35mm|film grain", img):
+            fallos.append(f"La imagen de la escena {i} pide foto: tiene que ser dibujo 2D (el estilo lo pone el programa).")
         if re.search(r"\d", t):
             fallos.append(f"La escena {i} tiene cifras: escribe los números con letras («{t[:50]}…»).")
         if not isinstance(p, int) or p < anterior:
@@ -92,15 +92,16 @@ def comprobar(carpeta: Path) -> list[str]:
         fallos.append(f"Cada escena lleva 'bloque': uno de {orden}.")
     elif [orden.index(x) for x in bloques] != sorted(orden.index(x) for x in bloques) or set(bloques) != set(orden):
         fallos.append(f"Los bloques tienen que salir todos y en este orden: {orden}.")
-    # 01/12: unas 24 imágenes, repartidas (una cada ~7 escenas: ninguna más de ~50 s).
+    # 01/12: 110-130 imágenes, repartidas (una cada 1-2 escenas: ninguna más de 3 escenas).
     con_img = [i for i, s in enumerate(esc, 1) if (s.get("imagen") or "").strip()]
     if not (IMAGENES_MIN <= len(con_img) <= IMAGENES_MAX):
         fallos.append(f"Hay {len(con_img)} escenas con 'imagen' y tienen que ser entre {IMAGENES_MIN} y "
-                      f"{IMAGENES_MAX} (≈24, una cada 6-8 escenas). Las demás van sin 'imagen'.")
+                      f"{IMAGENES_MAX} (≈120: una cada ~7 segundos, es decir, en 2 de cada 3 escenas). "
+                      "Las demás van sin 'imagen'.")
     huecos = [b - a for a, b in zip(con_img, con_img[1:] + [len(esc) + 1])]
-    if con_img and max(huecos) > 12:
+    if con_img and max(huecos) > 3:
         k = huecos.index(max(huecos))
-        fallos.append(f"La imagen de la escena {con_img[k]} dura {max(huecos)} escenas (máximo 12): pon otra antes.")
+        fallos.append(f"La imagen de la escena {con_img[k]} dura {max(huecos)} escenas (máximo 3): pon otra antes.")
     # Unas pocas fuera de rango se toleran (una frase corta de impacto queda bien).
     if len(cortas) > len(esc) // 10:
         fallos.append(f"Demasiadas escenas con menos de {ESCENA_MIN} palabras: {cortas[:15]}")

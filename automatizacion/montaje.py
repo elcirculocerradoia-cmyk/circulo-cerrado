@@ -3,7 +3,7 @@ Paso 4: el montaje con ffmpeg. Imágenes fijas con zoom lento (Ken Burns) + la v
 
     cd CARPETA_DEL_VIDEO && python3 .../automatizacion/montaje.py
 
-Lee imagenes/NNN.jpg (una por cada escena que estrena imagen: 01/12, ~24 planos de ~35 s),
+Lee imagenes/NNN.jpg (una por cada escena que estrena imagen: 01/12, ~120 planos de ~7 s),
 tiempos.json, escenas.json y assets/voz.wav.
 Deja video.mp4: 1920×1080, 30 fps, H.264 + AAC.
 

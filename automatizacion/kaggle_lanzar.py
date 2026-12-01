@@ -103,19 +103,19 @@ PORTADAS_PRUEBA = {     # 01/12: supervivencia extrema, personas reales y destro
 }
 
 
-# Escenas de prueba con el estilo del 01/12 (supervivencia, fotograma de cine realista).
+# Escenas de prueba con el estilo del 01/12 (tarde): supervivencia con muñecos stickman en 2D.
 PERSONAJES_PRUEBA = {
-    "tu": "a cave diver in a black drysuit with twin steel tanks, black hood and mask",
+    "tu": "the main stickman: black diving mask on his round head, twin steel tanks on his back",
 }
 ESCENAS_PRUEBA = [
-    ("tu", "Extreme close-up, a diver's gloved hand holding a cut white nylon guide line, murky silt-filled water around jagged wet limestone, beam of a dive torch cutting through the darkness"),
-    ("tu", "POV shot, your gloved hand holding a pressure gauge with the needle low, brown silt cloud, narrow underwater cave passage, dim torch light"),
-    ("", "Wide angle, an orange life raft alone on huge black waves at night, cold moonlight, sea spray, storm clouds"),
-    ("", "POV shot, a frozen glacier crevasse opening below the boots, cracked blue ice walls, volumetric fog, cold dawn light"),
-    ("", "Extreme close-up, a wet brass compass on a gloved palm, sand storm in the background, dim orange haze"),
-    ("", "Wide angle, a flooded abandoned mine tunnel with rusted rails and rotten wooden beams, a single headlamp beam cutting through darkness"),
-    ("", "Wide angle, a lonely lighthouse in a violent storm at night, giant waves crashing on black rocks, dim red emergency glow in a window"),
-    ("tu", "POV shot, your trembling blue fingers lighting a red flare on a tiny rocky ledge at night, cold mist, sea below"),
+    ("tu", "close-up, the stickman diver staring in fear at a cut white guide line in his black hand, narrow underwater cave with jagged rocks and brown silt, spotlight cone of his torch"),
+    ("tu", "POV shot, black hands holding a pressure gauge with the needle low, brown silt cloud in a narrow underwater cave, dim torch light"),
+    ("", "wide shot, a tiny orange life raft alone on huge dark waves at night, storm clouds, cold night light"),
+    ("tu", "medium shot, the stickman climber with a frosted beard clinging to a blue ice wall inside a glacier crevasse, focused tense face, cold night light"),
+    ("tu", "close-up, the stickman's black hand holding a compass in a sand storm, worried face behind it, dim orange haze"),
+    ("tu", "wide shot, the small stickman with a headlamp walking in a flooded abandoned mine tunnel, rusted rails and wooden beams, spotlight cone"),
+    ("", "wide shot, a lonely lighthouse in a violent storm at night, giant waves on black rocks, dim red light in a window"),
+    ("tu", "medium shot, the exhausted stickman lighting a red flare on a tiny rocky ledge at night, terrified face, dim moody light with soft shadows"),
 ]
 
 
@@ -123,7 +123,7 @@ def prueba(solo_portadas=False):
     sys.path.insert(0, str(AQUI))
     from estilo import prompt_de, trabajos_portada
     trabajos = [] if solo_portadas else [
-        [f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1344, 768]
+        [f"{i:02d}.jpg", prompt_de(d, PERSONAJES_PRUEBA, [q for q in quien.split(",") if q]), 1024, 576]
         for i, (quien, d) in enumerate(ESCENAS_PRUEBA, 1)]
     for nombre, port in PORTADAS_PRUEBA.items():
         trabajos += [[f"{nombre}__{t[0]}", *t[1:]] for t in trabajos_portada(port)]

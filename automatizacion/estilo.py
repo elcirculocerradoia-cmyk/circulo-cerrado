@@ -20,19 +20,26 @@ FLUX entiende mejor el inglés, así que las descripciones van en inglés.
 # y las imágenes a FOTOGRAMA DE CINE realista, con la plantilla que pasó Rubén: tipo de plano,
 # sujeto y acción con manos o equipo, entorno hostil con texturas, luz dramática + este final.
 # (Hasta el 30/11 eran muñecos 2D de cabeza redonda: está en el historial de git.)
+# 01/12 (tarde): Rubén vuelve a los MUÑECOS, ahora en supervivencia, con esta plantilla: tipo de
+# plano, personaje stickman de cuerpo negro y cabeza redonda grande con cara expresiva, escenario
+# hostil en 2D con contorno negro, luz dramática + este final. Y 110-130 imágenes (una cada ~7 s).
 BASE = (
-    "photorealistic, cinematic still, 35mm film grain, dark moody atmosphere, high contrast, "
-    "desaturated cold colors, hyper-detailed, no text, no watermark"
+    "2d cartoon animation style, thick black outlines, simple solid black body character, "
+    "expressive face, muted desaturated colors, moody atmospheric lighting, clean comic shading, "
+    "no text, no watermark"
 )
 
-# Con personaje: el protagonista es «tú» (POV): manos, equipo, como mucho la cara sucia o mojada.
-PERSONAS = "realistic human, real skin texture, wet dirty gear"
+# El muñeco: cuerpo negro sólido y estilizado, cabeza redonda grande con contorno negro grueso.
+PERSONAS = (
+    "every character is the same stylized stickman with a simple solid black body, a big round "
+    "head with a thick black outline and a clear expressive face"
+)
 
-# Sin nadie: el sitio o el objeto.
-SIN_PERSONAS = "realistic environment detail"
+# Sin nadie: el sitio o el objeto, en el mismo dibujo.
+SIN_PERSONAS = "no people, the place or object drawn in the same 2D cartoon style with black outlines"
 
 # Lo primero que lee FLUX en cada imagen (CLIP solo mira el principio).
-AVISO = "Photorealistic cinematic film still"
+AVISO = "2D cartoon animation frame with thick black outlines, not a photo"
 
 ESTILO = f"{BASE}"      # se mantiene por compatibilidad
 

@@ -8,7 +8,7 @@ cada día a las 9:45 de Madrid; también se puede lanzar en un PC con todo insta
 
   1. Claude (Sonnet, plan Pro) escribe la historia: escenas.json + resumen.json.   guion.sh
   2. Gemini pone la voz por trozos y whisper dice dónde empieza cada escena.        voz.py
-  3. FLUX.1-schnell en la GPU de Kaggle pinta ~24 imágenes + la portada.     kaggle_lanzar.py
+  3. FLUX.1-schnell en la GPU de Kaggle pinta ~120 imágenes + la portada.    kaggle_lanzar.py
   4. ffmpeg monta el vídeo con zoom lento en cada imagen.                           montaje.py
   5. La portada con el texto y la flecha.                                           portada.py
   6. Lo sube a YouTube privado y programado (solo si todo lo anterior salió bien).  subir.mjs
@@ -32,8 +32,7 @@ sys.path.insert(0, str(AUTO))
 from estilo import prompt_de, trabajos_portada  # noqa: E402
 from kaggle_lanzar import lanzar  # noqa: E402
 
-ANCHO_K, ALTO_K = 1344, 768    # casi 16:9, múltiplos de 64. 01/12: son ~24 imágenes de ~35 s cada
-                               # una (antes ~170 de 4 s), así que se pintan más grandes
+ANCHO_K, ALTO_K = 1024, 576    # 16:9, múltiplos de 64. 01/12: 110-130 imágenes, una cada ~7 s
 
 CANAL = "circulo-cerrado"
 

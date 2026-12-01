@@ -13,25 +13,26 @@ nada, ni busques en internet, ni toques archivos fuera de esta carpeta.
 
 ## Lo que tienes que dejar en esta carpeta
 
-### 1. `escenas.json`: el guion partido en frases, con 24 imágenes
+### 1. `escenas.json`: el guion partido en frases, con 110-130 imágenes
 
 Cada escena es **un trozo de narración de 4-5 segundos**. Para 2.000-2.200 palabras salen
-**unas 170-200 escenas**. **Solo unas 24 escenas llevan `imagen`** (una cada ~35 segundos, es
-decir, cada 6-8 escenas): esa imagen se queda en pantalla, con un movimiento lento de cámara,
-hasta la siguiente escena que lleve `imagen`. Las demás escenas van **sin** `imagen`.
+**unas 170-200 escenas**. **Toca una imagen cada ~7 segundos: entre 110 y 130 en total**,
+repartidas según lo que dura cada bloque (gancho ~9, trampa ~30, error ~38, límite ~38, final
+~12). En la práctica: **2 de cada 3 escenas llevan `imagen`**; la que va sin `imagen` sigue con
+la de la escena anterior (nunca más de 3 escenas seguidas con la misma imagen).
 
 ```json
 {
   "titulo_historia": "POV: Se rompe tu hilo guía a cuarenta metros",
   "personajes": {
-    "tu": "a cave diver in a black drysuit with twin steel tanks, black hood and mask"
+    "tu": "the main stickman: black diving mask on his round head, twin steel tanks on his back"
   },
   "escenas": [
     {
       "parrafo": 1,
       "bloque": "gancho",
       "texto": "El hilo guía se queda flojo en tu mano. Lo recoges. No hay nada al otro lado.",
-      "imagen": "Extreme close-up, a diver's gloved hand holding a cut white nylon guide line, murky silt-filled water around jagged wet limestone, beam of a dive torch cutting through the darkness",
+      "imagen": "close-up, the stickman diver staring in fear at a cut white guide line in his black hand, narrow underwater cave with jagged rocks and brown silt, spotlight cone of his torch",
       "quien": ["tu"],
       "camara": "acercar"
     },
@@ -53,29 +54,31 @@ hasta la siguiente escena que lleve `imagen`. Las demás escenas van **sin** `im
 - **`parrafo`**: número de párrafo (1, 2, 3…), que solo sube. Un párrafo = un momento de la
   historia, de **8 a 25 escenas**. La voz se graba por párrafos, así que un párrafo no debe
   cortarse a mitad de frase.
-- **`imagen`** (**en inglés**, máximo 50 palabras), **solo en unas 24 escenas**: la primera
-  escena SIEMPRE, y luego cada 6-8 escenas, cuando cambia lo que se ve. En orden cronológico con
-  el guion. Sigue **ESTRICTAMENTE** esta estructura, para que no salgan imágenes sosas:
-  «**[Tipo de plano: POV shot / Extreme close-up / Wide angle]**, **[sujeto y acción física
-  concreta con manos, equipo o rostro sucio o mojado]**, **[entorno hostil con texturas
-  detalladas: hielo agrietado, roca húmeda, agua turbia, metal oxidado]**, **[iluminación
-  dramática: beam of a tactical flashlight cutting through darkness, cold moonlight, dim red
-  emergency glow, volumetric fog]**». El final («photorealistic, cinematic still, 35mm film
-  grain…») lo añade el programa: **no lo escribas**. Son **fotos de cine realistas**: nada de
-  dibujos. Nada de texto, letreros, pantallas con números, logos ni marcas en la imagen. Ni
-  sangre, ni heridas, ni cadáveres. La imagen es apaisada: lo importante, en el centro.
-- **Varía los planos:** muchos **POV shot** (lo que ves con tus ojos: tus manos, tu equipo, el
-  manómetro, la cuerda), **Extreme close-up** (unos dedos azules de frío, una brújula mojada, un
-  regulador que burbujea) y **Wide angle** (lo pequeño que eres en ese sitio: la balsa sola en
-  el mar, el frontal en una galería enorme). Que no salgan tres iguales seguidos.
+- **`imagen`** (**en inglés**, concisa pero visualmente clara, máximo 40 palabras), en orden
+  cronológico con el guion. Sigue **ESTRICTAMENTE** esta estructura:
+  «**[Tipo de plano: wide shot / medium shot / close-up / POV shot]**, **[el personaje stickman
+  con una expresión clara de tensión, miedo o concentración, y lo que hace; o unas manos o un
+  objeto clave]**, **[el escenario de supervivencia hostil con detalles claros]**,
+  **[iluminación dramática: spotlight cone / cold night light / dim moody interior with soft
+  shadows]**». El estilo (dibujo 2D, contornos negros gruesos, cuerpo negro…) lo añade el
+  programa: **no lo escribas**, y no pidas fotos ni realismo. Nada de texto, letreros, pantallas
+  con números, logos ni marcas en la imagen. Ni sangre, ni heridas, ni cadáveres. La imagen es
+  apaisada: lo importante, en el centro.
+- **Varía los planos:** **wide shot** (lo pequeño que eres en ese sitio: la balsa sola en el
+  mar, el frontal en una galería enorme), **medium shot** (el muñeco y lo que hace),
+  **close-up** (la cara con miedo, unas manos con la brújula, el manómetro) y **POV shot** (lo
+  que ves con tus ojos: tus manos negras, tu equipo, la cuerda). Que no salgan tres iguales
+  seguidos.
 - **`camara`** (solo en las escenas con `imagen`): el movimiento lento durante esa imagen, uno
   de: `acercar` (tensión, un detalle), `alejar` (revelar el sitio o la soledad), `izquierda` o
-  `derecha` (recorrer un lugar), `arriba` (acercarse a la parte de arriba). Varíalo.
-- **`quien`** (solo en las escenas con `imagen`): `["tu"]` si se te ve a ti (tus manos, tu
-  equipo, tu cara); vacío si es solo el sitio o un objeto.
-- **`personajes`**: solo `tu` (máximo 30 palabras, en inglés): **tu equipo y tu aspecto**, que no
-  cambian en todo el vídeo (el traje, el color del casco, las botellas, la chaqueta). Sin nombre.
-  Si hay otra persona que se ve (un compañero), añádela con otra clave.
+  `derecha` (recorrer un lugar), `arriba` (acercarse a la parte de arriba: caras). Varíalo.
+- **`quien`** (solo en las escenas con `imagen`): `["tu"]` si sale el muñeco protagonista (o sus
+  manos); vacío si es solo el sitio o un objeto. Máximo dos personajes por imagen.
+- **`personajes`**: `tu` (máximo 30 palabras, en inglés): **solo su equipo**, que no cambia en
+  todo el vídeo (la máscara, el casco con frontal, las botellas, el gorro, el chaleco
+  salvavidas naranja). El cuerpo negro y la cabeza redonda los pone el programa: no los
+  describas. Si hay otra persona que se ve (un compañero), añádela con otra clave y otro equipo
+  que se distinga.
 
 **Largo total: entre 2.000 y 2.200 palabras** sumando todos los `texto` (la voz va a unas 2,3
 palabras por segundo, medido: eso son unos 15 minutos). **No recortes ni resumas.**
@@ -132,8 +135,8 @@ palabras por segundo, medido: eso son unos 15 minutos). **No recortes ni resumas
    datos.
 2. Antes de escribir, piensa: el **gancho** (el momento exacto en que todo sale mal), qué
    recursos tienes y cuáles faltan, **el primer error**, **la decisión desesperada** del acto
-   tres, el **final seco**, y los **datos técnicos reales** de cada bloque. Después, las **24
-   imágenes**: qué se ve cada ~35 segundos.
+   tres, el **final seco**, y los **datos técnicos reales** de cada bloque. Después, las
+   **110-130 imágenes**, agrupadas por bloque: qué se ve cada ~7 segundos.
 3. Escribe `escenas.json` y `resumen.json` con la herramienta Write (JSON válido, UTF-8).
 4. Compruébalos con:
 
