@@ -158,7 +158,7 @@ def comprobar(carpeta: Path) -> list[str]:
 
 
 
-DISENOS = {"retrato", "dos", "tres", "escena"}
+DISENOS = {"retrato", "dos", "tres", "escena", "dato"}
 
 
 def fallos_portada(port: dict) -> list:
@@ -171,6 +171,14 @@ def fallos_portada(port: dict) -> list:
     if diseno == "retrato":
         if not (1 <= palabras <= 4):
             f.append("resumen.json: portada.texto tiene que ser de 1 a 4 palabras.")
+        if not port.get("imagen"):
+            f.append("resumen.json: falta portada.imagen.")
+    elif diseno == "dato":
+        if not (port.get("texto") or "").strip() or len(port["texto"].strip()) > 9:
+            f.append("resumen.json: en la portada «dato», 'texto' es el número o dato gigante, "
+                     "de 1 a 9 caracteres («02:14», «10 %», «−38 °C»).")
+        if len((port.get("pie") or "").split()) > 3:
+            f.append("resumen.json: en la portada «dato», 'pie' es de 0 a 3 palabras.")
         if not port.get("imagen"):
             f.append("resumen.json: falta portada.imagen.")
     elif diseno == "escena":

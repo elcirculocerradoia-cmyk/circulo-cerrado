@@ -106,6 +106,9 @@ def trabajos_portada(port: dict) -> list:
     if diseno == "escena":
         return [["portada.jpg", prompt_de(port.get("imagen", "hands on a table under a lamp"),
                                           estilo=ESTILO_ESCENA_PORTADA), 1280, 720]]
+    if diseno == "dato":      # el muñeco del vídeo, pequeño, en una escena oscura; el número lo pone portada.py
+        return [["portada.jpg", prompt_de(port.get("imagen", "wide shot, the tiny stickman in a huge dark cave"),
+                                          {"tu": "the small stickman"}, ["tu"]), 1280, 720]]
     return [["portada.jpg", prompt_de(port.get("imagen", "a terrified young man, chest-up"),
                                       estilo=ESTILO_PORTADA), 768, 768]]
 

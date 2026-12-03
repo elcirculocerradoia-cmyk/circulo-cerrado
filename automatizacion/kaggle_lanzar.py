@@ -97,6 +97,8 @@ PORTADAS_PRUEBA = {     # 01/12: supervivencia extrema, personas reales y destro
                                         "staring blankly"},
         {"etiqueta": "DÍA 9", "imagen": "the same sailor very thin, in a torn yellow rain jacket, skeletal "
                                         "exhausted face, salt crusted skin"}]},
+    "dato": {"diseno": "dato", "texto": "02:14", "pie": "de aire",
+             "imagen": "wide shot, the tiny stickman diver in the lower half of the picture floating in a huge dark flooded cave, empty dark water above, spotlight cone of his torch"},
     "escena": {"diseno": "escena", "texto": "Diez Por Ciento",
                "imagen": "Extreme close-up, a dirty hand holding a flickering headlamp in a flooded abandoned "
                          "mine tunnel, rotten wooden beams, black water up to the chest"},

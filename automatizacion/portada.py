@@ -204,6 +204,20 @@ def en_fila(port, lienzo, d, n):
                          ROJO if roja == k else NEGRO)
 
 
+def dato(port, lienzo, d):
+    """03/12 (idea de Rubén): un NÚMERO o dato gigante («02:14», «10 %», «−38 °C») sobre una escena
+    oscura con el muñeco pequeño al fondo. Lo escribe el programa, no la IA: sin faltas."""
+    img = recorte(abrir("portada.jpg"), W, H)
+    lienzo.paste(Image.eval(img, lambda v: int(v * 0.62)), (0, 0))      # un poco más oscura
+    numero = (port.get("texto") or "").strip() or "00:00"
+    arriba = escribir(d, [(numero, ROJO)], 40, W - 40, H * 0.23, H * 0.40,
+                      lista=GRUESA, borde=14, maximo=420)
+    pie = (port.get("pie") or "").strip()
+    if pie:
+        escribir(d, [(pie.upper(), BLANCO)], 40, W - 40, H * 0.90, H * 0.12,
+                 lista=GRUESA, borde=8, maximo=110)
+
+
 def escena(port, lienzo, d):
     lienzo.paste(recorte(abrir("portada.jpg"), W, H), (0, 0))
     texto = (port.get("texto") or "").strip()
@@ -225,6 +239,8 @@ def main():
         en_fila(port, lienzo, d, 3)
     elif diseno == "escena":
         escena(port, lienzo, d)
+    elif diseno == "dato":
+        dato(port, lienzo, d)
     else:
         diseno = "retrato"
         retrato(port, lienzo, d)

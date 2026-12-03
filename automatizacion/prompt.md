@@ -115,7 +115,7 @@ palabras por segundo, medido: eso son unos 15 minutos). **No recortes ni resumas
 - `titulo`, `descripcion` y `hashtags` con las reglas del apartado «Para subirlo» del brief.
 - `etiquetas`: de 5 a 12, en minúsculas, para el buscador de YouTube.
 - `portada`: la miniatura, de **máximo contraste**. **Cambia de diseño cada día**: mira en el
-  historial (` · portada: …`) cuál salió ayer y **no repitas**. Hay cuatro (`diseno`):
+  historial (` · portada: …`) cuál salió ayer y **no repitas**. Hay cinco (`diseno`):
   - **`retrato`**: el protagonista grande sobre fondo blanco, con flecha y texto al lado.
     `texto`: de dos a cuatro palabras en Title Case. Lo que va antes de `|` sale en **rojo** y lo
     de después en **negro** («Sin Aire|Sin Salida», «Diez Por Ciento|De Batería»).
@@ -129,6 +129,12 @@ palabras por segundo, medido: eso son unos 15 minutos). **No recortes ni resumas
   - **`escena`**: una foto a toda pantalla, sin fondo blanco: el momento clave en plano cerrado
     (una mano con un frontal que parpadea en una galería inundada, una balsa naranja sola en
     olas negras). `imagen`: la escena; `texto` opcional, de 0 a 3 palabras.
+  - **`dato`**: un **número gigante** en rojo sobre una escena oscura con el muñeco muy pequeño
+    al fondo. `texto`: el dato, de 1 a 9 caracteres, el que más miedo da de ESE vídeo
+    («02:14», «10 %», «−38 °C», «40 m»). `pie` opcional, de 0 a 3 palabras en blanco debajo
+    («DE AIRE», «PARA LA TORMENTA»). `imagen`: un **wide shot** del sitio con el muñeco diminuto
+    en peligro, **en la mitad de abajo del cuadro** (arriba va el número), sin texto ni números
+    dibujados (el número lo pone el programa).
   Etiquetas: de 1 a 3 palabras, máximo 16 letras. Sin `texto` largo en los diseños `dos` y `tres`.
 - Cómo son las caras de la portada (`imagen` de `retrato` y de cada personaje, en inglés,
   máximo 40 palabras): **personas reales y destrozadas**: mojadas, heladas, sucias, agotadas,
