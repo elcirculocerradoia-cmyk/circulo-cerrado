@@ -105,17 +105,17 @@ PORTADAS_PRUEBA = {     # 01/12: supervivencia extrema, personas reales y destro
 
 # Escenas de prueba con el estilo del 01/12 (tarde): supervivencia con muñecos stickman en 2D.
 PERSONAJES_PRUEBA = {
-    "tu": "the main stickman: black diving mask on his round head, twin steel tanks on his back",
+    "tu": "wearing a black diving mask and one grey air tank",
 }
-ESCENAS_PRUEBA = [
-    ("tu", "close-up, the stickman diver staring in fear at a cut white guide line in his black hand, narrow underwater cave with jagged rocks and brown silt, spotlight cone of his torch"),
-    ("tu", "POV shot, black hands holding a pressure gauge with the needle low, brown silt cloud in a narrow underwater cave, dim torch light"),
+ESCENAS_PRUEBA = [     # 03/12: las mismas reglas que el guion (sin ropa, sin números, escenas sencillas)
+    ("tu", "close-up, terrified, staring at a cut white guide line in his black hand, narrow underwater cave with jagged rocks and brown silt, spotlight cone of his torch"),
+    ("tu", "medium shot, exhausted, sitting on a rock in a dark cave, head down, dim moody interior with soft shadows"),
     ("", "wide shot, a tiny orange life raft alone on huge dark waves at night, storm clouds, cold night light"),
-    ("tu", "medium shot, the stickman climber with a frosted beard clinging to a blue ice wall inside a glacier crevasse, focused tense face, cold night light"),
-    ("tu", "close-up, the stickman's black hand holding a compass in a sand storm, worried face behind it, dim orange haze"),
-    ("tu", "wide shot, the small stickman with a headlamp walking in a flooded abandoned mine tunnel, rusted rails and wooden beams, spotlight cone"),
+    ("tu", "wide shot, tiny and focused, climbing a blue ice wall inside a glacier crevasse, cold night light"),
+    ("tu", "medium shot, terrified, standing at the edge of a huge dark canyon in a sand storm, dim orange haze"),
+    ("tu", "wide shot, walking alone in a flooded abandoned mine tunnel with rusted rails and wooden beams, spotlight cone"),
     ("", "wide shot, a lonely lighthouse in a violent storm at night, giant waves on black rocks, dim red light in a window"),
-    ("tu", "medium shot, the exhausted stickman lighting a red flare on a tiny rocky ledge at night, terrified face, dim moody light with soft shadows"),
+    ("tu", "medium shot, exhausted and scared, lighting a red flare on a tiny rocky ledge at night, dim moody light with soft shadows"),
 ]
 
 

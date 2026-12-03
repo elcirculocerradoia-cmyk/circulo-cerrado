@@ -25,7 +25,7 @@ la de la escena anterior (nunca más de 3 escenas seguidas con la misma imagen).
 {
   "titulo_historia": "POV: Se rompe tu hilo guía a cuarenta metros",
   "personajes": {
-    "tu": "the main stickman: black diving mask on his round head, twin steel tanks on his back"
+    "tu": "wearing a black diving mask and one grey air tank"
   },
   "escenas": [
     {
@@ -56,9 +56,9 @@ la de la escena anterior (nunca más de 3 escenas seguidas con la misma imagen).
   cortarse a mitad de frase.
 - **`imagen`** (**en inglés**, concisa pero visualmente clara, máximo 40 palabras), en orden
   cronológico con el guion. Sigue **ESTRICTAMENTE** esta estructura:
-  «**[Tipo de plano: wide shot / medium shot / close-up / POV shot]**, **[el personaje stickman
-  con una expresión clara de tensión, miedo o concentración, y lo que hace; o unas manos o un
-  objeto clave]**, **[el escenario de supervivencia hostil con detalles claros]**,
+  «**[Tipo de plano: wide shot / medium shot / close-up / POV shot]**, **[el muñeco con una
+  expresión clara de tensión, miedo o concentración, y lo que hace; o unas manos negras o un
+  objeto clave sin letras]**, **[el escenario de supervivencia hostil con detalles claros]**,
   **[iluminación dramática: spotlight cone / cold night light / dim moody interior with soft
   shadows]**». El estilo (dibujo 2D, contornos negros gruesos, cuerpo negro…) lo añade el
   programa: **no lo escribas**, y no pidas fotos ni realismo. Nada de texto, letreros, pantallas
@@ -73,12 +73,23 @@ la de la escena anterior (nunca más de 3 escenas seguidas con la misma imagen).
   de: `acercar` (tensión, un detalle), `alejar` (revelar el sitio o la soledad), `izquierda` o
   `derecha` (recorrer un lugar), `arriba` (acercarse a la parte de arriba: caras). Varíalo.
 - **`quien`** (solo en las escenas con `imagen`): `["tu"]` si sale el muñeco protagonista (o sus
-  manos); vacío si es solo el sitio o un objeto. Máximo dos personajes por imagen.
-- **`personajes`**: `tu` (máximo 30 palabras, en inglés): **solo su equipo**, que no cambia en
-  todo el vídeo (la máscara, el casco con frontal, las botellas, el gorro, el chaleco
-  salvavidas naranja). El cuerpo negro y la cabeza redonda los pone el programa: no los
-  describas. Si hay otra persona que se ve (un compañero), añádela con otra clave y otro equipo
-  que se distinga.
+  manos); vacío si es solo el sitio o un objeto. Casi siempre uno o ninguno; dos solo si es
+  imprescindible.
+- **`personajes`**: `tu` (**máximo 12 palabras**, en inglés): **solo UN accesorio** que no cambia
+  en todo el vídeo («wearing a black diving mask and one grey air tank», «wearing an orange life
+  vest», «wearing a helmet with a headlamp»). **El muñeco lo pone el programa y siempre es el
+  mismo**: cabeza redonda gris, cuerpo negro liso, sin pelo, sin barba y **sin ropa**. **Nunca**
+  describas chaquetas, parkas, abrigos, sudaderas, gorros, pelo ni colores de ropa: es lo que
+  hace que cada imagen salga con un personaje distinto, y el comprobador lo rechaza. Si sale
+  otra persona (un compañero), otra clave con **otro** accesorio que se distinga.
+- **Para que las imágenes salgan bien y parecidas entre sí:**
+  - **Escenas sencillas:** un solo personaje (el protagonista) o ninguno; poses calmadas
+    (de pie, sentado, agachado, mirando); pocos objetos, solo los que cuentan algo.
+  - **Nada con números ni letras** (manómetros, relojes, pantallas, mapas, brújulas, radios,
+    carteles): la IA los escribe mal. Cuéntalo en la voz y enseña otra cosa (la cara con miedo,
+    las manos, el lugar). El comprobador lo rechaza.
+  - **La expresión** del muñeco va en la imagen («terrified», «exhausted», «focused»); el estilo
+    del dibujo lo pone el programa.
 
 **Largo total: entre 2.000 y 2.200 palabras** sumando todos los `texto` (la voz va a unas 2,3
 palabras por segundo, medido: eso son unos 15 minutos). **No recortes ni resumas.**

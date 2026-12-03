@@ -16,7 +16,10 @@ from pathlib import Path
 
 PALABRAS_MIN, PALABRAS_MAX = 1950, 2200     # 01/12: 2.000-2.200 palabras (máximo ~15 min)
 IMAGENES_MIN, IMAGENES_MAX = 108, 132       # 01/12: 110-130 imágenes, una cada ~7 s
-IMAGEN_MAX_PALABRAS = 50
+IMAGEN_MAX_PALABRAS = 40
+# 03/12: lo que hacía que el muñeco cambiara de una imagen a otra o saliera con errores.
+PROHIBIDO_ROPA = r"(?i)(?<![a-z])(jacket|parka|coat|hoodie|puffer|sweater|clothes|clothing|uniform|shirt|dress|hat|beard|hair|haired|bearded)(?![a-z])"
+PROHIBIDO_TEXTO = r"(?i)(?<![a-z])(gauge|manometer|clock|watch|screen|map|compass|dial|display|sign|poster|book|paper|radio|phone|label)(?![a-z])"
 ESCENA_MIN, ESCENA_MAX = 10, 15         # palabras por escena (≈ 4-6 s de voz a 2,3 palabras/s)
 ESCENAS_MIN, ESCENAS_MAX = 140, 230
 CAMARAS = {"acercar", "alejar", "izquierda", "derecha", "arriba"}
@@ -48,8 +51,12 @@ def comprobar(carpeta: Path) -> list[str]:
     if "tu" not in pers:
         fallos.append("En 'personajes' falta el protagonista con la clave 'tu'.")
     for k, d in pers.items():
-        if palabras(d) > 30:
-            fallos.append(f"El personaje '{k}' tiene {palabras(d)} palabras de descripción (máximo 30).")
+        if palabras(d) > 12:
+            fallos.append(f"El personaje '{k}' tiene {palabras(d)} palabras de descripción (máximo 12: "
+                          "solo UN accesorio, como una máscara negra o un chaleco naranja).")
+        if re.search(PROHIBIDO_ROPA, d):
+            fallos.append(f"El personaje '{k}' lleva ropa: el muñeco tiene el cuerpo negro liso y no lleva "
+                          "chaqueta, parka, abrigo ni sudadera (solo un accesorio: máscara, gorro, casco, chaleco).")
     if not (ESCENAS_MIN <= len(esc) <= ESCENAS_MAX):
         fallos.append(f"Hay {len(esc)} escenas y tienen que ser entre {ESCENAS_MIN} y {ESCENAS_MAX} (≈180).")
     total, anterior = 0, 0
@@ -70,6 +77,12 @@ def comprobar(carpeta: Path) -> list[str]:
             fallos.append("La escena 1 tiene que llevar 'imagen' (es la primera del vídeo).")
         elif palabras(img) > IMAGEN_MAX_PALABRAS:
             fallos.append(f"La imagen de la escena {i} tiene {palabras(img)} palabras (máximo {IMAGEN_MAX_PALABRAS}).")
+        elif img and re.search(PROHIBIDO_ROPA, img):
+            fallos.append(f"La imagen de la escena {i} nombra ropa (chaqueta, parka, abrigo…): el muñeco "
+                          "es negro liso y la ropa la cambia de una imagen a otra. Quítala.")
+        elif img and re.search(PROHIBIDO_TEXTO, img):
+            fallos.append(f"La imagen de la escena {i} pide un objeto con números o letras (manómetro, reloj, "
+                          "pantalla, mapa, brújula…): la IA los escribe mal. Cámbialo por otro plano.")
         elif img and re.search(r"(?i)photo|realistic|35mm|film grain", img):
             fallos.append(f"La imagen de la escena {i} pide foto: tiene que ser dibujo 2D (el estilo lo pone el programa).")
         if re.search(r"\d", t):

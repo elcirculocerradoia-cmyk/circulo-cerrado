@@ -30,9 +30,16 @@ BASE = (
 )
 
 # El muñeco: cuerpo negro sólido y estilizado, cabeza redonda grande con contorno negro grueso.
+# 03/12 (Rubén: «muchos errores, imágenes muy diferentes entre sí»): salían niños con parka naranja,
+# gorro y pelo distintos en cada imagen. Ahora el muñeco está FIJO aquí, palabra por palabra
+# (como el de las referencias del 28/11, que sí salía igual): cabeza redonda gris clarito, ojos de
+# punto, cejas gruesas, cuerpo negro liso SIN ropa. El guion solo añade un accesorio.
 PERSONAS = (
-    "every character is the same stylized stickman with a simple solid black body, a big round "
-    "head with a thick black outline and a clear expressive face"
+    "every character is exactly the same minimalist stickman: a big perfectly round pale light grey "
+    "head with a thick black outline, two small solid black dot eyes, thick angled black eyebrows, "
+    "no nose, no hair, short straight mouth, tense serious expression; the body and limbs are a "
+    "narrow flat solid black silhouette with black mitten hands, no clothes, no jacket; "
+    "calm still pose, simple flat drawing"
 )
 
 # Sin nadie: el sitio o el objeto, en el mismo dibujo.
