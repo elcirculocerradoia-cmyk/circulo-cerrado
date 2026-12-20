@@ -12,6 +12,10 @@ on:
         description: "Pintar solo las portadas de ejemplo"
         type: boolean
         default: true
+      shorts:
+        description: "Pintar las escenas de prueba de los shorts (bloques, vertical)"
+        type: boolean
+        default: false
 
 jobs:
   prueba:
@@ -37,7 +41,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           FUENTE_PORTADA: /home/runner/.fonts/PatrickHand-Regular.ttf
           FUENTE_TITULOS: /home/runner/.fonts/Anton-Regular.ttf
-        run: python automatizacion/kaggle_lanzar.py --prueba ${{ inputs.solo_portadas && '--portadas' || '' }}
+        run: python automatizacion/kaggle_lanzar.py ${{ inputs.shorts && '--shorts' || format('--prueba {0}', inputs.solo_portadas && '--portadas' || '') }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:

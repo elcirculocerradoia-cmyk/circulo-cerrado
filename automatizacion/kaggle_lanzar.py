@@ -121,6 +121,33 @@ ESCENAS_PRUEBA = [     # 03/12: las mismas reglas que el guion (sin ropa, sin n�
 ]
 
 
+# 20/12: personajes y escenas de prueba para los SHORTS «In this town» (bloques, vertical).
+PERSONAJES_SHORTS = {
+    "yo": "the narrator boy: short orange block hair, a green hoodie, blue shorts, red shoes",
+    "amiga": "his friend, a girl: long purple block hair, a yellow jacket, white trousers",
+    "alcalde": "the mayor, an old man: white block mustache, a grey suit, a tall black top hat",
+}
+ESCENAS_SHORTS = [
+    ("yo", "close-up of the boy with a shocked face looking at the camera, night street with warm glowing windows behind him"),
+    ("yo,amiga", "the boy and his friend standing in the middle of a town square at night, both looking scared at something off screen, big full moon"),
+    ("", "wide view of a colorful toy town of cube houses at night under a huge full moon, glowing yellow windows"),
+    ("alcalde", "the mayor holding a golden hot tub sign with a proud smile, bright sunny street behind"),
+    ("yo", "the boy running down a street with an exhausted face, a small grey mouse running next to his feet, smoke puff on the ground"),
+    ("amiga", "close-up of the girl laughing with tears in her eyes in a school hallway"),
+    ("yo,alcalde", "the boy shaking hands with the mayor in front of a pink shopping mall, coins flying in the air"),
+    ("yo", "the boy sitting alone on a basketball court at sunset, sad face, a basketball at his feet"),
+]
+
+
+def prueba_shorts():
+    sys.path.insert(0, str(AQUI))
+    from estilo_shorts import ALTO_V, ANCHO_V, prompt_short
+    trabajos = [[f"{i:02d}.jpg", prompt_short(d, PERSONAJES_SHORTS, [q for q in quien.split(",") if q]), ANCHO_V, ALTO_V]
+                for i, (quien, d) in enumerate(ESCENAS_SHORTS, 1)]
+    salida = AQUI.parent / "pruebas" / "imagenes-kaggle"
+    informe = lanzar(trabajos, salida, espera_max=280 * 60)
+    print(json.dumps(informe, indent=1, ensure_ascii=False))
+
 def prueba(solo_portadas=False):
     sys.path.insert(0, str(AQUI))
     from estilo import prompt_de, trabajos_portada
@@ -155,7 +182,9 @@ def montar_portadas(salida):
 
 
 if __name__ == "__main__":
-    if "--prueba" in sys.argv:
+    if "--shorts" in sys.argv:
+        prueba_shorts()
+    elif "--prueba" in sys.argv:
         prueba(solo_portadas="--portadas" in sys.argv)
     else:
         print(__doc__)
