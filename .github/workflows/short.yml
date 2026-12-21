@@ -1,0 +1,111 @@
+# Short «In this town» (inglés, personajes de bloques en 3D hechos con código): sin Kaggle, sin tarjeta.
+#
+# Cada día a las 9:45 (hora de Madrid) empieza a hacer el short y lo deja programado en YouTube.
+#   guion (Claude) → voz (Gemini) → storyboard → render 3D (motor3d, CPU) → sonido → vídeo → YouTube (subir.mjs)
+#
+# El repo es PÚBLICO: el guion y el vídeo viajan cifrados con CLAVE_PRIVADA (automatizacion/privado.sh).
+
+name: Short del día
+
+on:
+  schedule:
+    # 9:45 Madrid = 7:45 UTC en verano y 8:45 UTC en invierno: el primer paso deja pasar solo la que cae a las 9:45.
+    - cron: "45 7 * * *"
+    - cron: "45 8 * * *"
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: "Idea de hoy (opcional; si no, la elige Claude). Se ve en el registro."
+        required: false
+        default: ""
+      sin_subir:
+        description: "Hacer el short SIN subirlo a YouTube"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: short-del-dia
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: ¿Es la de las 9:45 de Madrid?
+        id: toca
+        run: |
+          H=$(TZ=Europe/Madrid date +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "09" ]; then echo "seguir=true" >> "$GITHUB_OUTPUT"; else echo "seguir=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v5
+        if: steps.toca.outputs.seguir == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        if: steps.toca.outputs.seguir == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg, motor 3D, whisper y Claude Code
+        if: steps.toca.outputs.seguir == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install -q -r motor3d/requirements.txt faster-whisper==1.2.0 requests
+          npm install -g @anthropic-ai/claude-code
+          claude --version; ffmpeg -version | head -1
+
+      - name: Abrir el historial (cifrado)
+        if: steps.toca.outputs.seguir == 'true'
+        env:
+          CLAVE_PRIVADA: ${{ secrets.CLAVE_PRIVADA }}
+        run: bash automatizacion/privado.sh abrir
+
+      - name: Hacer el short
+        if: steps.toca.outputs.seguir == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GUARDAR_HISTORIAL: "1"
+          IDEA: ${{ inputs.idea }}
+        run: python automatizacion/hacer_short.py --carpeta salida/hoy --idea "$IDEA"
+
+      - name: Subir a YouTube (programado)
+        if: ${{ steps.toca.outputs.seguir == 'true' && !inputs.sin_subir }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node automatizacion/subir.mjs --dir salida/hoy
+
+      - name: Cifrar el short
+        if: ${{ always() && steps.toca.outputs.seguir == 'true' }}
+        env:
+          CLAVE_PRIVADA: ${{ secrets.CLAVE_PRIVADA }}
+        run: bash automatizacion/privado.sh empaquetar salida/hoy short-privado.enc
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ always() && steps.toca.outputs.seguir == 'true' }}
+        with:
+          name: short-privado-${{ github.run_id }}
+          path: short-privado.enc
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Guardar el historial en el repo (cifrado)
+        if: ${{ always() && steps.toca.outputs.seguir == 'true' }}
+        env:
+          CLAVE_PRIVADA: ${{ secrets.CLAVE_PRIVADA }}
+        run: |
+          bash automatizacion/privado.sh cerrar
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add automatizacion/canales/
+          git diff --cached --quiet && exit 0
+          git commit -m "Historial del $(TZ=Europe/Madrid date +%F)"
+          git pull --rebase -q && git push

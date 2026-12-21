@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Sube el vídeo a YouTube y lo deja PROGRAMADO a la hora que toque.
-// Copia de la de Curiosidades Animadas, cambiada para Círculo Cerrado: sin #shorts,
-// con #circulocerrado obligatorio y categoría Entretenimiento.
+// Sube el SHORT a YouTube y lo deja PROGRAMADO a la hora que toque.
+// Versión para los shorts «In this town» (inglés): #shorts e #inthistown obligatorios, categoría Entretenimiento.
 //
 //   node subir.mjs --dir salida/canal/2026-11-24/1-publicar
 //   node subir.mjs --dir ... --prueba      (no sube nada: enseña lo que enviaría)
@@ -27,7 +26,7 @@ const tiene = (n) => argv.includes(`--${n}`);
 
 const DIR = flag("dir") || process.cwd();
 const PRUEBA = tiene("prueba");
-const LEDGER = flag("programados", join(AQUI, "canales", `${flag("canal", "circulo-cerrado")}-programados.json`));
+const LEDGER = flag("programados", join(AQUI, "canales", `${flag("canal", "in-this-town")}-programados.json`));
 const CATEGORIA = flag("categoria", "24"); // 24 = Entretenimiento (historias). 27 = Educación.
 
 // morir() corta la ejecución con código 1. No usa process.exit() a propósito:
@@ -58,9 +57,9 @@ const tags = Array.isArray(r.hashtags) ? r.hashtags.map((h) => (h.startsWith("#"
 const relleno = ["#viral", "#fyp", "#parati", "#foryou"];
 const problemas = [];
 if (tags.length < 3 || tags.length > 5) problemas.push(`son ${tags.length} hashtags y tienen que ser de 3 a 5`);
-// Círculo Cerrado: vídeos LARGOS. #shorts los mandaría al feed de shorts.
-if (tags.includes("#shorts")) problemas.push("sobra #shorts: este canal es de vídeos largos");
-if (!tags.includes("#circulocerrado")) problemas.push("falta #circulocerrado, el fijo del canal");
+// Shorts: #shorts manda el vídeo al feed de shorts; #inthistown es el fijo de la serie.
+if (!tags.includes("#shorts")) problemas.push("falta #shorts");
+if (!tags.includes("#inthistown")) problemas.push("falta #inthistown, el fijo de la serie");
 for (const t of tags) {
   if (t !== t.toLowerCase()) problemas.push(`${t} tiene mayúsculas`);
   if (/[áéíóúüñ]/i.test(t)) problemas.push(`${t} lleva tildes o eñe`);
@@ -68,8 +67,8 @@ for (const t of tags) {
 }
 if (problemas.length) morir(`Los hashtags de resumen.json no cumplen el brief:\n  - ${problemas.join("\n  - ")}`);
 
-// Las imágenes son de IA: se dice siempre (lo piden las condiciones de FLUX y es lo honrado).
-const AVISO_IA = "Imágenes generadas con IA.";
+// Aquí NO hay imágenes de IA (todo es 3D hecho con código); la voz sí es sintética y se dice.
+const AVISO_IA = "Animated with code. Voice generated with AI.";
 const cuerpoDesc = r.descripcion.includes(AVISO_IA) ? r.descripcion.trim() : `${r.descripcion.trim()}\n${AVISO_IA}`;
 const descripcion = `${cuerpoDesc}\n\n${tags.join(" ")}`;
 if (descripcion.length > 5000) morir("La descripción pasa de los 5.000 caracteres de YouTube.");
@@ -88,8 +87,8 @@ const cuerpo = {
     description: descripcion,
     tags: Array.isArray(r.etiquetas) ? r.etiquetas.slice(0, 30) : undefined,
     categoryId: CATEGORIA,
-    defaultLanguage: "es",
-    defaultAudioLanguage: "es",
+    defaultLanguage: "en",
+    defaultAudioLanguage: "en",
   },
   status: {
     privacyStatus: "private",      // obligatorio para que publishAt valga

@@ -1,18 +1,9 @@
-# Lo que NO se sube al repositorio (que es público).
-ESTADO.md
 salida/
-pruebas/
-clips/
+render/.hyperframes/
+render/renders/
+render/node_modules/
+render/plan.js
 __pycache__/
-*.pyc
-.env
-automatizacion/canales/autorizado.json
-
-# El historial y los programados solo se suben cifrados (automatizacion/canales/privado.enc)
-automatizacion/canales/circulo-cerrado-historial.md
-automatizacion/canales/circulo-cerrado-programados.json
-*.enc.tmp
-video-privado.enc
-
-# La reseña de los domingos (datos del canal: no se suben)
-semana/
+*.log
+archivo/
+render/

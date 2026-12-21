@@ -15,7 +15,7 @@ set -euo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CANALES="$AQUI/canales"
 CERRADO="$CANALES/privado.enc"
-FICHEROS=(circulo-cerrado-historial.md circulo-cerrado-programados.json)
+FICHEROS=(in-this-town-historial.md in-this-town-programados.json)
 
 morir() { printf 'ERROR: %s\n' "$1" >&2; exit 1; }
 [ -n "${CLAVE_PRIVADA:-}" ] || morir "Falta CLAVE_PRIVADA (el secreto con la contraseña)."
