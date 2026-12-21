@@ -60,6 +60,11 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           claude --version; ffmpeg -version | head -1
           python -c "import skia; print('motor 3D listo')"
+          # la voz clonada va en su propio entorno para no chocar con las librerías del motor
+          python -m venv "$RUNNER_TEMP/clon"
+          "$RUNNER_TEMP/clon/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/clon/bin/pip" install -q chatterbox-tts==0.1.7 "setuptools<81"
+          echo "CLON_PYTHON=$RUNNER_TEMP/clon/bin/python" >> "$GITHUB_ENV"
 
       - name: Abrir el historial (cifrado)
         if: steps.toca.outputs.seguir == 'true'

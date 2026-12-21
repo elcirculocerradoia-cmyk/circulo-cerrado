@@ -100,6 +100,7 @@ def main():
                 break
         else:
             morir("el render no terminó")
+        correr([py, str(AQUI / "musica.py"), str(carpeta)])
         if motor("final"):
             morir("falló el montaje del motor")
         v = carpeta / "final.mp4"

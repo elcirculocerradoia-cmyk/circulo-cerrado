@@ -157,13 +157,20 @@ def main():
     beats = g["beats"]
     texto = " ".join(b["texto"].strip() for b in beats)
     Path("assets").mkdir(exist_ok=True)
-    print(f"==> Voz con Gemini ({MODELO_VOZ}, voz {VOZ}): {len(texto.split())} palabras", flush=True)
     t0 = time.time()
-    wav = gemini(texto)
-    Path("assets/voz-original.wav").write_bytes(wav)
+    clon = os.environ.get("CLON_PYTHON")          # Python con chatterbox-tts: usa la voz clonada
+    if clon:
+        print(f"==> Voz clonada (Chatterbox): {len(texto.split())} palabras", flush=True)
+        if subprocess.run([clon, str(Path(__file__).with_name("clonar.py"))]).returncode:
+            morir("falló la voz clonada")
+        tono, velocidad = 1.0, 1.0                 # la referencia ya suena como tiene que sonar
+    else:
+        print(f"==> Voz con Gemini ({MODELO_VOZ}, voz {VOZ}): {len(texto.split())} palabras", flush=True)
+        Path("assets/voz-original.wav").write_bytes(gemini(texto))
+        tono, velocidad = TONO, VELOCIDAD
     # velocidad + cola de silencio; así la voz es rápida y nunca acaba cortada
-    filtro = (f"aresample=24000,asetrate={round(24000 * TONO)},aresample=24000,"
-              f"atempo={VELOCIDAD / TONO:.4f},apad=pad_dur={COLA}")
+    filtro = (f"aresample=24000,asetrate={round(24000 * tono)},aresample=24000,"
+              f"atempo={velocidad / tono:.4f},apad=pad_dur={COLA}")
     p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voz-original.wav", "-af", filtro, "-ar", "24000", "-ac", "1", "assets/voz.wav"],
                        capture_output=True)
     if p.returncode:

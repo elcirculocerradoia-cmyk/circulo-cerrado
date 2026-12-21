@@ -1,7 +1,7 @@
 # Canal «In this town» (YouTube: Milo)
 
 Shorts verticales EN INGLÉS de 25 a 40 segundos: un pueblo con UNA regla rara y lo que le pasa a Milo.
-Personajes de bloques 3D, hechos con código. Voz de IA. Sin música.
+Personajes de bloques 3D, hechos con código. Voz de IA clonada y música propia de fondo.
 
 ## La historia (ver también motor3d/references/guiones.md)
 
