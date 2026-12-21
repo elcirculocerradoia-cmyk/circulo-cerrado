@@ -1,0 +1,471 @@
+{
+ "title": "Presumir te encoge",
+ "set": "street",
+ "mood": "day",
+ "end_pad": 0.8,
+ "cast": {
+  "max": {
+   "look": "teen",
+   "at": [
+    -0.65,
+    0.4
+   ],
+   "face": "cam"
+  },
+  "mia": {
+   "look": "girl",
+   "at": [
+    0.75,
+    0.2
+   ],
+   "face": "max"
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "full",
+   "on": "max",
+   "angle": 18,
+   "cast": [
+    "max"
+   ],
+   "do": [
+    {
+     "w": 0,
+     "who": "max",
+     "expr": "grin",
+     "look": "cam",
+     "act": "point_fwd"
+    },
+    {
+     "w": 7,
+     "who": "max",
+     "wear": {
+      "scale": 0.7
+     },
+     "expr": "shock",
+     "act": "recoil"
+    },
+    {
+     "w": 11,
+     "who": "max",
+     "wear": {
+      "scale": 1.0
+     },
+     "expr": "smile"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 11,
+   "frame": "medium",
+   "on": "max",
+   "angle": -22,
+   "do": [
+    {
+     "w": 11,
+     "who": "max",
+     "act": "shrug",
+     "expr": "sly"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 15,
+   "frame": "two",
+   "on": [
+    "max",
+    "mia"
+   ],
+   "angle": 0,
+   "cast": [
+    "max",
+    "mia"
+   ],
+   "do": [
+    {
+     "w": 15,
+     "who": "max",
+     "act": "cheer",
+     "expr": "joy",
+     "say": [
+      15,
+      18
+     ]
+    },
+    {
+     "w": 21,
+     "who": "max",
+     "wear": {
+      "scale": 0.78
+     },
+     "expr": "o",
+     "act": "pop"
+    },
+    {
+     "w": 21,
+     "who": "mia",
+     "look": "max",
+     "expr": "worried"
+    }
+   ],
+   "fg": false,
+   "height": "eye"
+  },
+  {
+   "w": 22,
+   "frame": "full",
+   "on": "max",
+   "angle": 24,
+   "height": "low",
+   "do": [
+    {
+     "w": 22,
+     "who": "max",
+     "act": "cheer",
+     "expr": "grin",
+     "say": [
+      22,
+      25
+     ]
+    },
+    {
+     "w": 27,
+     "who": "max",
+     "wear": {
+      "scale": 0.62
+     },
+     "expr": "shock",
+     "act": "recoil"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 30,
+   "frame": "two",
+   "on": [
+    "max",
+    "mia"
+   ],
+   "angle": 0,
+   "do": [
+    {
+     "w": 30,
+     "who": "mia",
+     "act": "talk",
+     "expr": "worried",
+     "say": [
+      33,
+      36
+     ]
+    },
+    {
+     "w": 30,
+     "who": "max",
+     "face": "mia",
+     "expr": "sly"
+    }
+   ],
+   "fg": false,
+   "height": "eye"
+  },
+  {
+   "w": 37,
+   "frame": "medium",
+   "on": "max",
+   "angle": -18,
+   "cast": [
+    "max"
+   ],
+   "do": [
+    {
+     "w": 37,
+     "who": "max",
+     "face": "cam",
+     "act": "shrug",
+     "expr": "sly",
+     "say": [
+      37,
+      41
+     ]
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 42,
+   "frame": "two",
+   "on": [
+    "max",
+    "mia"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "cast": [
+    "max",
+    "mia"
+   ],
+   "do": [
+    {
+     "w": 46,
+     "who": "max",
+     "wear": {
+      "scale": 0.4
+     },
+     "expr": "shock",
+     "act": "recoil"
+    },
+    {
+     "w": 46,
+     "who": "mia",
+     "expr": "shock",
+     "act": "recoil",
+     "look": "max"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 50,
+   "frame": "medium",
+   "on": "max",
+   "angle": 14,
+   "height": "high",
+   "mood": "golden",
+   "do": [
+    {
+     "w": 50,
+     "who": "max",
+     "face": "cam",
+     "expr": "worried",
+     "act": "wave",
+     "look": "cam"
+    },
+    {
+     "w": 50,
+     "who": "mia",
+     "act": "teleport",
+     "to": [
+      2.4,
+      -0.4
+     ],
+     "face": "cam"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 54,
+   "frame": "medium",
+   "on": "mia",
+   "angle": -16,
+   "mood": "golden",
+   "do": [
+    {
+     "w": 54,
+     "who": "mia",
+     "face": "cam",
+     "expr": "cry",
+     "act": "think"
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "mia"
+   ],
+   "height": "eye"
+  },
+  {
+   "w": 60,
+   "frame": "full",
+   "on": "max",
+   "angle": -24,
+   "height": "eye",
+   "mood": "golden",
+   "do": [
+    {
+     "w": 60,
+     "who": "max",
+     "act": "think",
+     "expr": "sad"
+    },
+    {
+     "w": 62,
+     "who": "max",
+     "act": "jump",
+     "expr": "angry"
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "max"
+   ]
+  },
+  {
+   "w": 67,
+   "frame": "close",
+   "on": "max",
+   "angle": 20,
+   "height": "low",
+   "mood": "golden",
+   "do": [
+    {
+     "w": 67,
+     "who": "max",
+     "act": "cheer",
+     "expr": "joy",
+     "say": [
+      67,
+      73
+     ],
+     "face": "cam"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 74,
+   "frame": "two",
+   "on": [
+    "max",
+    "mia"
+   ],
+   "angle": 0,
+   "mood": "golden",
+   "do": [
+    {
+     "w": 74,
+     "who": "mia",
+     "act": "teleport",
+     "to": [
+      0.75,
+      0.2
+     ],
+     "face": "max",
+     "expr": "o"
+    },
+    {
+     "w": 75,
+     "who": "max",
+     "wear": {
+      "scale": 0.65
+     },
+     "expr": "o",
+     "act": "pop",
+     "face": "mia"
+    }
+   ],
+   "fg": false,
+   "height": "eye",
+   "cast": [
+    "max",
+    "mia"
+   ]
+  },
+  {
+   "w": 76,
+   "frame": "two",
+   "on": [
+    "max",
+    "mia"
+   ],
+   "angle": 0,
+   "mood": "golden",
+   "do": [
+    {
+     "w": 76,
+     "who": "max",
+     "act": "talk",
+     "expr": "smile",
+     "say": [
+      76,
+      84
+     ]
+    },
+    {
+     "w": 78,
+     "who": "max",
+     "wear": {
+      "scale": 0.8
+     }
+    },
+    {
+     "w": 80,
+     "who": "mia",
+     "expr": "love",
+     "look": "max"
+    },
+    {
+     "w": 82,
+     "who": "max",
+     "wear": {
+      "scale": 1.0
+     },
+     "expr": "grin"
+    }
+   ],
+   "fg": false,
+   "height": "eye"
+  },
+  {
+   "w": 85,
+   "frame": "full",
+   "on": "max",
+   "angle": 22,
+   "mood": "golden",
+   "cast": [
+    "max"
+   ],
+   "do": [
+    {
+     "w": 85,
+     "who": "max",
+     "face": "cam",
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 85,
+     "who": "mia",
+     "expr": "smile",
+     "act": "idle"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 91,
+   "frame": "two",
+   "on": [
+    "max",
+    "mia"
+   ],
+   "angle": 0,
+   "mood": "golden",
+   "do": [
+    {
+     "w": 91,
+     "who": "mia",
+     "act": "cheer",
+     "expr": "joy"
+    },
+    {
+     "w": 93,
+     "who": "max",
+     "act": "shrug",
+     "expr": "grin"
+    }
+   ],
+   "cast": [
+    "max",
+    "mia"
+   ],
+   "fg": false,
+   "height": "eye"
+  }
+ ]
+}

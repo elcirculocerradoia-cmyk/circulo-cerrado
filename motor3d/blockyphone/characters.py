@@ -45,7 +45,7 @@ LOOKS = {
                   antennae='#7fc85a', glow='#a0ffe0'),
     # ---- reparto de «In this town» (siempre iguales en todos los planos y shorts) ----
     'milo': dict(skin='#e8c9a8', shirt='#3fae49', pants='#2d4a8a', shoes='#d93a2f', sole='#f2f2ee', hair='#f0821e',
-                 hair_style='swept', sleeve=1.68, top='hoodie', accent='#ffe05a', print='IN THIS TOWN', face='classic'),
+                 hair_style='swept', sleeve=1.68, top='hoodie', accent='#ffe05a', face='classic'),
     'zoe': dict(skin='#c98f63', shirt='#ffd23f', pants='#3a3a4a', shoes='#f2f0ea', sole='#6a3d2a', hair='#9b4dff',
                 hair_style='ponytail', sleeve=1.68, top='jacket', inner='#fff4d0', face='classic'),
     'mayor': dict(skin='#f0c8a8', shirt='#232a4a', pants='#232a4a', shoes='#111111', sole='#111111', hair='#f2f2f2',

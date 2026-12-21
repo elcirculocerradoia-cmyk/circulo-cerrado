@@ -3,8 +3,8 @@ Hace UN short «In this town» de principio a fin (sin subirlo; subir.mjs lo sub
 
     python3 automatizacion/hacer_short.py [--carpeta salida/prueba] [--idea "..."] [--desde guion|voz|plano|render|mezcla]
 
-Pasos: guion (claude -p) → comprobar → voz (Gemini + whisper) → director → render 3D (HyperFrames)
-       → sonido → montaje final → resumen.json y portada.jpg.
+Pasos: historia (claude -p) → voz (Gemini + whisper) → storyboard (claude -p) → render 3D (motor3d)
+       → montaje final → resumen.json y portada.jpg.
 Deja CARPETA/video.mp4 (1080x1920, con sonido), resumen.json y portada.jpg.
 """
 import argparse
@@ -24,7 +24,6 @@ MOTOR = RAIZ / "motor3d" / "blocky.py"
 PASOS = ["guion", "voz", "plano", "render", "mezcla"]
 HISTORIAL = AQUI / "canales" / "in-this-town-historial.md"
 MODELO = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
-NPX = "npx.cmd" if os.name == "nt" else "npx"
 CLAUDE = shutil.which("claude") or "claude"
 
 
@@ -47,7 +46,7 @@ def guion(carpeta: Path, idea: str):
     brief = (AQUI / "canales" / "in-this-town.md").read_text(encoding="utf-8")
     hist = HISTORIAL.read_text(encoding="utf-8").splitlines()[-60:] if HISTORIAL.exists() else []
     plantilla = (AQUI / "prompt.md").read_text(encoding="utf-8")
-    texto = plantilla.replace("{{FECHA}}", str(date.today())).replace("{{COMPROBAR}}", str(AQUI / "comprobar_guion.py"))
+    texto = plantilla.replace("{{FECHA}}", str(date.today())).replace("{{COMPROBAR}}", (AQUI / "comprobar_guion.py").as_posix()).replace("{{PYTHON}}", "python")
     texto += "\n---\n\n## El brief del canal\n\n" + brief
     texto += "\n---\n\n## Reglas que ya has contado (no las repitas)\n\n" + ("\n".join(hist) if hist else "Todavía ninguna: este es el primero.")
     if idea:
@@ -88,17 +87,8 @@ def main():
         return subprocess.run([py, str(MOTOR), args[0], ".", *args[1:]], cwd=carpeta).returncode
 
     if desde <= 2:
-        aviso("Planos: guion a storyboard 3D")
-        correr([py, str(AQUI / "convertir.py"), str(carpeta)])
-        for f in ("words.json", "plan.json"):
-            (carpeta / f).unlink(missing_ok=True)
-        if motor("words", "--from", "timings.json", "--force") or motor("plan"):
-            morir("el motor no acepta el storyboard (mira arriba)")
-        pl = json.loads((carpeta / "plan.json").read_text(encoding="utf-8"))
-        cortes = [{"t": round(b["t"], 2), "tipo": "whoosh"} for sh in pl["shots"] for b in sh["beats"][1:]]
-        cortes += [{"t": round(sh["t0"], 2), "tipo": "whoosh"} for sh in pl["shots"][1:]]
-        cortes.sort(key=lambda c: c["t"])
-        (carpeta / "cortes.json").write_text(json.dumps(cortes), encoding="utf-8")
+        aviso("Planos: Claude dirige el storyboard 3D")
+        correr([py, str(AQUI / "planos.py"), str(carpeta)])
     dur = json.loads((carpeta / "tiempos.json").read_text(encoding="utf-8"))["duracion"]
     mudo = carpeta / "mudo.mp4"
     if desde <= 3:
@@ -117,11 +107,8 @@ def main():
             morir("no salió final.mp4")
         shutil.copyfile(v, mudo)
     if desde <= 4:
-        aviso("Sonido y montaje final")
-        correr([py, str(AQUI / "sonido.py")], cwd=carpeta)
-        correr(["ffmpeg", "-v", "error", "-y", "-i", str(mudo), "-i", str(carpeta / "assets" / "mezcla.wav"),
-                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-                str(carpeta / "video.mp4")])
+        aviso("Montaje final")
+        correr(["ffmpeg", "-v", "error", "-y", "-i", str(mudo), "-c", "copy", "-movflags", "+faststart", str(carpeta / "video.mp4")])
         g = json.loads((carpeta / "guion.json").read_text(encoding="utf-8"))
         (carpeta / "resumen.json").write_text(json.dumps(
             {"titulo": g["titulo"], "descripcion": g["descripcion"], "hashtags": g["hashtags"], "regla": g.get("regla", "")},

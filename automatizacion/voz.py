@@ -170,8 +170,8 @@ def main():
     with wave.open("assets/voz.wav") as w:
         duracion = w.getnframes() / w.getframerate()
     print(f"  voz lista: {duracion:.1f} s ({time.time() - t0:.0f} s)", flush=True)
-    if not (35 <= duracion <= 110):
-        morir(f"La voz dura {duracion:.0f} s y un short tiene que durar entre 35 y 110 s.")
+    if not (20 <= duracion <= 60):
+        morir(f"La voz dura {duracion:.0f} s y un short tiene que durar entre 20 y 60 s.")
     print("==> whisper escucha para poner tiempos a cada palabra", flush=True)
     oidas = escuchar(Path("assets/voz.wav"))
     palabras, tiempos = casar(beats, oidas, duracion)

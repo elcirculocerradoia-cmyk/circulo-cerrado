@@ -251,7 +251,7 @@ def build(project):
     events.sort(key=lambda e: e['t'])
     caps = captions(words, dur) if sb.get('captions', True) else []
     plan = dict(fps=FPS, duration=round(dur, 3), words=words, shots=out_shots, cast=sb['cast'], events=events,
-                captions=caps, props=sb.get('props', []), lowercase=False, hook=sb.get('hook'))
+                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True))
     json.dump(plan, open(os.path.join(project, 'plan.json'), 'w', encoding='utf-8'), indent=1)
     return plan
 

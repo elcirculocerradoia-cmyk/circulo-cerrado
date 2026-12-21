@@ -1,7 +1,7 @@
 # Short «In this town» (inglés, personajes de bloques en 3D hechos con código): sin Kaggle, sin tarjeta.
 #
 # Cada día a las 9:45 (hora de Madrid) empieza a hacer el short y lo deja programado en YouTube.
-#   guion (Claude) → voz (Gemini) → storyboard → render 3D (motor3d, CPU) → sonido → vídeo → YouTube (subir.mjs)
+#   guion (Claude) → voz (Gemini) → storyboard (Claude) → render 3D (motor3d, CPU) → vídeo → YouTube (subir.mjs)
 #
 # El repo es PÚBLICO: el guion y el vídeo viajan cifrados con CLAVE_PRIVADA (automatizacion/privado.sh).
 

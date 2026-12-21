@@ -41,7 +41,7 @@ case "${1:-}" in
   empaquetar)
     CARPETA="${2:?falta la carpeta}"; SALIDA="${3:?falta el fichero de salida}"
     ( cd "$CARPETA" && tar -c --ignore-failed-read video.mp4 portada.jpg escenas.json resumen.json \
-        guion.txt tiempos.json medidas.json dia.log claude.log imagenes 2>/dev/null || true ) | cifrar > "$SALIDA"
+        script.txt storyboard.json tiempos.json medidas.json dia.log claude.log imagenes 2>/dev/null || true ) | cifrar > "$SALIDA"
     echo "==> Paquete cifrado: $(du -h "$SALIDA" | cut -f1)" ;;
   desempaquetar)
     FICHERO="${2:?falta el fichero .enc}"; DESTINO="${3:?falta la carpeta de destino}"
