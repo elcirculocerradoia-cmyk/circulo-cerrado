@@ -100,7 +100,12 @@ def main():
                 break
         else:
             morir("el render no terminó")
-        correr([py, str(AQUI / "musica.py"), str(carpeta)])
+        fondo = AQUI / "musica-fondo.mp3"          # la canción elegida por Rubén; si falta, música hecha con código
+        (carpeta / "music.wav").unlink(missing_ok=True)
+        if fondo.exists():
+            shutil.copyfile(fondo, carpeta / "music.mp3")
+        else:
+            correr([py, str(AQUI / "musica.py"), str(carpeta)])
         if motor("final"):
             morir("falló el montaje del motor")
         v = carpeta / "final.mp4"
