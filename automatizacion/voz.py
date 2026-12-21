@@ -17,12 +17,11 @@ from pathlib import Path
 
 VOZ = os.environ.get("VOZ", "Puck")
 MODELO_VOZ = os.environ.get("MODELO_VOZ", "gemini-3.8-flash-tts")
-VELOCIDAD = float(os.environ.get("VELOCIDAD", "1.16"))
-TONO = float(os.environ.get("TONO", "1.10"))      # 1.10 = voz algo más aguda (casi dos semitonos)
+VELOCIDAD = float(os.environ.get("VELOCIDAD", "1.32"))
+TONO = float(os.environ.get("TONO", "1.25"))      # tono y ritmo medidos sobre la grabación de ejemplo (21/12)
 ESTILO = os.environ.get("ESTILO", (
-    "A young teenage boy telling a wild story to his friends. Fast, energetic, playful and funny, with big "
-    "expressive ups and downs, quick pacing, short punchy pauses, and a dramatic whisper for the scary parts. "
-    "Native American English. Never sound like an announcer."))
+    "A young American boy narrating a mysterious, wild story in first person. Clear youthful voice, fast pace, "
+    "high energy, short pauses, serious but lively storytelling. Never sound like an announcer."))
 COLA = 1.2          # segundos de imagen después de la última palabra
 
 
@@ -172,8 +171,8 @@ def main():
     with wave.open("assets/voz.wav") as w:
         duracion = w.getnframes() / w.getframerate()
     print(f"  voz lista: {duracion:.1f} s ({time.time() - t0:.0f} s)", flush=True)
-    if not (20 <= duracion <= 60):
-        morir(f"La voz dura {duracion:.0f} s y un short tiene que durar entre 20 y 60 s.")
+    if not (18 <= duracion <= 60):
+        morir(f"La voz dura {duracion:.0f} s y un short tiene que durar entre 18 y 60 s.")
     print("==> whisper escucha para poner tiempos a cada palabra", flush=True)
     oidas = escuchar(Path("assets/voz.wav"))
     palabras, tiempos = casar(beats, oidas, duracion)

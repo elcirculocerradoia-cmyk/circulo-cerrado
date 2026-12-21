@@ -1,6 +1,6 @@
 # Canal «In this town» (YouTube: Milo)
 
-Shorts verticales EN INGLÉS de 25 a 45 segundos: un pueblo con UNA regla rara y lo que le pasa a Milo.
+Shorts verticales EN INGLÉS de 25 a 40 segundos: un pueblo con UNA regla rara y lo que le pasa a Milo.
 Personajes de bloques 3D, hechos con código. Voz de IA. Sin música.
 
 ## La historia (ver también motor3d/references/guiones.md)
@@ -10,7 +10,7 @@ Personajes de bloques 3D, hechos con código. Voz de IA. Sin música.
 2. A Milo le toca la regla enseguida. Su amiga Zoe está en juego.
 3. Se agrava en dos o tres golpes. Giro entre los dos tercios y los tres cuartos.
 4. Final cálido o gracioso que vuelve a la regla, que ahora significa otra cosa.
-5. De 85 a 120 palabras de voz. Frases cortas. Inglés sencillo.
+5. De 105 a 135 palabras de voz. Frases cortas. Inglés sencillo.
 6. Para todos los públicos: sin violencia, groserías, marcas, personas reales ni política.
 
 ## El reparto
