@@ -55,10 +55,11 @@ jobs:
         if: steps.toca.outputs.seguir == 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libfontconfig1
           python -m pip install -q -r motor3d/requirements.txt faster-whisper==1.2.0 requests
           npm install -g @anthropic-ai/claude-code
           claude --version; ffmpeg -version | head -1
+          python -c "import skia; print('motor 3D listo')"
 
       - name: Abrir el historial (cifrado)
         if: steps.toca.outputs.seguir == 'true'
