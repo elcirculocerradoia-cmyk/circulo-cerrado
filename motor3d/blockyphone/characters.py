@@ -176,7 +176,7 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
                        'matte'),
                       (ellipse_pts(0, 0.62 * u, 0.04 * u), (230, 230, 226), True, 'plastic')]
     if L.get('print'):
-        front.append(({'text': L['print'], 'size': 0.32 * u, 'x': 0.0, 'y': 0.15 * u}, rgb(L.get('accent', '#ffffff')),
+        front.append(({'text': L['print'], 'size': 0.21 * u, 'x': 0.0, 'y': 0.15 * u}, rgb(L.get('accent', '#ffffff')),
                       True, 'matte'))
     add(torso, upper @ T(0, u, 0), decals={'front': front}, ybands=tb or None)
     # ---------------------------------------------------------------- head, face, hair, headwear
@@ -190,6 +190,34 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
         big = 2.3 if L.get('mustache_big') else 1.0
         fd.append((np.array([[-0.03 * big, -0.03], [0.03 * big, -0.03], [0.026 * big, -0.042 * big], [0.0, -0.034], [-0.026 * big, -0.042 * big]]) * k,
                    rgb(L['mustache']), True, 'matte'))
+    fs = L.get('face_scale', 1.7)                # ojos y boca grandes, que se vean en el móvil
+    fd = [(poly * fs if not isinstance(poly, dict) else poly, c, lt, m) for poly, c, lt, m in fd]
+    d = L.get('eye_gap', 0.021) * k               # junta ojos y cejas (la mitad de arriba de la cara)
+
+    def junta(poly):
+        if isinstance(poly, dict):
+            return poly
+        cx, cy = poly.mean(axis=0)
+        return poly - np.array([np.sign(cx) * d, 0.0]) if cy > 0 and abs(cx) > d else poly
+
+    fd = [(junta(poly), c, lt, m) for poly, c, lt, m in fd]
+
+    def encoge(poly, k_ojo=L.get('eye_size', 0.82)):   # solo ojos (mitad de arriba, sin cejas): más pequeños
+        if isinstance(poly, dict):
+            return poly
+        cx, cy = poly.mean(axis=0)
+        alto = np.ptp(poly[:, 1])
+        if not (0 < cy < 0.035 * fs * k and abs(cx) > d and alto > 0.008 * k):
+            return poly
+        centro = np.array([np.sign(cx) * eye_x, eye_y])
+        return centro + (poly - centro) * k_ojo
+
+    ojos = [poly for poly, *_ in fd if not isinstance(poly, dict) and poly.mean(axis=0)[1] > 0
+            and abs(poly.mean(axis=0)[0]) > d]
+    if ojos:
+        mayor = max(ojos, key=lambda q: np.ptp(q[:, 0]) * np.ptp(q[:, 1]))
+        eye_x, eye_y = abs(mayor.mean(axis=0)[0]), mayor.mean(axis=0)[1]
+        fd = [(encoge(poly), c, lt, m) for poly, c, lt, m in fd]
     add(head, hm, decals={'front': fd}, mat='skin')
     _hair(add, L, hm, u, hw, hh, hd)
     _headwear(add, L, hm, u, hw, hh, hd, acc)
