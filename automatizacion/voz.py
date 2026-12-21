@@ -18,7 +18,7 @@ from pathlib import Path
 VOZ = os.environ.get("VOZ", "Puck")
 MODELO_VOZ = os.environ.get("MODELO_VOZ", "gemini-3.8-flash-tts")
 VELOCIDAD = float(os.environ.get("VELOCIDAD", "1.32"))
-TONO = float(os.environ.get("TONO", "1.32"))      # tono y ritmo medidos sobre la grabación de ejemplo (21/12)
+TONO = float(os.environ.get("TONO", "1.42"))      # tono y ritmo medidos sobre la grabación de ejemplo (21/12)
 ESTILO = os.environ.get("ESTILO", (
     "A young American boy narrating a mysterious, wild story in first person. Clear youthful voice, fast pace, "
     "high energy, short pauses, serious but lively storytelling. Never sound like an announcer."))
