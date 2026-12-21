@@ -17,7 +17,8 @@ from pathlib import Path
 
 VOZ = os.environ.get("VOZ", "Puck")
 MODELO_VOZ = os.environ.get("MODELO_VOZ", "gemini-3.8-flash-tts")
-VELOCIDAD = float(os.environ.get("VELOCIDAD", "1.08"))
+VELOCIDAD = float(os.environ.get("VELOCIDAD", "1.16"))
+TONO = float(os.environ.get("TONO", "1.10"))      # 1.10 = voz algo más aguda (casi dos semitonos)
 ESTILO = os.environ.get("ESTILO", (
     "A young teenage boy telling a wild story to his friends. Fast, energetic, playful and funny, with big "
     "expressive ups and downs, quick pacing, short punchy pauses, and a dramatic whisper for the scary parts. "
@@ -162,7 +163,8 @@ def main():
     wav = gemini(texto)
     Path("assets/voz-original.wav").write_bytes(wav)
     # velocidad + cola de silencio; así la voz es rápida y nunca acaba cortada
-    filtro = f"atempo={VELOCIDAD},apad=pad_dur={COLA}" if abs(VELOCIDAD - 1) > 0.001 else f"apad=pad_dur={COLA}"
+    filtro = (f"aresample=24000,asetrate={round(24000 * TONO)},aresample=24000,"
+              f"atempo={VELOCIDAD / TONO:.4f},apad=pad_dur={COLA}")
     p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "assets/voz-original.wav", "-af", filtro, "-ar", "24000", "-ac", "1", "assets/voz.wav"],
                        capture_output=True)
     if p.returncode:

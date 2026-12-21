@@ -8,3 +8,6 @@ __pycache__/
 archivo/
 render/
 marca/
+# en el repo solo viaja su copia cifrada (privado.enc)
+automatizacion/canales/in-this-town-historial.md
+automatizacion/canales/in-this-town-programados.json
