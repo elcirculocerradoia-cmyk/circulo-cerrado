@@ -1,0 +1,1 @@
+- 2026-12-21 · phones must be switched off at noon because the whole town shares one Wi-Fi router in the clock
