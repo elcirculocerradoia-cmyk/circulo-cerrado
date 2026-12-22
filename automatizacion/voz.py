@@ -163,7 +163,7 @@ def main():
         print(f"==> Voz clonada (Chatterbox): {len(texto.split())} palabras", flush=True)
         if subprocess.run([clon, str(Path(__file__).with_name("clonar.py"))]).returncode:
             morir("falló la voz clonada")
-        tono, velocidad = 1.0, 1.0                 # la referencia ya suena como tiene que sonar
+        tono, velocidad = 1.0, float(os.environ.get("VELOCIDAD_CLON", "1.08"))   # mismo tono, un poco más rápida
     else:
         print(f"==> Voz con Gemini ({MODELO_VOZ}, voz {VOZ}): {len(texto.split())} palabras", flush=True)
         Path("assets/voz-original.wav").write_bytes(gemini(texto))

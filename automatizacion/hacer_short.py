@@ -57,7 +57,7 @@ def guion(carpeta: Path, idea: str):
     (carpeta / "encargo.md").write_text(texto, encoding="utf-8")
     aviso(f"Claude escribe el guion (modelo {MODELO})")
     with open(carpeta / "claude.log", "w", encoding="utf-8") as log:
-        p = subprocess.run([CLAUDE, "-p", texto, "--model", MODELO, "--max-turns", "30", "--permission-mode", "acceptEdits",
+        p = subprocess.run([CLAUDE, "-p", texto, "--model", os.environ.get("MODELO_HISTORIA", "claude-opus-5-5"), "--max-turns", "30", "--permission-mode", "acceptEdits",
                             "--allowedTools", "Read", "Write", "Edit", "Bash(python3:*)", "Bash(python:*)", "--verbose"],
                            cwd=carpeta, stdout=log, stderr=subprocess.STDOUT, encoding="utf-8")
     if p.returncode:

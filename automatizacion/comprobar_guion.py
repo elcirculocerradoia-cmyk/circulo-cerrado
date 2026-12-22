@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-PALABRAS_MIN, PALABRAS_MAX = 100, 140
+PALABRAS_MIN, PALABRAS_MAX = 80, 105
 PROHIBIDO = re.compile(r"(?i)\b(roblox|oof|robux|minecraft|youtube|tiktok)\b")
 
 
