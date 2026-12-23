@@ -57,7 +57,7 @@ class Mood:
 
 
 MOODS = {
-    'day': dict(),
+    'day': dict(sky=('#1f78c8', '#4aa8dc', '#a6d8ea'), sat=1.16, hemi=0.42, sun=1.75, clouds=0.4),
     'golden': dict(sky=('#4a62a8', '#d9987a', '#ffcf8c'), sky_el=(60, 22, 0), sun=1.65, sun_col='#ffc480', sun_el=15,
                    sun_az=50, hemi=0.4, hemi_sky='#c8bcd8', hemi_ground='#6a5034', fill=0.14, fill_col='#9fb4e8',
                    rim=1.7, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,

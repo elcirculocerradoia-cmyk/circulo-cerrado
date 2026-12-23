@@ -11,7 +11,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 MOTOR = AQUI.parent / "motor3d" / "blocky.py"
-MODELO = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+MODELO = os.environ.get("CLAUDE_MODEL", "claude-opus-5-6")
 CLAUDE = shutil.which("claude") or "claude"
 
 
@@ -32,16 +32,18 @@ def main():
         sys.exit("el motor no acepta los tiempos:\n" + p.stdout[-800:] + p.stderr[-800:])
 
     base = (AQUI / "prompt-planos.md").read_text(encoding="utf-8")
+    beats = json.loads((carpeta / "guion.json").read_text(encoding="utf-8"))["beats"]
+    imagenes = "\n".join(f"- «{b['texto']}» → {b.get('imagen') or '(decide tú)'}" for b in beats)
     lista = " ".join(f"{i}:{w['w']}@{w['t0']:.1f}" for i, w in enumerate(palabras))
     for clave, valor in (("REFERENCIA", AQUI.parent / "motor3d" / "references" / "storyboard.md"),
                          ("EJEMPLO", AQUI / "ejemplo-storyboard.json"), ("EJEMPLO_TEXTO", AQUI / "ejemplo-script.txt"),
-                         ("PYTHON", "python"), ("MOTOR", MOTOR), ("PALABRAS", lista)):
-        base = base.replace("{{%s}}" % clave, str(valor).replace("\\", "/"))
+                         ("PYTHON", "python"), ("MOTOR", MOTOR), ("PALABRAS", lista), ("IMAGENES", imagenes)):
+        base = base.replace("{{%s}}" % clave, str(valor).replace("\\", "/") if clave != "IMAGENES" else valor)
 
     fallo = ""
     for intento in (1, 2, 3):
         with open(carpeta / f"claude-planos-{intento}.log", "w", encoding="utf-8") as log:
-            subprocess.run([CLAUDE, "-p", base + fallo, "--model", MODELO, "--max-turns", "40", "--permission-mode",
+            subprocess.run([CLAUDE, "-p", base + fallo, "--model", MODELO, "--max-turns", "110", "--permission-mode",
                             "acceptEdits", "--add-dir", str(AQUI.parent), "--allowedTools", "Read", "Write", "Edit",
                             "Bash(python:*)", "--verbose"], cwd=carpeta, stdout=log, stderr=subprocess.STDOUT)
         plan = motor(carpeta, "plan")

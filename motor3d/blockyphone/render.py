@@ -52,19 +52,20 @@ class Runtime:
         self._fg = {}
         self._extra = None
 
-    def _extra_props(self):
+    def _extra_props(self, setname):
         if self._extra is None:
-            objs = []
+            objs = {}
             for p in self.plan.get('props', []):
                 fn = PROPS[p['prop']]
-                kw = {k: v for k, v in p.items() if k not in ('prop', 'at', 'yaw')}
+                kw = {k: v for k, v in p.items() if k not in ('prop', 'at', 'yaw', 'set')}
+                o = objs.setdefault(p.get('set'), [])
                 x, z = self.story.spot(p.get('at', [0, 0]), self.plan['shots'][0]['set'])
                 try:
-                    objs += fn(x, z, yaw=p.get('yaw', 0.0), **kw)
+                    o += fn(x, z, yaw=p.get('yaw', 0.0), **kw)
                 except TypeError:
-                    objs += fn(x, z, **kw)
+                    o += fn(x, z, **kw)
             self._extra = objs
-        return self._extra
+        return self._extra.get(None, []) + self._extra.get(setname, [])
 
     def scene(self, t):
         sh = self.story.shot_at(t)
@@ -96,7 +97,8 @@ class Runtime:
         sh, mood, st = self.scene(t)
         pos, tgt, fov, roll, focus = self.story.camera(t, self.w, self.h)
         cam = Cam(pos, tgt, fov, roll, self.w, self.h)
-        objs = list(st['objs']) + self._extra_props()
+        objs = list(st['objs']) + self._extra_props(sh['set'])
+        poses = {}
         sh_b, beat = self.story.beat_at(t)
         key = (sh_b['t0'], beat['t'])
         if sh.get('fg', True) and st.get('fg'):
@@ -104,16 +106,26 @@ class Runtime:
                 p0, t0_, *_ = self.story.camera(beat['t'], self.w, self.h)
                 self._fg = {key: S.foreground(st['fg'], p0, t0_, seed=int(beat['t'] * 10))}
             objs += self._fg[key]
-        for name in (sh.get('cast') or self.story.cast):
+        for name in sh['cast']:
             p, expr, blink, look, talk, hold = self.story.actor(name, t, pos)
+            poses[name] = p
             objs += C.build(self.story.look_at_time(name, t), p, expr, blink, gid=name, look_dir=look, talk=talk,
                             hold=hold)
             for item, ip, rot, yaw in self.story.debris(name, t, (p['x'], 0, p['z'])):
                 u_ = C.dims(self.story.looks[name])['u']
                 objs.append(Obj(rbox(round(0.72 * u_, 4), round(0.32 * u_, 4), round(0.5 * u_, 4), '#b5482f', r=0.04 * u_,
                                      seg=1), T(*ip) @ Ry(yaw) @ Rx(rot), mat='matte', contact=0.3))
+        objs += self.story.thing_objs(t, poses)
         overlay = (lambda c: self.cap.draw(c, t_cap)) if caption else None
-        return self.R.render(objs, cam, mood, (), overlay=overlay, focus=focus).copy()
+        out = self.R.render(objs, cam, mood, (), overlay=overlay, focus=focus).copy()
+        faint = {n: self.story.look_at_time(n, t).get('alpha', 1.0) for n in poses}
+        faint = {n: max(0.0, a) for n, a in faint.items() if a < 0.99}
+        if faint:                               # fading characters: the same frame without them, blended
+            rest = [o for o in objs if o.group not in faint]
+            a = min(faint.values())
+            bare = self.R.render(rest, cam, mood, (), overlay=overlay, focus=focus)
+            out = (out * np.float32(a) + bare * np.float32(1 - a) + 0.5).astype(np.uint8)
+        return out
 
 
 def load(project, quality='final', blur=1):

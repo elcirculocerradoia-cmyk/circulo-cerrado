@@ -3,7 +3,7 @@ Hace UN short «In this town» de principio a fin (sin subirlo; subir.mjs lo sub
 
     python3 automatizacion/hacer_short.py [--carpeta salida/prueba] [--idea "..."] [--desde guion|voz|plano|render|mezcla]
 
-Pasos: historia (claude -p) → voz (Gemini + whisper) → storyboard (claude -p) → render 3D (motor3d)
+Pasos: historia (claude -p, con una segunda lectura que busca fallos de lógica) → voz (Gemini + whisper) → storyboard (claude -p) → render 3D (motor3d)
        → montaje final → resumen.json y portada.jpg.
 Deja CARPETA/video.mp4 (1080x1920, con sonido), resumen.json y portada.jpg.
 """
@@ -23,7 +23,7 @@ RAIZ = AQUI.parent
 MOTOR = RAIZ / "motor3d" / "blocky.py"
 PASOS = ["guion", "voz", "plano", "render", "mezcla"]
 HISTORIAL = AQUI / "canales" / "in-this-town-historial.md"
-MODELO = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
+MODELO = os.environ.get("CLAUDE_MODEL", "claude-opus-5-6")
 CLAUDE = shutil.which("claude") or "claude"
 
 
@@ -42,6 +42,26 @@ def correr(cmd, **kw):
         morir(f"falló: {' '.join(map(str, cmd))[:200]} (código {p.returncode})")
 
 
+def pedir(carpeta: Path, texto: str, registro: str):
+    with open(carpeta / registro, "w", encoding="utf-8") as log:
+        return subprocess.run([CLAUDE, "-p", texto, "--model", os.environ.get("MODELO_HISTORIA", "claude-opus-5-6"), "--max-turns", "30", "--permission-mode", "acceptEdits",
+                               "--allowedTools", "Read", "Write", "Edit", "Bash(python3:*)", "Bash(python:*)", "--verbose"],
+                              cwd=carpeta, stdout=log, stderr=subprocess.STDOUT, encoding="utf-8").returncode
+
+
+def criticar(carpeta: Path, brief: str):
+    """Segunda lectura: otro Claude busca fallos de lógica y los arregla. Si algo sale mal, se queda el guion de antes."""
+    aviso("Segunda lectura: ¿la historia tiene lógica?")
+    copia = {n: (carpeta / n).read_bytes() for n in ("guion.json", "script.txt")}
+    texto = (AQUI / "prompt-critica.md").read_text(encoding="utf-8")
+    texto = texto.replace("{{COMPROBAR}}", (AQUI / "comprobar_guion.py").as_posix()).replace("{{PYTHON}}", "python")
+    codigo = pedir(carpeta, texto + "\n---\n\n## El brief del canal\n\n" + brief, "claude-critica.log")
+    if codigo or subprocess.run([sys.executable, str(AQUI / "comprobar_guion.py"), str(carpeta)]).returncode:
+        print("  la segunda lectura no terminó bien: se usa el guion de antes", flush=True)
+        for n, b in copia.items():
+            (carpeta / n).write_bytes(b)
+
+
 def guion(carpeta: Path, idea: str):
     brief = (AQUI / "canales" / "in-this-town.md").read_text(encoding="utf-8")
     hist = HISTORIAL.read_text(encoding="utf-8").splitlines()[-60:] if HISTORIAL.exists() else []
@@ -49,6 +69,7 @@ def guion(carpeta: Path, idea: str):
     texto = plantilla.replace("{{FECHA}}", str(date.today())).replace("{{COMPROBAR}}", (AQUI / "comprobar_guion.py").as_posix()).replace("{{PYTHON}}", "python")
     texto += "\n---\n\n## El brief del canal\n\n" + brief
     texto += "\n---\n\n## Reglas que ya has contado (no las repitas)\n\n" + ("\n".join(hist) if hist else "Todavía ninguna: este es el primero.")
+    texto += "\n---\n\n## Ejemplo de historia con buena lógica (copia cómo encaja, nunca la idea)\n\n" + (AQUI / "ejemplo-script.txt").read_text(encoding="utf-8")
     if idea:
         texto += f"\n---\n\n## La idea de hoy (manda)\n\n{idea}\n"
     else:
@@ -56,14 +77,12 @@ def guion(carpeta: Path, idea: str):
         texto += f"\n---\n\n## Pista de hoy\n\nLa regla tiene que ir de: {random.choice(temas)}.\n"
     (carpeta / "encargo.md").write_text(texto, encoding="utf-8")
     aviso(f"Claude escribe el guion (modelo {MODELO})")
-    with open(carpeta / "claude.log", "w", encoding="utf-8") as log:
-        p = subprocess.run([CLAUDE, "-p", texto, "--model", os.environ.get("MODELO_HISTORIA", "claude-opus-5-5"), "--max-turns", "30", "--permission-mode", "acceptEdits",
-                            "--allowedTools", "Read", "Write", "Edit", "Bash(python3:*)", "Bash(python:*)", "--verbose"],
-                           cwd=carpeta, stdout=log, stderr=subprocess.STDOUT, encoding="utf-8")
-    if p.returncode:
-        morir(f"Claude terminó mal (código {p.returncode}). Mira {carpeta / 'claude.log'}")
+    codigo = pedir(carpeta, texto, "claude.log")
+    if codigo:
+        morir(f"Claude terminó mal (código {codigo}). Mira {carpeta / 'claude.log'}")
     py = sys.executable
     correr([py, str(AQUI / "comprobar_guion.py"), str(carpeta)])
+    criticar(carpeta, brief)
 
 
 def main():
@@ -93,8 +112,8 @@ def main():
     mudo = carpeta / "mudo.mp4"
     if desde <= 3:
         aviso(f"Render 3D vertical ({dur:.0f} s)")
-        for _ in range(40):                       # el render se reanuda por trozos hasta terminar
-            p = subprocess.run([py, str(MOTOR), "render", ".", "--budget", "400"], cwd=carpeta, capture_output=True, text=True)
+        for _ in range(45):                       # el render se reanuda por trozos hasta terminar
+            p = subprocess.run([py, str(MOTOR), "render", ".", "--budget", "400", "--workers", str(min(4, os.cpu_count() or 2))], cwd=carpeta, capture_output=True, text=True)
             print(p.stdout[-300:], flush=True)
             if "DONE" in p.stdout:
                 break

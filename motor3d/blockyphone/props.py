@@ -81,6 +81,22 @@ def flowers(x, z, n=7, seed=0, yaw=0.0, spread=0.6):
     return [merge(objs, shadow=False)]
 
 
+BUNTING = ['#ff4f5e', '#ffb92e', '#3fc46a', '#3a9bff', '#b65cff', '#ff6fc0']
+
+
+def bunting(x0, z0, x1, z1, y=3.6, sag=0.55, n=13):
+    """String of coloured flags between two points."""
+    objs, yaw = [], math.atan2(-(z1 - z0), x1 - x0)
+    L = math.hypot(x1 - x0, z1 - z0)
+    pt = lambda u: (x0 + (x1 - x0) * u, y - sag * 4 * u * (1 - u), z0 + (z1 - z0) * u)
+    for i in range(n):
+        a, b = pt(i / n), pt((i + 1) / n)
+        m = [(p + q) / 2 for p, q in zip(a, b)]
+        objs.append(Obj(box(L / n * 1.04, 0.02, 0.02, '#ffffff'), T(*m) @ Ry(yaw) @ Rz(math.atan2(b[1] - a[1], L / n)), mat='paint'))
+        objs.append(Obj(box(0.27, 0.27, 0.02, BUNTING[i % 6]), T(m[0], m[1] - 0.17, m[2]) @ Ry(yaw) @ Rz(math.pi / 4), mat='paint'))
+    return [merge(objs, mat='paint', shadow=False)]
+
+
 def hydrant(x, z, yaw=0.0):
     return [Obj(smooth(cylinder(0.14, 0.55, '#d62f25', n=16), 'cyl'), T(x, 0, z), mat='paint', contact=0.5),
             Obj(smooth(sphere(0.15, '#d62f25', nu=16, nv=8), 'sph'), T(x, 0.55, z), mat='paint'),
@@ -400,6 +416,7 @@ def planet(x, y, z, r, cols=('#3a7ad0', '#3aa05a'), seed=0, ring=None):
 
 # name -> (function, needs) for storyboard placement: {"prop": name, "at": [x, z], "yaw": .., other kwargs}
 PROPS = {
+    'bunting': lambda x, z, yaw=0.0, w=8.0, h=3.6: bunting(x - w / 2, z, x + w / 2, z, h),
     'tree': tree, 'bush': bush, 'flowers': flowers, 'hydrant': hydrant, 'mailbox': mailbox, 'street_lamp': street_lamp,
     'rock': rock, 'bench': bench, 'car': car, 'trash_bin': trash_bin, 'sign': sign, 'shelf': shelf_unit,
     'counter': counter, 'register': register, 'fridge': fridge, 'crate': crate, 'bed': bed, 'desk': desk,

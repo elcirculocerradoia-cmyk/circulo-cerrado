@@ -1,471 +1,110 @@
 {
- "title": "Presumir te encoge",
- "set": "street",
+ "title": "Everyone Closes Their Eyes When the Siren Rings",
+ "set": "square",
  "mood": "day",
- "end_pad": 0.8,
  "cast": {
-  "max": {
-   "look": "teen",
-   "at": [
-    -0.65,
-    0.4
-   ],
-   "face": "cam"
-  },
-  "mia": {
-   "look": "girl",
-   "at": [
-    0.75,
-    0.2
-   ],
-   "face": "max"
-  }
+  "milo": {"look": "milo", "at": [0, 0.5]},
+  "zoe": {"look": "zoe", "at": [0.75, 0.2]},
+  "steve": {"look": "steve", "at": [-1.1, 0.3]},
+  "rosa": {"look": "rosa", "at": [1.1, 0.3]},
+  "leo": {"look": "leo", "at": [-0.9, -2.6]},
+  "nene": {"look": "nene", "at": [0.55, -1.2]},
+  "kai": {"look": "kai", "at": [1.0, -2.8]},
+  "max": {"look": "max", "at": [0, 0.3]},
+  "ben": {"look": "ben", "at": [0, 0.4]},
+  "gran": {"look": "gran", "at": [0, 0.2]},
+  "poli": {"look": "poli", "at": [0, 0.2]},
+  "mayor": {"look": "mayor", "at": [0, -13.4]},
+  "bob": {"look": "steve", "at": [1.75, -1.7], "expr": "shock", "over": {"skin": "#a3a5a8", "shirt": "#93969a", "pants": "#85888c", "shoes": "#7b7e82", "sole": "#74777b", "hair": "#8b8e92", "statue": 1, "graphic": null, "belt": null}}
  },
+ "objects": {
+  "sirena": {"parts": [{"shape": "cyl", "size": [0.06, 2.0], "at": [0, 1.0, 0], "col": "#55585f", "mat": "metal"}, {"shape": "box", "size": [1.15, 0.4, 0.06], "at": [0, 1.72, 0.08], "col": "#ffd21e", "text": "EYES SHUT", "ink": "#1e2230", "text_size": 0.2}, {"shape": "box", "size": [0.34, 0.3, 0.3], "at": [0, 2.15, 0], "col": "#e8323c"}, {"shape": "cyl", "size": [0.22, 0.34], "at": [0, 2.15, 0.26], "col": "#23252c", "rot": [90, 0, 0]}, {"shape": "ball", "size": [0.13], "at": [0, 2.38, 0], "col": "#ff3a2e", "mat": "glow"}]},
+  "peana": {"parts": [{"shape": "box", "size": [0.95, 0.3, 0.8], "at": [0, 0.15, 0], "col": "#c2beb4", "mat": "matte"}, {"shape": "box", "size": [0.5, 0.18, 0.03], "at": [0, 0.16, 0.41], "col": "#e0b040", "text": "BOB", "ink": "#1e2230", "text_size": 0.13}]},
+  "cubo": {"parts": [{"shape": "cyl", "size": [0.27, 0.42], "at": [0, 0.21, 0], "col": "#9fb0c2", "mat": "metal"}, {"shape": "cyl", "size": [0.29, 0.05], "at": [0, 0.03, 0], "col": "#7d8da0", "mat": "metal"}, {"shape": "cyl", "size": [0.22, 0.03], "at": [0, 0.425, 0], "col": "#7d8da0", "mat": "metal"}]},
+  "caja": {"parts": [{"shape": "box", "size": [1.45, 1.35, 0.95], "at": [0, 0.68, 0], "col": "#c99a5e", "r": 0.02, "mat": "matte"}, {"shape": "box", "size": [1.47, 0.1, 0.97], "at": [0, 1.2, 0], "col": "#e6cfa0", "r": 0.01, "mat": "matte"}, {"shape": "box", "size": [0.7, 0.34, 0.02], "at": [0, 0.72, 0.485], "col": "#f4ead2", "text": "POLICE", "ink": "#1f3f8a", "text_size": 0.16, "r": 0}]},
+  "plato": {"parts": [{"shape": "cyl", "size": [0.42, 0.05], "at": [0, 0.03, 0], "col": "#ffffff"}, {"shape": "cyl", "size": [0.28, 0.05], "at": [0, 0.045, 0], "col": "#dfe6ee"}, {"shape": "ball", "size": [0.03], "at": [0.1, 0.08, 0.05], "col": "#c98a3a"}, {"shape": "ball", "size": [0.025], "at": [-0.08, 0.08, 0.1], "col": "#c98a3a"}, {"shape": "ball", "size": [0.025], "at": [0.02, 0.08, -0.1], "col": "#c98a3a"}]},
+  "mesa": {"parts": [{"shape": "box", "size": [1.05, 0.07, 0.8], "at": [0, 0.685, 0], "col": "#b9793f", "mat": "wood"}, {"shape": "box", "size": [0.08, 0.66, 0.08], "at": [-0.44, 0.33, -0.32], "col": "#8a5a34", "mat": "wood"}, {"shape": "box", "size": [0.08, 0.66, 0.08], "at": [-0.44, 0.33, 0.32], "col": "#8a5a34", "mat": "wood"}, {"shape": "box", "size": [0.08, 0.66, 0.08], "at": [0.44, 0.33, -0.32], "col": "#8a5a34", "mat": "wood"}, {"shape": "box", "size": [0.08, 0.66, 0.08], "at": [0.44, 0.33, 0.32], "col": "#8a5a34", "mat": "wood"}]},
+  "bocata": {"parts": [{"shape": "box", "size": [0.62, 0.13, 0.36], "at": [0, 0.07, 0], "col": "#e0a458", "r": 0.05}, {"shape": "box", "size": [0.68, 0.05, 0.42], "at": [0, 0.16, 0], "col": "#4fc44a", "r": 0.02}, {"shape": "box", "size": [0.62, 0.05, 0.38], "at": [0, 0.21, 0], "col": "#e5453a", "r": 0.02}, {"shape": "box", "size": [0.64, 0.05, 0.4], "at": [0, 0.26, 0], "col": "#ffcf3a", "r": 0.02}, {"shape": "box", "size": [0.62, 0.16, 0.36], "at": [0, 0.36, 0], "col": "#e8b060", "r": 0.06}]},
+  "migas": {"parts": [{"shape": "ball", "size": [0.05], "at": [0.46, 0.04, -0.9], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.62, 0.04, -1.378], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.509, 0.04, -1.856], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.399, 0.04, -2.333], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.559, 0.04, -2.811], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.448, 0.04, -3.289], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.338, 0.04, -3.767], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.497, 0.04, -4.244], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.387, 0.04, -4.722], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.277, 0.04, -5.2], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.436, 0.04, -5.678], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.326, 0.04, -6.156], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.216, 0.04, -6.633], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.375, 0.04, -7.111], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.265, 0.04, -7.589], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.154, 0.04, -8.067], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.314, 0.04, -8.544], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.204, 0.04, -9.022], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.093, 0.04, -9.5], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.253, 0.04, -9.978], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.143, 0.04, -10.456], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [0.032, 0.04, -10.933], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.192, 0.04, -11.411], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.081, 0.04, -11.889], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [-0.029, 0.04, -12.367], "col": "#d9974a"}, {"shape": "ball", "size": [0.0625], "at": [0.131, 0.04, -12.844], "col": "#d9974a"}, {"shape": "ball", "size": [0.07500000000000001], "at": [0.02, 0.04, -13.322], "col": "#d9974a"}, {"shape": "ball", "size": [0.05], "at": [-0.09, 0.04, -13.8], "col": "#d9974a"}]},
+  "etiqueta": {"parts": [{"shape": "box", "size": [0.5, 0.34, 0.03], "at": [0, 0.17, 0], "col": "#ffffff", "r": 0, "mat": "matte", "text": "$20", "ink": "#d8322b", "text_size": 0.24}, {"shape": "cyl", "size": [0.012, 0.16], "at": [0, 0.41, 0], "col": "#1e2230"}]},
+  "cuchara": {"parts": [{"shape": "cyl", "size": [0.025, 0.75], "at": [0, 0.38, 0], "col": "#8f97a6", "mat": "matte"}, {"shape": "ball", "size": [0.13], "at": [0, 0.84, 0], "col": "#8f97a6", "mat": "matte"}]},
+  "sudor": {"parts": [{"shape": "ball", "size": [0.035], "at": [-0.14, -0.2, 0.2], "col": "#58c4ff"}, {"shape": "cone", "size": [0.032, 0.07], "at": [-0.14, -0.188, 0.2], "col": "#58c4ff"}, {"shape": "ball", "size": [0.035], "at": [0.16, -0.25, 0.2], "col": "#58c4ff"}, {"shape": "cone", "size": [0.032, 0.07], "at": [0.16, -0.238, 0.2], "col": "#58c4ff"}]}
+ },
+ "things": [
+  {"id": "sirena", "obj": "sirena", "set": "square", "at": [-1.95, 0, -2.6]},
+  {"id": "peana", "obj": "peana", "on": "bob", "part": "feet"},
+  {"id": "cubo", "obj": "cubo", "on": "gran", "part": "head", "set": "kitchen", "at": [0, -0.4, 0], "w": 49, "until": 53},
+  {"id": "caja", "obj": "caja", "set": "street", "keys": [{"w": 53, "at": [0, 2.2, 0.2]}, {"w": 55, "at": [0, 1.6, 0.2]}, {"w": 56, "at": [0, 0.2, 0.2]}], "w": 53, "until": 59},
+  {"id": "plato", "obj": "plato", "set": "park", "at": [0, 0.0, 1.2], "w": 66, "until": 74},
+  {"id": "mesa", "obj": "mesa", "set": "kitchen", "at": [0.6, 0, 0.1], "w": 74, "until": 80},
+  {"id": "tarta", "obj": "cake", "set": "kitchen", "at": [0.6, 0.72, 0.1], "s": 0.95, "w": 74, "until": 78},
+  {"id": "plato_k", "obj": "plato", "set": "kitchen", "at": [0.6, 0.72, 0.1], "s": 1.0, "w": 78, "until": 80},
+  {"id": "bocadillo_kai", "obj": "bocata", "on": "kai", "part": "chest", "at": [0, -0.02, 0.18], "set": "school", "w": 80, "until": 84},
+  {"id": "fantasma", "obj": "ghost", "set": "square", "at": [0.4, 0.5, -1.0], "bob": 0.1, "w": 91, "until": 94},
+  {"id": "maleta", "obj": "suitcase", "on": "zoe", "part": "hand", "set": "street", "s": 0.7, "at": [0, -0.4, 0], "w": 94, "until": 103},
+  {"id": "bocata", "obj": "bocata", "on": "zoe", "part": "chest", "at": [0, -0.02, 0.18], "w": 103, "until": 125},
+  {"id": "bocata2", "obj": "bocata", "on": "mayor", "part": "above", "s": 1.0, "at": [0, 0.28, 0], "w": 167, "until": 170},
+  {"id": "migas", "obj": "migas", "set": "square", "at": [0, 0, 0], "w": 142, "until": 217},
+  {"id": "etiqueta", "obj": "etiqueta", "on": "bob", "part": "back", "at": [0, 0.12, 0.05], "yaw": 180, "w": 192, "until": 207},
+  {"id": "tartaza", "obj": "cake", "set": "square", "at": [0.35, 0, 0.0], "s": 2.0, "w": 224, "until": 268},
+  {"id": "cuchara", "obj": "cuchara", "on": "mayor", "part": "hand", "at": [0, -0.1, 0.12], "w": 247},
+  {"id": "sudor", "obj": "sudor", "on": "mayor", "part": "head", "w": 275}
+ ],
  "shots": [
-  {
-   "w": 0,
-   "frame": "full",
-   "on": "max",
-   "angle": 18,
-   "cast": [
-    "max"
-   ],
-   "do": [
-    {
-     "w": 0,
-     "who": "max",
-     "expr": "grin",
-     "look": "cam",
-     "act": "point_fwd"
-    },
-    {
-     "w": 7,
-     "who": "max",
-     "wear": {
-      "scale": 0.7
-     },
-     "expr": "shock",
-     "act": "recoil"
-    },
-    {
-     "w": 11,
-     "who": "max",
-     "wear": {
-      "scale": 1.0
-     },
-     "expr": "smile"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 11,
-   "frame": "medium",
-   "on": "max",
-   "angle": -22,
-   "do": [
-    {
-     "w": 11,
-     "who": "max",
-     "act": "shrug",
-     "expr": "sly"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 15,
-   "frame": "two",
-   "on": [
-    "max",
-    "mia"
-   ],
-   "angle": 0,
-   "cast": [
-    "max",
-    "mia"
-   ],
-   "do": [
-    {
-     "w": 15,
-     "who": "max",
-     "act": "cheer",
-     "expr": "joy",
-     "say": [
-      15,
-      18
-     ]
-    },
-    {
-     "w": 21,
-     "who": "max",
-     "wear": {
-      "scale": 0.78
-     },
-     "expr": "o",
-     "act": "pop"
-    },
-    {
-     "w": 21,
-     "who": "mia",
-     "look": "max",
-     "expr": "worried"
-    }
-   ],
-   "fg": false,
-   "height": "eye"
-  },
-  {
-   "w": 22,
-   "frame": "full",
-   "on": "max",
-   "angle": 24,
-   "height": "low",
-   "do": [
-    {
-     "w": 22,
-     "who": "max",
-     "act": "cheer",
-     "expr": "grin",
-     "say": [
-      22,
-      25
-     ]
-    },
-    {
-     "w": 27,
-     "who": "max",
-     "wear": {
-      "scale": 0.62
-     },
-     "expr": "shock",
-     "act": "recoil"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 30,
-   "frame": "two",
-   "on": [
-    "max",
-    "mia"
-   ],
-   "angle": 0,
-   "do": [
-    {
-     "w": 30,
-     "who": "mia",
-     "act": "talk",
-     "expr": "worried",
-     "say": [
-      33,
-      36
-     ]
-    },
-    {
-     "w": 30,
-     "who": "max",
-     "face": "mia",
-     "expr": "sly"
-    }
-   ],
-   "fg": false,
-   "height": "eye"
-  },
-  {
-   "w": 37,
-   "frame": "medium",
-   "on": "max",
-   "angle": -18,
-   "cast": [
-    "max"
-   ],
-   "do": [
-    {
-     "w": 37,
-     "who": "max",
-     "face": "cam",
-     "act": "shrug",
-     "expr": "sly",
-     "say": [
-      37,
-      41
-     ]
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 42,
-   "frame": "two",
-   "on": [
-    "max",
-    "mia"
-   ],
-   "angle": 0,
-   "height": "eye",
-   "cast": [
-    "max",
-    "mia"
-   ],
-   "do": [
-    {
-     "w": 46,
-     "who": "max",
-     "wear": {
-      "scale": 0.4
-     },
-     "expr": "shock",
-     "act": "recoil"
-    },
-    {
-     "w": 46,
-     "who": "mia",
-     "expr": "shock",
-     "act": "recoil",
-     "look": "max"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 50,
-   "frame": "medium",
-   "on": "max",
-   "angle": 14,
-   "height": "high",
-   "mood": "golden",
-   "do": [
-    {
-     "w": 50,
-     "who": "max",
-     "face": "cam",
-     "expr": "worried",
-     "act": "wave",
-     "look": "cam"
-    },
-    {
-     "w": 50,
-     "who": "mia",
-     "act": "teleport",
-     "to": [
-      2.4,
-      -0.4
-     ],
-     "face": "cam"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 54,
-   "frame": "medium",
-   "on": "mia",
-   "angle": -16,
-   "mood": "golden",
-   "do": [
-    {
-     "w": 54,
-     "who": "mia",
-     "face": "cam",
-     "expr": "cry",
-     "act": "think"
-    }
-   ],
-   "fg": false,
-   "cast": [
-    "mia"
-   ],
-   "height": "eye"
-  },
-  {
-   "w": 60,
-   "frame": "full",
-   "on": "max",
-   "angle": -24,
-   "height": "eye",
-   "mood": "golden",
-   "do": [
-    {
-     "w": 60,
-     "who": "max",
-     "act": "think",
-     "expr": "sad"
-    },
-    {
-     "w": 62,
-     "who": "max",
-     "act": "jump",
-     "expr": "angry"
-    }
-   ],
-   "fg": false,
-   "cast": [
-    "max"
-   ]
-  },
-  {
-   "w": 67,
-   "frame": "close",
-   "on": "max",
-   "angle": 20,
-   "height": "low",
-   "mood": "golden",
-   "do": [
-    {
-     "w": 67,
-     "who": "max",
-     "act": "cheer",
-     "expr": "joy",
-     "say": [
-      67,
-      73
-     ],
-     "face": "cam"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 74,
-   "frame": "two",
-   "on": [
-    "max",
-    "mia"
-   ],
-   "angle": 0,
-   "mood": "golden",
-   "do": [
-    {
-     "w": 74,
-     "who": "mia",
-     "act": "teleport",
-     "to": [
-      0.75,
-      0.2
-     ],
-     "face": "max",
-     "expr": "o"
-    },
-    {
-     "w": 75,
-     "who": "max",
-     "wear": {
-      "scale": 0.65
-     },
-     "expr": "o",
-     "act": "pop",
-     "face": "mia"
-    }
-   ],
-   "fg": false,
-   "height": "eye",
-   "cast": [
-    "max",
-    "mia"
-   ]
-  },
-  {
-   "w": 76,
-   "frame": "two",
-   "on": [
-    "max",
-    "mia"
-   ],
-   "angle": 0,
-   "mood": "golden",
-   "do": [
-    {
-     "w": 76,
-     "who": "max",
-     "act": "talk",
-     "expr": "smile",
-     "say": [
-      76,
-      84
-     ]
-    },
-    {
-     "w": 78,
-     "who": "max",
-     "wear": {
-      "scale": 0.8
-     }
-    },
-    {
-     "w": 80,
-     "who": "mia",
-     "expr": "love",
-     "look": "max"
-    },
-    {
-     "w": 82,
-     "who": "max",
-     "wear": {
-      "scale": 1.0
-     },
-     "expr": "grin"
-    }
-   ],
-   "fg": false,
-   "height": "eye"
-  },
-  {
-   "w": 85,
-   "frame": "full",
-   "on": "max",
-   "angle": 22,
-   "mood": "golden",
-   "cast": [
-    "max"
-   ],
-   "do": [
-    {
-     "w": 85,
-     "who": "max",
-     "face": "cam",
-     "expr": "smile",
-     "look": "cam"
-    },
-    {
-     "w": 85,
-     "who": "mia",
-     "expr": "smile",
-     "act": "idle"
-    }
-   ],
-   "fg": false
-  },
-  {
-   "w": 91,
-   "frame": "two",
-   "on": [
-    "max",
-    "mia"
-   ],
-   "angle": 0,
-   "mood": "golden",
-   "do": [
-    {
-     "w": 91,
-     "who": "mia",
-     "act": "cheer",
-     "expr": "joy"
-    },
-    {
-     "w": 93,
-     "who": "max",
-     "act": "shrug",
-     "expr": "grin"
-    }
-   ],
-   "cast": [
-    "max",
-    "mia"
-   ],
-   "fg": false,
-   "height": "eye"
-  }
- ]
+  {"w": 0, "frame": "two", "on": ["steve", "milo", "rosa"], "angle": 0, "fg": false, "set": "square", "set_args": {"notice": "NO PEEKING"}, "cast": ["steve", "milo", "rosa", "leo", "nene", "kai"], "do": [{"w": 0, "who": "milo", "act": "wave", "expr": "smile"}, {"w": 0, "who": "steve", "expr": "smile", "look": "sirena"}, {"w": 0, "who": "rosa", "expr": "smile", "look": "sirena"}]},
+  {"w": 5, "frame": "insert", "on": "sirena", "angle": 12, "fg": false, "cast": [], "do": []},
+  {"w": 7, "frame": "two", "on": ["steve", "milo", "rosa"], "angle": 0, "fg": false, "cast": ["steve", "milo", "rosa", "leo", "nene", "kai"], "do": [{"w": 7, "who": "milo", "expr": "closed", "look": null, "act": "cry"}, {"w": 7, "who": "steve", "expr": "closed", "look": null, "act": "recoil"}, {"w": 7, "who": "rosa", "expr": "closed", "look": null, "act": "facepalm"}, {"w": 7, "who": "leo", "expr": "closed", "look": null, "act": "recoil"}, {"w": 7, "who": "nene", "expr": "closed", "look": null, "act": "cry"}, {"w": 7, "who": "kai", "expr": "closed", "look": null, "act": "facepalm"}]},
+  {"w": 14, "frame": "close", "on": "max", "angle": 10, "fg": false, "set": "street", "cast": ["max"], "do": [{"w": 14, "who": "max", "act": "teleport", "to": [0, 0.3], "face": "cam", "look": null, "expr": "closed"}, {"w": 16, "who": "max", "expr": "peek"}]},
+  {"w": 17, "frame": "full", "on": "max", "angle": -8, "fg": false, "lock": true, "do": [{"w": 18, "who": "max", "expr": "shock", "act": "recoil"}, {"w": 19, "who": "max", "wear": {"skin": "#a3a5a8", "shirt": "#93969a", "pants": "#85888c", "shoes": "#7b7e82", "sole": "#74777b", "hair": "#8b8e92", "statue": 1, "accent": "#7b7e82"}}]},
+  {"w": 21, "frame": "medium", "on": "milo", "angle": -10, "fg": false, "set": "square", "set_args": {"notice": "NO PEEKING"}, "cast": ["milo"], "do": [{"w": 21, "who": "milo", "act": "teleport", "to": [0.6, -0.4], "face": "cam", "look": null, "expr": "worried"}, {"w": 25, "who": "milo", "act": "point", "side": "L", "look": "bob"}]},
+  {"w": 28, "frame": "full", "on": "bob", "angle": 18, "fg": false, "cast": ["bob"], "do": []},
+  {"w": 35, "frame": "medium", "on": "mayor", "angle": -12, "fg": false, "cast": ["mayor", "bob"], "do": [{"w": 35, "who": "mayor", "act": "teleport", "to": [0.55, -1.2], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 35, "who": "mayor", "act": "point", "side": "L"}, {"w": 40, "who": "mayor", "act": "shake"}]},
+  {"w": 43, "frame": "two", "on": ["kai", "ben", "nene"], "angle": 0, "fg": false, "set": "park", "cast": ["kai", "ben", "nene"], "do": [{"w": 43, "who": "kai", "act": "teleport", "to": [-1.0, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 43, "who": "ben", "act": "teleport", "to": [0, 0.4], "face": "cam", "look": null, "expr": "closed"}, {"w": 43, "who": "nene", "act": "teleport", "to": [0.95, 0.3], "face": "cam", "look": null, "expr": "closed"}, {"w": 43, "who": "kai", "act": "facepalm"}, {"w": 43, "who": "nene", "act": "cry"}]},
+  {"w": 46, "frame": "full", "on": "gran", "angle": 18, "fg": false, "set": "kitchen", "cast": ["gran"], "do": [{"w": 46, "who": "gran", "act": "teleport", "to": [0, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 50, "who": "gran", "act": "cheer", "jump": false}]},
+  {"w": 53, "frame": "full", "on": "poli", "angle": 14, "fg": false, "set": "street", "lock": true, "dist": 1.6, "cast": ["poli"], "do": [{"w": 53, "who": "poli", "act": "teleport", "to": [0, 0.2], "face": "cam", "look": null, "expr": "worried"}, {"w": 53, "who": "poli", "act": "shake"}]},
+  {"w": 59, "frame": "close", "on": "milo", "angle": 14, "fg": false, "set": "square", "set_args": {"notice": "NO PEEKING"}, "cast": ["milo"], "do": [{"w": 59, "who": "milo", "act": "teleport", "to": [0, 0.4], "face": "cam", "look": null, "expr": "worried"}, {"w": 59, "who": "milo", "act": "think", "look": "cam"}]},
+  {"w": 66, "frame": "two", "on": ["leo", "ben", "milo"], "angle": 0, "fg": false, "set": "park", "cast": ["leo", "ben", "milo"], "do": [{"w": 66, "who": "leo", "act": "teleport", "to": [-1.05, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 66, "who": "ben", "act": "teleport", "to": [1.05, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 66, "who": "milo", "act": "teleport", "to": [0, 0.35], "face": "cam", "look": null, "expr": "closed"}, {"w": 70, "who": "leo", "expr": "shock", "act": "recoil", "look": "plato"}, {"w": 70, "who": "ben", "expr": "shock", "act": "shrug", "look": "plato"}, {"w": 70, "who": "milo", "expr": "shock", "act": "recoil", "look": "plato"}]},
+  {"w": 74, "frame": "two", "on": ["gran", "tarta"], "angle": 0, "fg": false, "set": "kitchen", "cast": ["gran"], "do": [{"w": 74, "who": "gran", "act": "teleport", "to": [-0.6, 0.1], "face": "cam", "look": "tarta", "expr": "grin", "wear": {"scale": 0.95}}, {"w": 74, "who": "gran", "act": "clap"}]},
+  {"w": 78, "frame": "two", "on": ["gran", "plato_k"], "angle": 0, "fg": false, "lock": true, "do": [{"w": 78, "who": "gran", "expr": "scream", "act": "recoil"}]},
+  {"w": 80, "frame": "medium", "on": "kai", "angle": 10, "fg": false, "set": "school", "set_args": {"board": "LUNCH"}, "cast": ["kai"], "do": [{"w": 80, "who": "kai", "act": "teleport", "to": [0, 0.3], "face": "cam", "look": null, "expr": "grin"}, {"w": 80, "who": "kai", "act": "point_fwd", "dur": 1.0}]},
+  {"w": 84, "frame": "medium", "on": "kai", "angle": -10, "fg": false, "lock": true, "do": [{"w": 84, "who": "kai", "expr": "cry", "act": "shrug"}]},
+  {"w": 86, "frame": "medium", "on": "mayor", "angle": 12, "fg": false, "set": "square", "set_args": {"notice": "NO PEEKING"}, "cast": ["mayor"], "do": [{"w": 86, "who": "mayor", "act": "teleport", "to": [-0.3, 0.2], "face": "cam", "look": "cam", "expr": "sly"}, {"w": 86, "who": "mayor", "act": "shrug"}]},
+  {"w": 91, "frame": "insert", "on": "fantasma", "angle": 0, "fg": false, "cast": [], "do": []},
+  {"w": 94, "frame": "full", "on": "zoe", "angle": 0, "fg": false, "set": "street", "cast": ["zoe"], "do": [{"w": 94, "who": "zoe", "act": "teleport", "to": [-1.7, 0.3], "face": "cam", "look": null, "expr": "grin"}, {"w": 94, "who": "zoe", "act": "walk", "to": [0, 0.4]}]},
+  {"w": 103, "frame": "medium", "on": "zoe", "angle": -10, "fg": false, "do": [{"w": 103, "who": "zoe", "act": "teleport", "to": [0, 0.4], "face": "cam", "look": "cam", "expr": "joy"}, {"w": 103, "who": "zoe", "act": "wave", "side": "L"}]},
+  {"w": 108, "frame": "insert", "on": "bocata", "angle": 8, "fg": false, "do": []},
+  {"w": 113, "frame": "two", "on": ["milo", "zoe"], "angle": 0, "fg": false, "set": "square", "set_args": {"notice": "NO PEEKING"}, "cast": ["milo", "zoe"], "do": [{"w": 113, "who": "zoe", "act": "teleport", "to": [0.75, 0.2], "face": "cam", "look": "milo", "expr": "smile"}, {"w": 113, "who": "milo", "act": "teleport", "to": [-2.0, 0.3], "face": "cam", "look": null, "expr": "worried"}, {"w": 113, "who": "milo", "act": "run", "to": [-0.65, 0.4]}, {"w": 116, "who": "milo", "act": "talk", "look": "zoe"}]},
+  {"w": 120, "frame": "insert", "on": "sirena", "angle": 12, "fg": false, "cast": [], "do": []},
+  {"w": 125, "frame": "medium", "on": "milo", "angle": 10, "fg": false, "cast": ["milo"], "do": [{"w": 125, "who": "milo", "act": "teleport", "to": [-0.65, 0.4], "face": "cam", "look": null, "expr": "closed"}, {"w": 125, "who": "milo", "act": "cry", "dur": 1.4}]},
+  {"w": 132, "frame": "close", "on": "milo", "angle": -8, "fg": false, "do": [{"w": 132, "who": "milo", "expr": "closed"}, {"w": 133, "who": "milo", "expr": "scream"}]},
+  {"w": 135, "frame": "face", "on": "milo", "angle": 6, "fg": false, "do": [{"w": 135, "who": "milo", "expr": "closed"}, {"w": 139, "who": "milo", "expr": "shock"}]},
+  {"w": 142, "frame": "full", "on": "zoe", "angle": 0, "fg": false, "lock": true, "cast": ["zoe", "leo", "rosa"], "do": [{"w": 142, "who": "zoe", "act": "teleport", "to": [0.6, 0.2], "face": "cam", "look": "cam", "expr": "neutral"}, {"w": 142, "who": "leo", "act": "teleport", "to": [-1.2, -2.0], "face": "cam", "look": null, "expr": "closed"}, {"w": 142, "who": "rosa", "act": "teleport", "to": [2.5, -2.6], "face": "cam", "look": null, "expr": "closed"}]},
+  {"w": 146, "frame": "face", "on": "zoe", "angle": 0, "fg": false, "do": [{"w": 146, "who": "zoe", "expr": "shock", "look": "cam"}]},
+  {"w": 151, "frame": "two", "on": ["milo", "zoe"], "angle": 0, "fg": false, "cast": ["milo", "zoe"], "do": [{"w": 151, "who": "milo", "act": "teleport", "to": [-0.5, 0.35], "face": "cam", "look": "zoe", "expr": "shock"}, {"w": 151, "who": "milo", "act": "recoil"}, {"w": 151, "who": "zoe", "expr": "smile", "act": "shrug", "look": "milo"}]},
+  {"w": 156, "frame": "two", "on": ["steve", "zoe", "rosa"], "angle": 0, "fg": false, "cast": ["steve", "zoe", "rosa"], "do": [{"w": 156, "who": "steve", "act": "teleport", "to": [-1.05, 0.1], "face": "cam", "look": null, "expr": "closed"}, {"w": 156, "who": "rosa", "act": "teleport", "to": [1.15, 0.1], "face": "cam", "look": null, "expr": "closed"}, {"w": 156, "who": "zoe", "act": "teleport", "to": [0, 0.4], "face": "cam", "look": "steve", "expr": "o", "say": [156, 159]}, {"w": 160, "who": "zoe", "act": "shrug", "look": "cam"}]},
+  {"w": 162, "frame": "close", "on": "zoe", "angle": -12, "fg": false, "cast": ["zoe"], "do": [{"w": 162, "who": "zoe", "expr": "angry", "look": "cam", "say": [162, 166]}]},
+  {"w": 167, "frame": "full", "on": "mayor", "angle": 0, "fg": false, "lock": true, "cast": ["mayor", "steve", "rosa"], "do": [{"w": 167, "who": "mayor", "act": "teleport", "to": [-1.5, -0.8], "face": "cam", "look": null, "expr": "grin"}, {"w": 167, "who": "steve", "act": "teleport", "to": [-1.5, -3.0], "face": "cam", "look": null, "expr": "closed"}, {"w": 167, "who": "rosa", "act": "teleport", "to": [1.2, -3.1], "face": "cam", "look": null, "expr": "closed"}, {"w": 167, "who": "mayor", "act": "run", "to": [1.6, -0.8]}]},
+  {"w": 170, "frame": "two", "on": ["milo", "zoe"], "angle": 0, "fg": false, "cast": ["milo", "zoe"], "do": [{"w": 170, "who": "zoe", "act": "teleport", "to": [0.55, 0.2], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 170, "who": "milo", "act": "teleport", "to": [-0.65, 0.3], "face": "cam", "look": "zoe", "expr": "o"}, {"w": 171, "who": "zoe", "act": "point", "side": "L"}]},
+  {"w": 176, "frame": "insert", "on": null, "angle": 0, "fg": false, "height": "high", "at": [0.5, 0.1, -3.6], "dist": 4.0, "cast": [], "do": []},
+  {"w": 185, "frame": "insert", "on": null, "angle": 0, "fg": false, "lock": true, "cast": [], "do": [], "at": [0, 1.0, -13.6], "dist": 4.0, "height": "high"},
+  {"w": 192, "frame": "two", "on": ["zoe", "bob"], "angle": 0, "fg": false, "cast": ["zoe", "bob"], "do": [{"w": 192, "who": "zoe", "act": "teleport", "to": [0.55, -1.4], "face": 70, "look": "bob", "expr": "sly"}, {"w": 194, "who": "zoe", "act": "point_fwd"}, {"w": 196, "who": "bob", "face": 180}]},
+  {"w": 198, "frame": "insert", "on": "etiqueta", "angle": 0, "fg": false, "cast": ["bob"], "do": []},
+  {"w": 205, "frame": "two", "on": ["milo", "zoe"], "angle": 0, "fg": false, "cast": ["milo", "zoe"], "do": [{"w": 205, "who": "milo", "act": "teleport", "to": [-0.6, 0.3], "face": "cam", "look": "cam", "expr": "shock"}, {"w": 205, "who": "zoe", "act": "teleport", "to": [0.6, 0.3], "face": "cam", "look": "cam", "expr": "laugh"}, {"w": 205, "who": "milo", "act": "facepalm"}]},
+  {"w": 207, "frame": "two", "on": ["poli", "gran", "ben"], "angle": 0, "fg": false, "cast": ["poli", "gran", "ben"], "do": [{"w": 207, "who": "poli", "act": "teleport", "to": [-1.1, 0.2], "face": "cam", "look": "cam", "expr": "sad"}, {"w": 207, "who": "gran", "act": "teleport", "to": [0, 0.4], "face": "cam", "look": "cam", "expr": "worried"}, {"w": 207, "who": "ben", "act": "teleport", "to": [1.05, 0.2], "face": "cam", "look": "cam", "expr": "sad"}, {"w": 211, "who": "poli", "act": "facepalm"}, {"w": 211, "who": "ben", "act": "shrug"}]},
+  {"w": 217, "frame": "two", "on": ["kai", "zoe", "milo"], "angle": 0, "fg": false, "set": "school", "set_args": {"board": "THE PLAN"}, "cast": ["kai", "zoe", "milo"], "do": [{"w": 217, "who": "kai", "act": "teleport", "to": [-1.0, 0.1], "face": "cam", "look": "zoe", "expr": "sly"}, {"w": 217, "who": "zoe", "act": "teleport", "to": [0, -0.5], "face": "cam", "look": "cam", "expr": "sly"}, {"w": 217, "who": "milo", "act": "teleport", "to": [1.0, 0.1], "face": "cam", "look": "zoe", "expr": "grin"}, {"w": 220, "who": "zoe", "act": "point", "side": "R"}]},
+  {"w": 224, "frame": "two", "on": ["gran", "tartaza"], "angle": 0, "fg": false, "set": "square", "set_args": {"notice": "NO PEEKING"}, "cast": ["gran"], "do": [{"w": 224, "who": "gran", "act": "teleport", "to": [-1.15, 0.3], "face": "cam", "look": "tartaza", "expr": "grin"}, {"w": 227, "who": "gran", "act": "cheer"}]},
+  {"w": 232, "frame": "insert", "on": "sirena", "angle": 12, "fg": false, "cast": [], "do": []},
+  {"w": 235, "frame": "two", "on": ["steve", "milo", "zoe", "ben"], "angle": 0, "fg": false, "cast": ["steve", "milo", "zoe", "ben"], "do": [{"w": 235, "who": "steve", "act": "teleport", "to": [-1.5, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 235, "who": "milo", "act": "teleport", "to": [-0.5, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 235, "who": "zoe", "act": "teleport", "to": [0.5, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 235, "who": "ben", "act": "teleport", "to": [1.5, 0.2], "face": "cam", "look": null, "expr": "closed"}]},
+  {"w": 241, "frame": "close", "on": "milo", "angle": 8, "fg": false, "lock": true, "cast": ["milo"], "do": [{"w": 241, "who": "milo", "act": "teleport", "to": [-0.5, 0.2], "face": "cam", "look": null, "expr": "closed"}, {"w": 242, "who": "milo", "expr": "peek"}]},
+  {"w": 245, "frame": "close", "on": "zoe", "angle": -8, "fg": false, "lock": true, "cast": ["zoe"], "do": [{"w": 245, "who": "zoe", "act": "teleport", "to": [-0.9, 0.9], "face": "cam", "look": null, "expr": "peek"}]},
+  {"w": 247, "frame": "full", "on": "mayor", "angle": 8, "fg": false, "cast": ["mayor"], "do": [{"w": 247, "who": "mayor", "act": "teleport", "to": [0.5, -13.4], "face": "cam", "look": "cam", "expr": "sly"}, {"w": 250, "who": "mayor", "act": "walk", "to": [0.5, -12.2]}]},
+  {"w": 259, "frame": "two", "on": ["mayor", "tartaza"], "angle": 0, "fg": false, "cast": ["mayor"], "do": [{"w": 259, "who": "mayor", "act": "teleport", "to": [-0.95, 0.2], "face": 40, "look": "cam", "expr": "grin"}, {"w": 260, "who": "mayor", "act": "point_fwd"}, {"w": 262, "who": "mayor", "expr": "joy"}]},
+  {"w": 264, "frame": "close", "on": "mayor", "angle": 0, "fg": false, "do": [{"w": 264, "who": "mayor", "face": "cam", "expr": "smile"}, {"w": 266, "who": "mayor", "expr": "shock", "look": "cam"}]},
+  {"w": 268, "frame": "two", "on": ["steve", "milo", "zoe", "rosa"], "angle": 0, "fg": false, "height": "low", "cast": ["steve", "milo", "zoe", "rosa", "leo", "kai", "ben"], "do": [{"w": 268, "who": "steve", "act": "teleport", "to": [-1.5, 0.1], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 268, "who": "milo", "act": "teleport", "to": [-0.5, 0.3], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 268, "who": "zoe", "act": "teleport", "to": [0.5, 0.3], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 268, "who": "rosa", "act": "teleport", "to": [1.5, 0.1], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 268, "who": "leo", "act": "teleport", "to": [-1.0, -1.3], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 268, "who": "kai", "act": "teleport", "to": [0, -1.4], "face": "cam", "look": "cam", "expr": "angry"}, {"w": 268, "who": "ben", "act": "teleport", "to": [1.0, -1.3], "face": "cam", "look": "cam", "expr": "angry"}]},
+  {"w": 275, "frame": "medium", "on": "mayor", "angle": -8, "fg": false, "cast": ["mayor"], "do": [{"w": 275, "who": "mayor", "expr": "shock", "look": "cam"}]},
+  {"w": 278, "frame": "face", "on": "mayor", "angle": 6, "fg": false, "lock": true, "do": []},
+  {"w": 282, "frame": "two", "on": ["milo", "mayor", "zoe"], "angle": 0, "fg": false, "lock": true, "cast": ["milo", "mayor", "zoe"], "do": [{"w": 282, "who": "mayor", "act": "teleport", "to": [0, 0.2], "face": "cam", "look": null, "expr": "shock"}, {"w": 282, "who": "milo", "act": "teleport", "to": [-1.05, 0.3], "face": "cam", "look": "mayor", "expr": "grin"}, {"w": 282, "who": "zoe", "act": "teleport", "to": [1.05, 0.3], "face": "cam", "look": "mayor", "expr": "grin"}]},
+  {"w": 289, "frame": "full", "on": "mayor", "angle": -10, "fg": false, "lock": true, "do": [{"w": 289, "who": "mayor", "wear": {"skin": "#a3a5a8", "shirt": "#93969a", "pants": "#85888c", "shoes": "#7b7e82", "sole": "#74777b", "hair": "#8b8e92", "statue": 1, "accent": "#74777b", "tophat": "#7b7e82", "mustache": "#b4b6b9"}}, {"w": 290, "who": "milo", "expr": "laugh", "look": "cam"}, {"w": 290, "who": "zoe", "expr": "laugh", "look": "cam"}]}
+ ],
+ "end_pad": 0.8
 }

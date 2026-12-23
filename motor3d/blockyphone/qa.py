@@ -41,7 +41,7 @@ def project_head(st, t, w=720, h=1280):
     pos, tgt, fov, roll, foc = st.camera(t, w, h)
     cam = Cam(pos, tgt, fov, roll, w, h)
     out = {}
-    for name in (st.shot_at(t).get('cast') or st.cast):
+    for name in st.shot_at(t)['cast']:
         p, *_ = st.actor(name, t, pos)
         L = st.look_at_time(name, t)                 # with wear changes: someone who shrank has a lower, smaller head
         hp = C.head_pos(L, p)
@@ -72,7 +72,7 @@ def run(project):
     ok(not off, 'cuts not on a word onset at %s' % ', '.join('%.2f' % c for c in off))
     ok(1.1 <= float(np.median(lens)) <= 1.7, 'median shot %.2f s (target ~1.25-1.6)' % float(np.median(lens)), hard=False)
     ok(lens.max() <= 3.0, 'a shot lasts %.1f s (keep under ~2.5 s; the camera must keep moving)' % lens.max(), hard=False)
-    ok(20 <= dur <= 40 or dur <= 12, 'length %.1f s (target 20-40 s; templates ~10 s)' % dur, hard=False)
+    ok(70 <= dur <= 115 or dur <= 12, 'length %.1f s (target 80-100 s)' % dur, hard=False)
     # framing: sample 4 times per beat
     st = dr.Story(plan)
     bad_frames = 0
@@ -84,9 +84,13 @@ def run(project):
                 t = b['t'] + (e - b['t']) * (k + 0.5) / 4
                 heads = project_head(st, t)
                 on = s['on'] if isinstance(s['on'], list) else [s['on'] or next(iter(st.cast))]
+                if b['frame'] == 'insert' and s.get('at'):
+                    on = []                            # a point of the set: nobody to check
                 if b['frame'] == 'ots':
                     on = on[1:]                        # over the shoulder: the near person is meant to be cut
                 for name in on:
+                    if name not in st.cast:
+                        continue                   # a thing: no head to check
                     if name not in heads:
                         bad_frames += 1
                         fails.append('%.2f s: %s is behind the camera' % (t, name))

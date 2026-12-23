@@ -19,9 +19,9 @@ MATS = {
     'sky': (0, 1, 0, 1), 'plastic': (0.55, 70, 0, 0), 'paint': (0.30, 40, 0, 0), 'matte': (0.04, 8, 0, 0),
     'grass': (0.02, 8, 1, 0), 'asphalt': (0.10, 24, 2, 0), 'concrete': (0.05, 12, 3, 0), 'brick': (0.04, 10, 4, 0),
     'siding': (0.14, 30, 5, 0), 'roof': (0.06, 12, 6, 0), 'wood': (0.05, 10, 7, 0), 'leaf': (0.06, 14, 8, 0),
-    'glass': (1.0, 180, 9, 0), 'eye': (0.9, 140, 0, 0), 'unlit': (0, 1, 0, 1), 'lamp': (0, 1, 0, 1),
+    'glass': (1.0, 180, 9, 0), 'eye': (0.05, 140, 0, 0), 'unlit': (0, 1, 0, 1), 'lamp': (0, 1, 0, 1),
     'metal': (0.7, 60, 0, 0), 'rock': (0.05, 10, 10, 0), 'screen': (0, 1, 0, 1), 'neon': (0, 1, 0, 1),
-    'skin': (0.35, 50, 0, 0), 'dust': (0.03, 8, 11, 0), 'tile': (0.35, 60, 12, 0), 'planks': (0.18, 30, 13, 0),
+    'skin': (0.12, 50, 0, 0), 'dust': (0.03, 8, 11, 0), 'tile': (0.35, 60, 12, 0), 'planks': (0.18, 30, 13, 0),
     'wall': (0.04, 8, 14, 0), 'carpet': (0.01, 4, 15, 0), 'glow': (0, 1, 0, 1),
 }
 MAT_ID = {k: i for i, k in enumerate(MATS)}
@@ -94,6 +94,80 @@ def _rbox(w, h, d, col, r, seg, cols, y0):
     mesh.shape = ('rbox', a, r, (0, a[1], 0) if y0 else (0, 0, 0))
     mesh.fsmooth = np.ones(len(mesh.f), bool)
     mesh.fsmooth[list(mesh.names.values())] = False
+    return mesh
+
+
+_RC = {}
+
+
+def rcyl(w, h, d, col, rc, rb, n=7, seg=3, top=1.0):
+    """Rounded block seen from above as a rounded square (corner radius rc) with bevelled top and bottom edges (rb): the
+    classic toy head, caps and hair. top < 1 narrows the upper end."""
+    key = (w, h, d, str(col), rc, rb, n, seg, top)
+    if key in _RC:
+        return _RC[key]
+    rc = min(rc, w / 2 * 0.98, d / 2 * 0.98)
+    rb = min(rb, rc * 0.95, h / 2 * 0.95)
+    cx, cz = w / 2 - rc, d / 2 - rc
+    out = []                                        # outline: (core point, direction), counter-clockwise from +z
+    for qx, qz, a0 in ((1, 1, 0.0), (1, -1, 90.0), (-1, -1, 180.0), (-1, 1, 270.0)):
+        for i in range(n + 1):
+            a = math.radians(a0 + 90.0 * i / n)
+            out.append((qx * cx, qz * cz, math.sin(a), math.cos(a)))
+    prof = [(-h / 2 + rb - rb * math.cos(math.pi / 2 * i / seg), rc - rb + rb * math.sin(math.pi / 2 * i / seg)) for i in range(seg + 1)]
+    prof += [(h / 2 - rb + rb * math.sin(math.pi / 2 * i / seg), rc - rb + rb * math.cos(math.pi / 2 * i / seg)) for i in range(seg + 1)]
+    verts, faces, names = [], [], {}
+    m = len(out)
+    for y, r in prof:
+        k = 1 - (1 - top) * (y + h / 2) / h
+        verts += [((x + r * dx) * k, y, (z + r * dz) * k) for x, z, dx, dz in out]
+    for j in range(len(prof) - 1):
+        for i in range(m):
+            i2 = (i + 1) % m
+            if j == seg and i == m - 1:
+                names['front'] = len(faces)
+            faces.append([j * m + i, j * m + i2, (j + 1) * m + i2, (j + 1) * m + i])
+    flat = len(faces)
+    faces += [list(range(m)), [(len(prof) - 1) * m + i for i in range(m)]]
+    fr = {'front': (np.array([0, 0, d / 2.0]), np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0]), cx, h / 2 - rb)}
+    mesh = Mesh(np.array(verts), faces, [col] * len(faces), names, fr)
+    mesh.shape = ('rcyl', np.array([w / 2, h / 2, d / 2]), rc, rb)
+    mesh.fsmooth = np.ones(len(mesh.f), bool)
+    mesh.fsmooth[flat:] = False
+    _RC[key] = mesh
+    return mesh
+
+
+_LK = {}
+
+
+def lock(w, l, t, bend, col, n=4):
+    """A lock of hair: root at the origin, grows along +y, curls toward +z by `bend` (radians), flat and pointed."""
+    key = (w, l, t, bend, str(col), n)
+    if key in _LK:
+        return _LK[key]
+    verts, faces = [], []
+    y = z = 0.0
+    for i in range(n):
+        s = i / n
+        a = bend * s
+        k = (1 - s) ** 0.75
+        ww, tt = w / 2 * k * (1.12 if i == 1 else 1.0), t / 2 * k
+        ny, nz = -math.sin(a), math.cos(a)          # thickness direction
+        verts += [(-ww, y - ny * tt * 0.4, z - nz * tt * 0.4), (ww, y - ny * tt * 0.4, z - nz * tt * 0.4),
+                  (ww * 0.55, y + ny * tt, z + nz * tt), (-ww * 0.55, y + ny * tt, z + nz * tt)]
+        y += math.cos(a + bend / n / 2) * l / n
+        z += math.sin(a + bend / n / 2) * l / n
+    verts.append((0.0, y, z))
+    faces.append([0, 1, 2, 3])
+    for i in range(n - 1):
+        for j in range(4):
+            faces.append([i * 4 + j, i * 4 + (j + 1) % 4, i * 4 + 4 + (j + 1) % 4, i * 4 + 4 + j])
+    for j in range(4):
+        faces.append([(n - 1) * 4 + j, (n - 1) * 4 + (j + 1) % 4, n * 4])
+    mesh = Mesh(np.array(verts), faces, [col] * len(faces))
+    mesh.shape = None
+    _LK[key] = mesh
     return mesh
 
 
@@ -365,7 +439,7 @@ class Deferred:
             c.drawPath(skia.Path.Polygon(pts, True), paint)
         self._clouds(fill, cam, clouds)
 
-        def draw(P, k):
+        def draw(P, k, with_decals=True):
             i = P['idx'][k]
             f = P['o'].mesh.f[i]
             if P['zmin'][k] < NEAR:
@@ -377,6 +451,10 @@ class Deferred:
                 scl = P['scl']
                 pts = [tuple(scl[j]) for j in f]
             fill(pts, P['row0'] + k)
+            if with_decals:
+                decals(P, k)
+
+        def decals(P, k):
             for dr, dpts in P['dmap'].get(k, ()):
                 if isinstance(dpts, skia.Path):
                     rid = P['drow0'] + dr
@@ -398,8 +476,15 @@ class Deferred:
         for ps in order:
             faces = [(d, j, k) for j, P in enumerate(ps) for k, d in enumerate(P['depth'].tolist())]
             faces.sort(key=lambda x: -x[0])
-            for d, j, k in faces:
-                draw(ps[j], k)
+            late = {}                               # heads: the face goes on after the whole head, round corners included
+            for q, (d, j, k) in enumerate(faces):
+                if getattr(ps[j]['o'], 'decals_last', False):
+                    late[j] = q
+            for q, (d, j, k) in enumerate(faces):
+                draw(ps[j], k, j not in late)
+                if late.get(j) == q:
+                    for kk in ps[j]['dmap']:
+                        decals(ps[j], kk)
             nf += len(faces)
         c.readPixels(self.info, self.buf, W * 4, 0, 0)
         b = self.buf
@@ -754,7 +839,7 @@ class Deferred:
                 gr = noise(pl[:, 0] * 1500 + pl[:, 2] * 1100 + 17, pl[:, 1] * 1500 + 5)
                 amp = 0.05 if Pp['o'].mat == 'matte' else 0.015
                 shp = getattr(Pp['o'].mesh, 'shape', None)
-                hh = float(shp[1][1]) if shp and shp[0] == 'rbox' else 0.3
+                hh = float(shp[1][1]) if shp and shp[0] in ('rbox', 'rcyl') else 0.3
                 grad = 0.9 + 0.1 * np.clip(pl[:, 1] / max(hh, 1e-3) * 0.5 + 0.5, 0, 1)   # lighter at the top
                 Af[idx] = Af[idx] * ((1 + amp * gr) * grad)[:, None]
             yb = getattr(Pp['o'], 'ybands', None)
@@ -777,6 +862,18 @@ class Deferred:
                 d = pl - np.clip(pl, -core, core)
                 ln = np.sqrt((d * d).sum(1, keepdims=True))
                 nl = np.where(ln > 1e-5, d / np.maximum(ln, 1e-6), Nf[ids] @ R)
+            elif sh[0] == 'rcyl':
+                a3, rc, rb = sh[1].astype(np.float32), sh[2], sh[3]
+                cx, cz, cy = a3[0] - rc, a3[2] - rc, a3[1] - rb
+                d = np.zeros_like(pl)
+                d[:, 0] = pl[:, 0] - np.clip(pl[:, 0], -cx, cx)
+                d[:, 2] = pl[:, 2] - np.clip(pl[:, 2], -cz, cz)
+                ln = np.sqrt((d * d).sum(1)) + 1e-6
+                inn = np.clip(ln - (rc - rb), 1e-5, None)
+                yy = pl[:, 1] - np.clip(pl[:, 1], -cy, cy)
+                nl = d / ln[:, None] * inn[:, None]
+                nl[:, 1] = yy
+                nl = nl / (np.sqrt((nl * nl).sum(1, keepdims=True)) + 1e-6)
             elif sh[0] == 'cyl':
                 d = pl.copy()
                 d[:, 1] = 0

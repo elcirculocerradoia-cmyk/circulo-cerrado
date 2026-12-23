@@ -8,7 +8,7 @@ Lee guion.json y deja:
     palabras.json       [{"w": "In", "t0": 0.12, "t1": 0.30, "beat": 0}, ...]
     tiempos.json        [{"beat": 0, "t0": 0.1, "t1": 3.2}, ...]
 
-Gemini TTS (voz joven y enérgica) lee todo de una vez (~200 palabras); whisper (faster-whisper, CPU)
+Gemini TTS (voz joven y enérgica) lee todo de una vez (~280 palabras); whisper (faster-whisper, CPU)
 escucha la voz y da el segundo de cada palabra; se casan con las del guion.
 Necesita GEMINI_API_KEY. Opcional: VOZ (Puck), ESTILO, MODELO_VOZ, VELOCIDAD (1.08), WHISPER (small).
 """
@@ -178,8 +178,8 @@ def main():
     with wave.open("assets/voz.wav") as w:
         duracion = w.getnframes() / w.getframerate()
     print(f"  voz lista: {duracion:.1f} s ({time.time() - t0:.0f} s)", flush=True)
-    if not (18 <= duracion <= 60):
-        morir(f"La voz dura {duracion:.0f} s y un short tiene que durar entre 18 y 60 s.")
+    if not (18 <= duracion <= 130):
+        morir(f"La voz dura {duracion:.0f} s y un short tiene que durar entre 18 y 130 s.")
     print("==> whisper escucha para poner tiempos a cada palabra", flush=True)
     oidas = escuchar(Path("assets/voz.wav"))
     palabras, tiempos = casar(beats, oidas, duracion)

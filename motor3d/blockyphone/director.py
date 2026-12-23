@@ -25,6 +25,8 @@ import numpy as np
 from . import characters as C
 from . import poses as Q
 from . import sets as S
+from . import things as TH
+from .mesh import Ry, Rz, T
 from .moods import MOODS
 from .props import held
 
@@ -50,7 +52,7 @@ MAX_SECONDS = 600.0           # longest video
 MAX_WORDS = 3000
 MAX_BRICKS = 40
 MAX_TEXT = 60                 # characters on a sign / held sign / neon
-MAX_LIST = dict(cast=12, shots=200, props=60, do=40)
+MAX_LIST = dict(cast=20, shots=200, props=60, do=40, things=60, objects=20)
 PROP_NUM = {'n': (0, 40), 'w': (0.1, 12), 'h': (0.1, 8), 'd': (0.1, 10), 's': (0.05, 4), 'size': (0.05, 2),
             'spread': (0, 4), 'seed': (0, 2 ** 31 - 1), 'yaw': (-7, 7), 'y': (-1, 6)}
 
@@ -71,7 +73,7 @@ def _limits(sb, words):
                 and _num(w.get('e'), 0, MAX_SECONDS) and prev - 1e-6 <= w['s'] <= w['e'] + 1e-6):
             return ['words.json word %d must be {"w": text, "s": start, "e": end} in seconds 0-600, in order' % i]
         prev = w['s']
-    for key, typ in (('cast', dict), ('shots', list), ('props', list)):
+    for key, typ in (('cast', dict), ('shots', list), ('props', list), ('things', list), ('objects', dict)):
         if key in sb and not isinstance(sb[key], typ):
             return ['storyboard "%s" must be a %s' % (key, 'list [...]' if typ is list else 'object {...}')]
         if len(sb.get(key, ())) > MAX_LIST[key]:
@@ -163,9 +165,10 @@ def validate(sb, words):
             if nm not in cast:
                 errs.append('shot %d: cast member %r is not in the cast' % (i, nm))
         on = sh.get('on')
+        tids = [th.get('id') for th in sb.get('things', []) if isinstance(th, dict)]
         for nm in (on if isinstance(on, list) else [on] if on is not None else []):
-            if nm not in cast:
-                errs.append('shot %d: "on" %r is not in the cast' % (i, nm))
+            if nm not in cast and nm not in tids:
+                errs.append('shot %d: "on" %r is not in the cast nor a thing id' % (i, nm))
         if sh.get('height', 'eye') not in HEIGHTS:
             errs.append('shot %d: unknown height %r (choose: %s)' % (i, sh.get('height'), ', '.join(HEIGHTS)))
         if 'mood' in sh and sh['mood'] not in MOODS:
@@ -190,6 +193,19 @@ def validate(sb, words):
                 s = d['say']
                 if not (isinstance(s, list) and len(s) == 2 and all(isinstance(v, int) and 0 <= v < nw for v in s)):
                     errs.append('%s: say needs [first_word, last_word] indices' % tag)
+    errs += _check_things(sb, nw)
+    for sh in [sb] + shots:
+        fl = (sh.get('set_args') or {}).get('floor')
+        if fl and fl not in S.FLOORS and not _hex(fl):
+            errs.append('set_args floor %r: use %s or "#rrggbb"' % (fl, ', '.join(S.FLOORS)))
+    cur = sb.get('set', 'street')
+    for i, sh in enumerate(shots):
+        cur = sh.get('set', cur)
+        for j, d in enumerate(sh.get('do', [])):
+            for k in ('to', 'from'):
+                if isinstance(d.get(k), str) and d[k] not in S.SPOTS.get(cur, {}):
+                    errs.append('shot %d do %d: unknown spot %r in set %s (choose: %s, or [x, z])'
+                                % (i, j, d[k], cur, ', '.join(S.SPOTS.get(cur, {}))))
     spots = S.SPOTS.get(sb.get('set', 'street'), {})
     for name, c in cast.items():
         a = c.get('at', 'center')
@@ -202,7 +218,75 @@ def validate(sb, words):
     return errs
 
 
+def _check_things(sb, nw):
+    errs = []
+    objects, cast = sb.get('objects', {}), sb.get('cast', {})
+    for name, spec in objects.items():
+        errs += TH.check_parts(name, spec)
+    ids = set()
+
+    def word(v):
+        return isinstance(v, int) and not isinstance(v, bool) and 0 <= v < nw
+
+    def point(v):
+        return isinstance(v, list) and len(v) in (2, 3) and all(_num(q, -100, 100) for q in v)
+    for i, th in enumerate(sb.get('things', [])):
+        tag = 'things %d' % i
+        if not isinstance(th, dict):
+            errs.append('%s: must be an object {...}' % tag)
+            continue
+        tid = th.get('id')
+        if not isinstance(tid, str) or not tid or tid in ids or tid in cast:
+            errs.append('%s: needs its own "id" (different from the others and from the cast)' % tag)
+        ids.add(str(tid))
+        if th.get('obj') not in objects and th.get('obj') not in TH.READY:
+            errs.append('%s: unknown obj %r (ready: %s; or define it in "objects")' % (tag, th.get('obj'), ', '.join(TH.names())))
+        for k in ('w', 'until'):
+            if k in th and not word(th[k]):
+                errs.append('%s: %s=%r is not a word index' % (tag, k, th[k]))
+        for k, lo, hi in (('s', 0.05, 12), ('yaw', -720, 720), ('spin', -1440, 1440), ('bob', 0, 1), ('swing', 0, 60)):
+            if k in th and not _num(th[k], lo, hi):
+                errs.append('%s: %s must be a number %s-%s' % (tag, k, lo, hi))
+        if 'set' in th and th['set'] not in S.SETS:
+            errs.append('%s: unknown set %r' % (tag, th['set']))
+        if 'at' in th and not point(th['at']):
+            errs.append('%s: at needs [x, y, z] in metres (y = height)' % tag)
+        if 'on' in th:
+            if th['on'] not in cast:
+                errs.append('%s: on=%r is not in the cast' % (tag, th['on']))
+            if th.get('part', 'hand') not in TH.PARTS:
+                errs.append('%s: part must be one of %s' % (tag, ', '.join(TH.PARTS)))
+        elif 'at' not in th and not th.get('keys'):
+            errs.append('%s: needs "at", "keys" or "on"' % tag)
+        keys = th.get('keys', [])
+        if not isinstance(keys, list) or len(keys) > 40:
+            errs.append('%s: keys must be a list of up to 40' % tag)
+            continue
+        last = -1
+        for k in keys:
+            if not isinstance(k, dict) or not word(k.get('w')) or k['w'] <= last or not point(k.get('at')) \
+                    or not _num(k.get('s', 1), 0.05, 12) or not _num(k.get('yaw', 0), -1440, 1440):
+                errs.append('%s: each key is {"w": word (in order), "at": [x, y, z], "s": scale, "yaw": degrees}' % tag)
+                break
+            last = k['w']
+    return errs
+
+
 # ---------------------------------------------------------------------------------------------------- plan
+def _things(sb, onset, shots):
+    out = []
+    for th in sb.get('things', []):
+        e = dict(th)
+        e['t0'] = onset[th['w']] if th.get('w') else 0.0
+        e['t1'] = onset[th['until']] if 'until' in th else None
+        cuts = [s['t0'] for s in shots]
+        e['pop_in'] = th.get('w', 0) > 0 and min(abs(e['t0'] - c) for c in cuts) > 0.05
+        e['pop_out'] = e['t1'] is not None and min(abs(e['t1'] - c) for c in cuts) > 0.05
+        e['keys'] = [dict(k, t=onset[k['w']]) for k in th.get('keys', [])]
+        out.append(e)
+    return out
+
+
 def build(project):
     sb = json.load(open(os.path.join(project, 'storyboard.json'), encoding='utf-8'))
     wd = json.load(open(os.path.join(project, 'words.json'), encoding='utf-8'))
@@ -231,7 +315,7 @@ def build(project):
     cur_set, cur_mood, cur_args = sb.get('set', 'street'), sb.get('mood', S.DEFAULT_MOOD.get(sb.get('set', 'street'), 'day')), sb.get('set_args', {})
     cur_cast = list(sb['cast'])
     for s in out_shots:
-        if s['cast']:
+        if s['cast'] is not None:              # [] = nobody (a thing alone)
             cur_cast = list(s['cast'])
         s['cast'] = cur_cast
         if s['set']:
@@ -251,7 +335,8 @@ def build(project):
     events.sort(key=lambda e: e['t'])
     caps = captions(words, dur) if sb.get('captions', True) else []
     plan = dict(fps=FPS, duration=round(dur, 3), words=words, shots=out_shots, cast=sb['cast'], events=events,
-                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True))
+                captions=caps, props=sb.get('props', []), objects=sb.get('objects', {}),
+                things=_things(sb, onset, out_shots), lowercase=sb.get('lowercase', True))
     json.dump(plan, open(os.path.join(project, 'plan.json'), 'w', encoding='utf-8'), indent=1)
     return plan
 
@@ -276,7 +361,7 @@ def _beats(sh, t0, t1, onset, si):
         if k == 0 or sh.get('lock'):
             beats.append(dict(t=round(c, 3), frame=fr, angle=ang))
         else:
-            f2 = TIGHTER[fr] if k % 2 == 1 else fr
+            f2 = TIGHTER[fr] if k % 2 == 1 and not (fr == 'insert' and sh.get('at')) else fr
             a2 = ang + (-22 if (k % 2 == 1) == (ang >= 0) else 18)
             beats.append(dict(t=round(c, 3), frame=f2, angle=a2))
     return beats
@@ -314,7 +399,123 @@ class Story:
         self.looks = {n: C.look_of(c.get('look', 'teen'), c.get('over')) for n, c in self.cast.items()}
         self.events = plan['events']
         self.shots = plan['shots']
+        self.objects = plan.get('objects', {})
+        self.things = {th['id']: th for th in plan.get('things', [])}
         self._timeline = {n: self._compile(n) for n in self.cast}
+
+    # -------------------------------------------------------------- things
+    def thing_parts(self, tid):
+        return TH.parts_of(self.things[tid]['obj'], self.objects)
+
+    def thing_on(self, th, t):
+        """Scale 0..1 of the appearance of a thing at t (0 = not there)."""
+        if t < th['t0'] - 1e-6 or (th['t1'] is not None and t >= th['t1']):
+            return 0.0
+        if th.get('set') and self.shot_at(t)['set'] != th['set']:
+            return 0.0
+        if th.get('on') and th['on'] not in self.shot_at(t)['cast']:
+            return 0.0
+        k = 1.0
+        if th['pop_in']:
+            k = max(0.03, Q.back_out((t - th['t0']) / 0.3))
+        if th['pop_out'] and th['t1'] - t < 0.18:
+            k = min(k, max(0.03, (th['t1'] - t) / 0.18))
+        return k
+
+    def thing_state(self, tid, t):
+        """(x, y, z, scale, yaw radians) of a thing that is not attached to anyone."""
+        th = self.things[tid]
+        s, yaw = th.get('s', 1.0), th.get('yaw', 0.0)
+        at = th.get('at', [0, 0, 0])
+        at = [at[0], 0.0, at[1]] if len(at) == 2 else at
+        ks = th['keys']
+        if ks:
+            def full(k):
+                a = k['at']
+                a = [a[0], 0.0, a[1]] if len(a) == 2 else a
+                return np.array(list(a) + [k.get('s', s), k.get('yaw', yaw)], float)
+            v = full(ks[0])
+            for a, b in zip(ks, ks[1:]):
+                if t >= b['t']:
+                    v = full(b)
+                elif t >= a['t']:
+                    u = 0.0 if b.get('cut') else Q.smooth((t - a['t']) / max(1e-6, b['t'] - a['t']))
+                    v = full(a) + (full(b) - full(a)) * u
+                    break
+            at, s, yaw = v[:3], v[3], v[4]
+        y = at[1] + th.get('bob', 0.0) * math.sin(2 * math.pi * 0.6 * t)
+        return float(at[0]), float(y), float(at[2]), float(s), math.radians(yaw + th.get('spin', 0.0) * t)
+
+    def thing_point(self, tid, t):
+        """Like thing_state, also for a thing that someone carries."""
+        th = self.things[tid]
+        if not th.get('on'):
+            return self.thing_state(tid, t)
+        p = self.actor(th['on'], t, None)[0]
+        a = th.get('at', [0, 0, 0])
+        M = C.anchor(self.look_at_time(th['on'], t), p, th.get('part', 'hand')) @ T(*(a if len(a) == 3 else [a[0], 0.0, a[1]]))
+        if th.get('part') == 'feet':               # under the feet, not at them
+            M = M @ T(0, -TH.extent(self.thing_parts(tid))[2] * th.get('s', 1.0), 0)
+        return float(M[0, 3]), float(M[1, 3]), float(M[2, 3]), th.get('s', 1.0), p['yaw']
+
+    def feet_lift(self, name, t):
+        """How high something under the feet (a skateboard, wheels) lifts a character."""
+        h = 0.0
+        for tid, th in self.things.items():
+            if th.get('on') == name and th.get('part') == 'feet':
+                k = self.thing_on(th, t)
+                if k:
+                    h = max(h, TH.extent(self.thing_parts(tid))[2] * th.get('s', 1.0) * min(1.0, k))
+        return h
+
+    def thing_objs(self, t, poses):
+        """Objs of every thing visible at t. poses: {name: pose} of the cast in the scene."""
+        out = []
+        for tid, th in self.things.items():
+            k = self.thing_on(th, t)
+            if not k:
+                continue
+            parts = self.thing_parts(tid)
+            if th.get('on'):
+                p = poses.get(th['on'])
+                if p is None:
+                    continue
+                part = th.get('part', 'hand')
+                s = th.get('s', 1.0) * k
+                M = C.anchor(self.look_at_time(th['on'], t), p, part)
+                if part == 'feet':
+                    M = M @ T(0, -TH.extent(parts)[2] * th.get('s', 1.0) * min(1.0, k), 0)
+                elif part == 'above':
+                    M = M @ T(0, 0.04 * math.sin(2 * math.pi * 0.8 * t), 0)
+                a = th.get('at', [0, 0, 0])
+                a = [a[0], 0.0, a[1]] if len(a) == 2 else a
+                M = M @ T(*a) @ Ry(math.radians(th.get('yaw', 0.0) + th.get('spin', 0.0) * t))
+            else:
+                x, y, z, s, yaw = self.thing_state(tid, t)
+                M = T(x, y, z) @ Ry(yaw)
+                s *= k
+                if th.get('swing'):              # hangs from its top: a bell that rings
+                    hi = TH.extent(parts)[2] * s
+                    M = M @ T(0, hi, 0) @ Rz(math.radians(th['swing']) * math.sin(2 * math.pi * 1.5 * t)) @ T(0, -hi, 0)
+            out += TH.build(parts, M, s, gid=th.get('on') or 'thing:' + tid)      # carried: sorted with the body
+        return out
+
+    def hgt(self, n, t):
+        """Height to frame: a character (with what lifts them) or the top of a thing."""
+        if n in self.things and n not in self.cast:
+            th = self.things[n]
+            if not th.get('on'):
+                _, y, _, s, _ = self.thing_state(n, t)
+                return max(0.2, y + TH.extent(self.thing_parts(n))[2] * s)
+            _, y, _, s, _ = self.thing_point(n, t)
+            return max(C.height(self.look_at_time(th['on'], t)) + self.raised(th['on'], t), y + TH.extent(self.thing_parts(n))[2] * s)
+        return C.height(self.look_at_time(n, t)) + self.raised(n, t)
+
+    def raised(self, n, t):
+        """How high above the ground a character is (flying, or standing on something)."""
+        if n not in self.cast:
+            return 0.0
+        return self.feet_lift(n, t) + float(self.look_at_time(n, t).get('lift', 0.0))
 
     # -------------------------------------------------------------- spots / sets
     def spot(self, v, setname):
@@ -388,7 +589,8 @@ class Story:
             if 'hold' in e:
                 holds.append((t, e['hold']))
             if 'wear' in e:
-                wears.append((t, {k: v for k, v in e['wear'].items() if k != 'bricks'}))
+                # a new place + lift in the same entry: already up there (or on the ground) when the shot starts
+                wears.append((t, {('_lift_now' if k == 'lift' and act == 'teleport' else k): v for k, v in e['wear'].items() if k != 'bricks'}))
                 if 'bricks' in e['wear']:
                     bricks.append((t, max(0, min(MAX_BRICKS, int(e['wear']['bricks'])))))
             if act == 'drop':
@@ -445,8 +647,19 @@ class Story:
                 break
             u = (t - tw) / 0.35
             for k, v in d.items():
-                old = L.get(k, 0.0 if isinstance(v, (int, float)) else None)
-                if isinstance(v, (int, float)) and isinstance(old, (int, float)) and u < 1:
+                if k == '_lift_now':
+                    L['lift'] = v
+                    continue
+                old = L.get(k, 1.0 if k in ('alpha', 'scale') else 0.0 if isinstance(v, (int, float)) else None)
+                if k == 'lift':                          # floats up slowly, falls fast
+                    m = Q.smooth((t - tw) / 1.1) if v > old else min(1.0, (max(0.0, t - tw) / 0.5) ** 2)
+                    L[k] = old + (v - old) * m
+                elif k == 'alpha':                         # fades slowly, without a bounce
+                    L[k] = old + (v - old) * Q.smooth((t - tw) / 0.9)
+                elif _hex(v) and _hex(old) and u < 2:    # colours change little by little
+                    a, b, m = _hex(old), _hex(v), Q.smooth(u / 2)
+                    L[k] = '#%02x%02x%02x' % tuple(min(255, int(round((p + (q - p) * m) / 8)) * 8) if m < 1 else q for p, q in zip(a, b))
+                elif isinstance(v, (int, float)) and isinstance(old, (int, float)) and u < 1:
                     L[k] = old + (v - old) * Q.back_out(u)
                 else:
                     L[k] = v
@@ -487,6 +700,12 @@ class Story:
         return out
 
     def pos(self, name, t):
+        if name in self.things and name not in self.cast:
+            th = self.things[name]
+            if not th.get('on'):
+                x, _, z, _, _ = self.thing_state(name, t)
+                return x, z, None
+            name = th['on']
         tl = self._timeline[name]
         x, z = tl['x'], tl['z']
         moving = None
@@ -517,9 +736,13 @@ class Story:
             return None
         if ref == 'cam':
             return None if cam_pos is None else tuple(cam_pos)
+        if isinstance(ref, str) and ref in self.things and not self.things[ref].get('on'):
+            x, y, z, s, _ = self.thing_state(ref, t)
+            _, lo, hi = TH.extent(self.thing_parts(ref))
+            return (x, y + (lo + hi) / 2 * s, z)
         if isinstance(ref, str) and ref in self.cast:
             x, z, _ = self.pos(ref, t)
-            return (x, C.height(self.look_at_time(ref, t)) * 0.88, z)      # with wear.scale: a shrunk head is lower
+            return (x, C.height(self.look_at_time(ref, t)) * 0.88 + self.raised(ref, t), z)      # with wear.scale: a shrunk head is lower
         if isinstance(ref, (list, tuple)):
             if len(ref) == 3:
                 return tuple(ref)
@@ -538,6 +761,7 @@ class Story:
         p = Q.pose(x=x, z=z)
         # body facing: walking direction, else the face target (eased turn)
         fref, ft = self._latest(tl['faces'], t)
+        statue = float(self.look_at_time(name, t).get('statue') or 0) > 0.5
         tgt = None if fref == 'cam' else self.target_point(fref, t, cam_pos, sh['set'])
         if fref == 'cam':
             want = 0.0                     # 'cam' = the audience side (+z), fixed, so shots from behind show the back
@@ -558,8 +782,32 @@ class Story:
             p['yaw'] = _angle_lerp(last_head[0], want, a)
         else:
             p['yaw'] = want
-        if mv:
+        lift = self.feet_lift(name, t)
+        if statue:                         # a stone figure: no breathing, no blinking, no gestures
+            p['lift'] += lift + float(self.look_at_time(name, t).get('lift', 0.0))
+            return p, self._latest(tl['exprs'], t)[0], 0.0, (0, 0), 0.0, None
+        if mv and lift:                    # on wheels: rolls, leaning, arms out for balance
+            w = Q.clamp01(mv['speed'] / 1.2)
+            wob = math.sin(2 * math.pi * 1.3 * t)
+            p['pitch'] += 0.1 * w
+            p['sway'] += 0.07 * wob * w
+            p['outL'] += (0.75 + 0.25 * wob) * w
+            p['outR'] += (0.75 - 0.25 * wob) * w
+            p['legL'] += 0.18 * w
+            p['legR'] -= 0.18 * w
+        elif mv:
             p = Q.walk(p, mv['dist'], mv['speed'], run=mv['run'])
+        p['lift'] += lift
+        air = float(self.look_at_time(name, t).get('lift', 0.0))
+        if air > 0.02:                      # in the air: arms and legs wave, the body tips slowly
+            w, sd = min(1.0, air / 0.5), sum(map(ord, name)) % 7
+            p['lift'] += air + 0.07 * w * math.sin(2 * math.pi * 0.5 * t + sd)
+            a, b = math.sin(2 * math.pi * 1.1 * t + sd), math.sin(2 * math.pi * 1.1 * t + sd + 1.7)
+            p['outL'] += w * (1.75 + 0.45 * a)
+            p['outR'] += w * (1.75 + 0.45 * b)
+            p['legL'] += w * 0.5 * b
+            p['legR'] -= w * 0.5 * a
+            p['sway'] += w * 0.16 * math.sin(2 * math.pi * 0.23 * t + sd)
         # gestures
         stop_t = -1
         for g, t0, dur, args in tl['gest']:
@@ -591,7 +839,8 @@ class Story:
         lp = self.target_point(lref, t, cam_pos, sh['set'])
         look_dir = (0, 0)
         if lp is not None:
-            p = Q.look_at(p, lp, amount=Q.smooth((t - lt) / 0.25), eye_h=C.height(self.look_at_time(name, t)) * 0.88)
+            p = Q.look_at(p, lp, amount=Q.smooth((t - lt) / 0.25), limit=(1.1, 0.8 if air > 0.5 else 0.5),
+                          eye_h=C.height(self.look_at_time(name, t)) * 0.88 + air)
             rel = math.atan2(lp[0] - x, lp[2] - z) - p['yaw'] - p['headYaw']
             rel = (rel + math.pi) % (2 * math.pi) - math.pi
             look_dir = (max(-1, min(1, rel * 2)), 0)
@@ -621,11 +870,11 @@ class Story:
             x = sum(q[0] for q in pts) / len(pts)
             z = sum(q[1] for q in pts) / len(pts)
             span = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts)
-            return x, z, max(C.height(self.look_at_time(n, t)) for n in on), span, on[0]
+            return x, z, max(self.hgt(n, t) for n in on), span, on[0]
         if on is None:
             on = next(iter(self.cast))
         x, z, _ = self.pos(on, t)
-        return x, z, C.height(self.look_at_time(on, t)), 0.0, on      # framed at the size they have (wear.scale)
+        return x, z, self.hgt(on, t), 0.0, on      # framed at the size they have (wear.scale)
 
     def beat_angle(self, sh, b, t_end):
         """The beat's angle, turned in 20-degree steps if another cast member stands between the lens and the subject."""
@@ -635,14 +884,14 @@ class Story:
             return cache[key]
         on = sh.get('on')
         subj = on if isinstance(on, list) else [on or next(iter(self.cast))]
-        others = [n for n in (sh.get('cast') or self.cast) if n not in subj]
+        others = [n for n in sh['cast'] if n not in subj]
         base = b['angle']
         walking = False
         if len(subj) == 1:
             x0, z0, _ = self.pos(subj[0], b['t'] + 0.01)
             x1, z1, _ = self.pos(subj[0], t_end)
             walking = math.hypot(x1 - x0, z1 - z0) > 0.3       # a walk: angle around the stage, not the walker
-        if len(subj) == 1 and not sh.get('world_angle') and not walking:
+        if len(subj) == 1 and subj[0] in self.cast and not sh.get('world_angle') and not walking:
             base += math.degrees(self.actor(subj[0], t_end, None)[0]['yaw'])     # relative to where they face
         best = base
         best_score = -1.0
@@ -693,10 +942,18 @@ class Story:
         if travel > 0.1:                 # a walk inside the beat: frame the whole path
             x, z = (x + xs) / 2, (z + zs) / 2
             span = max(span, travel)
+        ths = [n for n in (sh['on'] if isinstance(sh.get('on'), list) else []) if n in self.things and n not in self.cast]
         if fr == 'insert' and sh.get('at'):
             a = sh['at']
             tgt = np.array([a[0], a[1] if len(a) == 3 else 0.6, a[-1]], float)
             vis = FRAMES['insert'][0]
+        elif who in self.things and who not in self.cast and not isinstance(sh.get('on'), list):
+            # a thing alone: fill the frame with it, wherever it is (also in the air)
+            wd, lo, hi = TH.extent(self.thing_parts(who))
+            tx, ty, tz, s, _ = self.thing_point(who, t)        # the camera follows it
+            k = {'insert': 1.7, 'face': 1.7, 'close': 2.2, 'medium': 3.0, 'full': 4.0, 'wide': 6.0}.get(fr, 3.0)
+            vis = max(0.6, k * max((hi - lo) * s, wd * s * h / float(w) * 0.8))
+            x, z, tgt = tx, tz, np.array([tx, ty + (lo + hi) / 2 * s - 0.06 * vis, tz], float)
         else:
             vis, head_frac = FRAMES[fr]
             ang = self.beat_angle(sh, b, t_end)
@@ -709,21 +966,38 @@ class Story:
                 pts += [np.array(self.pos(n, b['t'] + 0.15)[:2]) for n in names]
             if travel > 0.1:
                 pts += [np.array([xs, zs])]
+            ups = [self.raised(n, t_end) for n in names] + [self.raised(n, b['t'] + 0.15) for n in names]
+            base = min(ups)                          # the lowest feet of the group: 0 on the ground
             if len(pts) > 1:
                 prj = [float(q @ right) for q in pts]
                 sspan = max(prj) - min(prj)
                 c0 = (max(prj) + min(prj)) / 2 - float(np.array([x, z]) @ right)
                 x, z = x + right[0] * c0, z + right[1] * c0          # centre the group on screen
                 aspect = w / float(h)
-                vis = max(vis, (sspan + 1.0) / aspect)
+                vis = max(vis, (sspan + 1.25) / aspect)
                 if fr == 'two':
-                    head_frac = 0.3
+                    head_frac = max(0.3, 0.62 - 0.887 * hgt / vis)      # a wide group: feet just above the captions
+                if ths:                      # with a thing: everything from the lowest to the highest point fits
+                    top = max(self.hgt(n, t_end) for n in names)
+                    top -= base
+                    low = min([0.45] + [self.thing_state(n, t_end)[1] for n in ths if not self.things[n].get('on')])
+                    vis = max(vis, (top - low) / 0.72)
+                    head_frac, hgt = max(0.14, 0.62 - top / vis), top / 0.887
+            hgt = max(hgt, max(ups) + 1.2) - base
+            if max(ups) - base > 0.4:                # someone goes up or down: keep the whole path in frame
+                near = 1 - PUSH * min(2.5, t_end - b['t'])         # room for the push-in
+                vis = max(vis, hgt / 0.72) / near
+                head_frac = 0.5 - 0.36 * near if head_frac is None or len(names) == 1 else head_frac
+            if len(names) == 1 and who in self.cast and 'tophat' in (self.looks[who].get('acc') or ()):     # room for a tall hat
+                vis *= 1.12
+                head_frac = head_frac + 0.07 if head_frac is not None else None
+                hgt += 0.3 if head_frac is None else 0.0
             head_y = hgt * 0.887
             if head_frac is None:
                 cy = min(hgt * 0.5 + 0.1, vis * 0.5) if fr != 'wide' else hgt * 0.6
             else:
                 cy = head_y - (0.5 - head_frac) * vis
-            tgt = np.array([x, cy, z], float)
+            tgt = np.array([x, cy + base, z], float)
         fov = sh['fov']
         dist = (vis / 2) / math.tan(math.radians(fov) / 2) * sh.get('dist', 1.0) + 0.15
         dist *= (1 - PUSH * u)
@@ -750,6 +1024,16 @@ class Story:
             pos[1] = min(pos[1], bnd[4])
         roll = math.radians(1.0 * math.sin(1.3 * t))
         return pos, tgt, fov, roll, (x, 0.0, z)
+
+
+def _hex(v):
+    """(r, g, b) of a "#rrggbb" text, else None."""
+    if isinstance(v, str) and len(v) == 7 and v[0] == '#':
+        try:
+            return tuple(int(v[i:i + 2], 16) for i in (1, 3, 5))
+        except ValueError:
+            return None
+    return None
 
 
 def _travel(u):
