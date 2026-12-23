@@ -13,14 +13,14 @@ Reglas del canal (mandan sobre la referencia):
 - El vídeo tiene que entenderse sin sonido: la regla se ve en el primer plano, con su efecto sobre alguien.
 - Cambia de sitio (`set`) cuando la historia cambia de sitio: al menos 3 distintos. Coloca con `teleport` a TODOS los que
   salen en la primera palabra del plano en cada sitio nuevo.
-- **Pueblo vivo:** cuando la regla afecta a todos, que salgan 3 a 6 vecinos a la vez (`max`, `kai`, `ben`, `rosa`,
+- **Pueblo vivo:** cuando la regla afecta a todos, que salgan 3 a 6 vecinos a la vez (`max`, `kai`, `rosa`,
   `leo`, `steve`, `cartero`, `gran`, `nene`, `poli`), cada uno haciendo algo distinto. Caras exageradas: `scream` y `laugh` en los momentos fuertes.
 - **La regla a lo grande:** usa `"set_args": {"floor": "lava"}` o `"wear": {"lift": 2.5}` (volar) si la historia lo pide.
 - Un plano por frase o por idea (45 a 60 planos para minuto y medio). Nunca más de dos planos seguidos con el mismo encuadre y la misma persona.
   Mezcla `two`, `close`, `full`, `insert` (objetos) y algún `wide`. Lo importante (reloj, foto, llave) lleva su `insert`.
 - Los personajes hacen algo: andan, corren, entran, señalan, se giran para mirarse. Nadie se queda de pie sin hacer nada.
   La cara cambia con lo que pasa. Quien habla en la historia usa `say`.
-- El reparto usa como `look` el mismo nombre del personaje: "milo": {"look": "milo"}, "zoe": {"look": "zoe"}, etc. No les cambies la ropa,
+- El reparto usa como `look` el mismo nombre del personaje: "milo": {"look": "milo"}, "zoe": {"look": "zoe"}, etc. No les cambies la ropa ni vistas a nadie como a Milo (su traje es solo suyo),
   salvo que la historia lo pida.
 - Comprueba que lo que se descubre al final NO se ve antes sin querer (y que la pista sí se ve).
 - Siempre de día: `mood` solo "day" o "golden". Nunca "night".

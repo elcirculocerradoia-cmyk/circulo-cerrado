@@ -63,8 +63,9 @@ frases ni sus personajes. Elige la que mejor le vaya a la idea (por defecto la A
 ## El reparto
 
 Todos tienen cuerpo cuadrado de bloques y ropa con detalle. Nunca se nombra ninguna marca ni juego.
-- `milo` (protagonista y narrador: pelo naranja, sudadera verde), `zoe` (coleta morada, chaqueta amarilla; amiga o, en la fórmula A, la nueva).
+- `milo` (protagonista y narrador: pelo naranja y el traje más llamativo de todos: negro con
+  llamas; nadie más viste así), `zoe` (coleta morada, chaqueta amarilla; amiga o, en la fórmula A, la nueva).
 - **La pandilla:** `max` (sudadera roja, pelo alborotado, muy asustadizo), `kai` (chaqueta gris con botones, tupé negro, chulito),
-  `ben` (gorro y sudadera azul con estrellas, serio), `rosa` (sudadera rosa con corazón, pelo largo), `leo` (camiseta naranja con rayo,
+  `rosa` (sudadera rosa con corazón, pelo largo), `leo` (camiseta naranja con rayo,
   bromista), `steve` (camiseta azul con estrella).
 - **Mayores y otros:** `mayor` (alcalde, chistera), `gran` (abuela), `poli` (policía), `cartero`, `nene` (crío).

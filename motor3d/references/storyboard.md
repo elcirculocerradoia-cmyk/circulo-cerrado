@@ -159,11 +159,10 @@ Reparto de «In this town» (cuerpo cuadrado; úsalos tal cual, con su nombre):
 
 | look | cómo es |
 |---|---|
-| `milo` | pelo naranja, sudadera verde con cordones, vaqueros, zapatillas rojas |
+| `milo` | protagonista: pelo naranja, sudadera y pantalón negros con llamas, zapatillas amarillas (nadie más viste así) |
 | `zoe` | coleta morada, chaqueta amarilla de mangas claras con rayas |
 | `max` | pelo castaño alborotado, sudadera roja, pantalón blanco |
 | `kai` | tupé negro, chaqueta gris con botones, mangas y pantalón a rayas |
-| `ben` | gorro azul con una B, sudadera azul con estrellas y BEN |
 | `steve` | pelo de punta castaño, camiseta azul con estrella, cinturón |
 | `rosa` | pelo largo oscuro, sudadera rosa con corazón |
 | `leo` | pelo corto oscuro, camiseta naranja con rayo, cinturón blanco |

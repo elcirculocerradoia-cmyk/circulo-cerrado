@@ -44,14 +44,14 @@ LOOKS = {
                   hair_style='none', sleeve=1.6, top='suit', accent='#7fe0d0', face='alien', acc=['antennae'],
                   antennae='#7fc85a', glow='#a0ffe0'),
     # ---- reparto de «In this town» (siempre iguales en todos los planos y shorts) ----
-    'milo': dict(skin='#f0cba6', shirt='#35b24a', pants='#2d4a8a', shoes='#e0382c', sole='#ffffff', hair='#f0821e',
-                 hair_style='swept', sleeve=1.42, top='hoodie', accent='#ffe05a', face='classic'),
+    # Milo es el protagonista: su traje es solo suyo (se elige más abajo, en TRAJE_MILO)
+    'milo': dict(skin='#f0cba6', hair='#f0821e', hair_style='swept', sleeve=1.42, face='classic'),
     'zoe': dict(skin='#c98f63', shirt='#ffc928', pants='#34344a', shoes='#ffffff', sole='#9b4dff', hair='#9b4dff', tie='#ffffff',
                 hair_style='ponytail', sleeve=1.42, top='jacket', inner='#ffffff', sleeves='#fff4d8', arm_stripes='#ffc928', face='classic'),
     'mayor': dict(skin='#f0c8a8', shirt='#2b3564', pants='#232a4a', shoes='#15151a', sole='#3a3a42', hair='#f2f2f2',
                   hair_style='sides', sleeve=1.42, top='formal', accent='#d8322b', face='classic', mustache='#fafafa',
                   mustache_big=True, acc=['tophat'], tophat='#1b1b27', scale=1.06),
-    'gran': dict(skin='#e8b890', shirt='#f08cae', pants='#7a5a9a', shoes='#f4e4ea', sole='#c85a86', hair='#dcdce6',
+    'gran': dict(skin='#e8b890', shirt='#f08cae', pants='#5c6b7a', shoes='#f4e4ea', sole='#c85a86', hair='#dcdce6',
                  hair_style='bob', sleeve=1.42, top='cardigan', inner='#fff4f4', face='classic', acc=['glasses'],
                  glasses='#3a3a44', scale=0.95),
     'poli': dict(skin='#a86f4a', shirt='#2f6fd0', pants='#1f3556', shoes='#15151a', sole='#3a3a42', hair='#161210',
@@ -64,9 +64,7 @@ LOOKS = {
                 sleeve=1.42, top='hoodie', accent='#1c1a20', face='classic'),
     'kai': dict(skin='#e8b48c', shirt='#8f9094', pants='#1d1d24', shoes='#2a2a30', sole='#d8d2c4', hair='#2b2832', hair_style='quiff', leg_stripes='#cfc6b4',
                 sleeve=1.42, top='varsity', sleeves='#e9e4d8', arm_stripes='#f2a21e', band='#33343c', accent='#f4f2ea', face='classic'),
-    'ben': dict(skin='#f2c4ac', shirt='#2f5ae8', pants='#2f5ae8', shoes='#2444b4', sole='#ffffff', hair=None, hair_style='none',
-                sleeve=0.95, top='hoodie', print='BEN', accent='#f4c03e', dots='#ffffff', face='classic', acc=['beanie'], beanie='#2f5ae8', beanie_text='B'),
-    'rosa': dict(skin='#f2c697', shirt='#ff5f9e', pants='#3a2a4a', shoes='#ffffff', sole='#ff5f9e', hair='#2a1a1c', hair_style='long',
+    'rosa': dict(skin='#f2c697', shirt='#ff5f9e', pants='#2b3350', shoes='#ffffff', sole='#ff5f9e', hair='#2a1a1c', hair_style='long',
                  sleeve=1.42, top='hoodie', accent='#ffffff', graphic='heart', face='classic', scale=0.96),
     'leo': dict(skin='#8a5636', shirt='#ff8a1e', pants='#1f2430', shoes='#ffffff', sole='#ff8a1e', hair='#3a261e', hair_style='short',
                 sleeve=0.92, top='tee', accent='#ffffff', graphic='bolt', belt='#ffffff', face='classic'),
@@ -75,6 +73,17 @@ LOOKS = {
     'nene': dict(skin='#f5d0b0', shirt='#e5453a', pants='#3f7fd0', shoes='#ffffff', sole='#e5453a', hair='#ffd84a',
                  hair_style='spiky', sleeve=0.92, top='tee', stripes='#ffffff', face='cute', scale=0.78),
 }
+
+TRAJES_MILO = {
+    1: dict(shirt='#17171f', pants='#17171f', shoes='#ffb300', sole='#e8261c', laces='#e8261c', top='hoodie', accent='#ffd21e', band='#ffd21e',
+            flames=['#e8261c', '#ff7a14', '#ffe02e']),                                       # negro con llamas
+    2: dict(shirt='#fbfaf4', pants='#fbfaf4', shoes='#ffc21a', sole='#ffffff', laces='#ffffff', top='varsity', accent='#ffc21a', band='#ffc21a',
+            arm_stripes='#ffc21a', leg_stripes='#ffc21a', chain='#ffc21a', acc=['crown']),   # blanco y dorado con corona
+    3: dict(shirt='#10c8c0', pants='#ffffff', shoes='#ff3d8b', sole='#ffe02e', laces='#ffffff', top='varsity', accent='#ffffff', band='#5a2be0',
+            graphic='bolt', rainbow=['#ff3340', '#ff9a1e', '#ffe52e', '#35d24a', '#2b8cff', '#8a3cf0']),      # arcoíris con rayo
+}
+TRAJE_MILO = 1
+LOOKS['milo'].update(TRAJES_MILO[TRAJE_MILO])
 
 
 def look_of(name_or_dict, over=None):
@@ -104,6 +113,20 @@ def darker(c, k):
 
 def rect(x0, y0, x1, y1):
     return np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], float)
+
+
+def flames(w, h0, tall, cols, n=4, seed=0):
+    """Fire licking up from height h0 on a face of width w: one layer of tongues per colour, each lower than the last."""
+    out = []
+    for k, col in enumerate(cols):
+        hs = [(1.0, 0.62, 0.86, 0.5, 0.95, 0.7)[(i + seed + k) % 6] * tall * (1.0, 0.66, 0.36)[k] for i in range(n)]
+        d = w / n
+        pts = [(w / 2, h0), (-w / 2, h0)]
+        for i, h in enumerate(hs):                               # each tongue: a fat belly and a tip that leans
+            x = -w / 2 + i * d
+            pts += [(x + 0.02 * d, h0 + 0.3 * h), (x + 0.16 * d, h0 + 0.62 * h), (x + 0.62 * d, h0 + h), (x + 0.6 * d, h0 + 0.68 * h), (x + 0.86 * d, h0 + 0.42 * h), (x + 0.98 * d, h0 + 0.2 * h)]
+        out.append((np.array(pts), rgb(col), True, 'matte'))
+    return out
 
 
 def dims(L):
@@ -138,7 +161,7 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
     front, tb = [], []
 
     def ring(y, h, col, grow=0.05, **k):              # a band around the torso (hem, belt)
-        return add(rbox((2 + grow) * u, h * u, (1 + grow) * u, col, r=0.05 * u, seg=1), upper @ T(0, y * u, 0), bias=-0.02, **k)
+        return add(rbox((2 + grow) * u, h * u, (1 + grow) * u, col, r=0.05 * u, seg=1), upper @ T(0, y * u, 0), bias=-0.07, **k)
 
     def line(pts, w=0.03, col=None):
         return (faces.thick([(x * u, y * u) for x, y in pts], w * u), col or dk2, True, 'matte')
@@ -147,7 +170,7 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
              line([(0.92, 0.6), (0.72, 0.45)], 0.025, dk)]
     if top == 'hoodie':
         front += folds
-        if not L.get('print') and not L.get('graphic'):          # kangaroo pocket with its seams
+        if not L.get('print') and not L.get('graphic') and not L.get('flames'):          # kangaroo pocket with its seams
             pk = [(-0.4, -0.12), (0.4, -0.12), (0.66, -0.5), (0.62, -0.78), (-0.62, -0.78), (-0.66, -0.5)]
             front += [(np.array(pk) * u, darker(shirt, 0.9), True, 'matte'), line(pk[:3], 0.035), line(pk[3:] + pk[:1], 0.035)]
         for sx in (-1, 1):                                       # cords with their tips
@@ -226,8 +249,20 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
             front.append((star_pts(0, cy, (0.34 if g == 'emblem' else 0.46) * u), ac, True, 'matte'))
     if L.get('print'):
         txt = str(L['print'])
-        front.append(({'text': txt, 'size': min(0.4, 1.9 / max(3, len(txt))) * u, 'x': 0.0, 'y': (-0.3 if top == 'hoodie' else 0.12) * u}, ac, True, 'matte'))
-    o = add(torso, upper @ T(0, u, 0), decals={'front': front}, ybands=tb or None)
+        front.append(({'text': txt, 'size': L.get('print_size', min(0.4, 1.9 / max(3, len(txt)))) * u, 'x': 0.0, 'y': (-0.3 if top == 'hoodie' else 0.12) * u}, ac, True, 'matte'))
+    fl, rb_ = L.get('flames'), L.get('rainbow')
+    sides = {'front': front}
+    if fl:                                                       # fire all around the hem
+        front[:0] = flames(1.86 * u, -0.86 * u, 1.05 * u, fl, 5)
+        sides.update(back=flames(1.86 * u, -0.86 * u, 1.05 * u, fl, 5, 2), left=flames(0.86 * u, -0.86 * u, 0.85 * u, fl, 2), right=flames(0.86 * u, -0.86 * u, 0.85 * u, fl, 2, 1))
+        tb = [(-u, -0.85 * u, lin(fl[-1]))]
+    if rb_:                                                      # colour bands across the chest and the back
+        tb = [((0.62 - 0.17 * (i + 1)) * u, (0.62 - 0.17 * i) * u, lin(q)) for i, q in enumerate(rb_)]
+    o = add(torso, upper @ T(0, u, 0), decals=sides, ybands=tb or None)
+    if L.get('chain'):                                           # gold chain with a medal
+        gold = rgb(L['chain'])
+        front += [line([(-0.5, 0.96), (-0.3, 0.55), (0, 0.34), (0.3, 0.55), (0.5, 0.96)], 0.08, gold), (faces.ellipse(0, 0.2 * u, 0.22 * u, 0.22 * u, 20), darker(gold, 0.8), True, 'matte'),
+                  (faces.ellipse(0, 0.215 * u, 0.18 * u, 0.18 * u, 20), gold, True, 'matte'), (faces.ellipse(0, 0.215 * u, 0.09 * u, 0.09 * u, 16), rgb('#e5263a'), True, 'matte')]
     if L.get('belt'):
         bl = ring(0.1, 0.19, L['belt'])
         bl.decals = {'front': [(rect(-0.17 * u, -0.1 * u, 0.17 * u, 0.1 * u), (232, 184, 48), True, 'matte'), (rect(-0.09 * u, -0.05 * u, 0.09 * u, 0.05 * u), (150, 108, 20), True, 'matte')]}
@@ -291,7 +326,10 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
         hl = 2 * u - ln + 0.12 * u                      # the hand starts inside the cuff
         add(rbox(0.94 * u, hl, 0.94 * u, L['skin'], r=0.12 * u, seg=2), am @ T(0, -1.5 * u + hl / 2, 0), mat='skin')
         bands = [(ln / 2 - y0 * u - 0.17 * u, ln / 2 - y0 * u, lin(L['arm_stripes'])) for y0 in (0.62, 0.9)] if L.get('arm_stripes') else None
-        add(rbox(1.0 * u, ln, 1.0 * u, sc, r=0.1 * u, seg=2), am @ T(0, 0.5 * u - ln / 2, 0), ybands=bands, bias=-0.01)
+        if rb_:
+            bands = [(ln / 2 - (0.4 + 0.17 * (i + 1)) * u, ln / 2 - (0.4 + 0.17 * i) * u, lin(q)) for i, q in enumerate(rb_)]
+        sdc = {q: flames(0.88 * u, -ln / 2 + 0.16 * u, 0.85 * u, fl, 3, i) for i, q in enumerate(('front', 'back', 'left', 'right'))} if fl else {}
+        add(rbox(1.0 * u, ln, 1.0 * u, sc, r=0.1 * u, seg=2), am @ T(0, 0.5 * u - ln / 2, 0), ybands=bands, bias=-0.01, decals=sdc)
         ch = 0.2 * u
         add(rbox(1.07 * u, ch, 1.07 * u, L.get('band') or darker(sc, 0.86), r=0.06 * u, seg=1), am @ T(0, 0.5 * u - ln + ch / 2, 0), bias=-0.02)
         if s == -1:
@@ -305,11 +343,12 @@ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=
               (faces.thick([(-0.3 * u, -0.02 * u), (0.05 * u, -0.1 * u)], 0.03 * u), dp, True, 'matte'),
               (faces.thick([(0.32 * u, -0.3 * u), (0.0, -0.36 * u)], 0.03 * u), dp, True, 'matte')]
         lb = [(y0 * u, y0 * u + 0.24 * u, lin(L['leg_stripes'])) for y0 in (-0.3, 0.2)] if L.get('leg_stripes') else None
-        add(rbox(0.98 * u, 1.9 * u, 0.96 * u, pants, r=0.09 * u, seg=2), lm @ T(0, -0.95 * u, 0), contact=0.35, ybands=lb, decals={'front': ld if not lb else []})
+        add(rbox(0.98 * u, 1.9 * u, 0.96 * u, pants, r=0.09 * u, seg=2), lm @ T(0, -0.95 * u, 0), contact=0.35, ybands=lb,
+            decals={q: flames(0.86 * u, -0.72 * u, 0.75 * u, fl, 3, i + (s > 0)) for i, q in enumerate(('front', 'back', 'left', 'right'))} if fl else {'front': ld if not lb else []})
         add(rbox(1.02 * u, 0.12 * u, 1.0 * u, dp, r=0.05 * u, seg=1), lm @ T(0, -1.6 * u, 0), bias=-0.01)
         lace = rgb(L.get('laces', L['sole']))
         sd = [(faces.thick([(-0.26 * u, y * u), (0.26 * u, y * u)], 0.045 * u), lace, True, 'matte') for y in (0.02, 0.12)]
-        add(rbox(1.03 * u, 0.42 * u, 1.14 * u, shoe, r=0.1 * u, seg=2), lm @ T(0, -1.79 * u, 0.05 * u), contact=0.35, bias=-0.015,
+        add(rbox(1.03 * u, 0.42 * u, 1.14 * u, shoe, r=0.1 * u, seg=2), lm @ T(0, -1.79 * u, 0.05 * u), contact=0.35, bias=-0.07,
             ybands=[(-0.3 * u, -0.08 * u, sole)], decals={'front': sd})
     # ---------------------------------------------------------------- back accessories
     for slot, dy in (L.get('_bricks') or []):
@@ -411,8 +450,10 @@ def _hair(add, L, hm, u, hw, hh, hd):
     for i, (x, y, z, turn, lean, ln, w, curl) in enumerate(locks):
         if hat and (y > 0.5 and not (z > 0.55)):
             continue
+        if z > 0.55 and abs(x) < 0.45 and 'beanie' in L.get('acc', []):      # under a beanie only the side locks show: the eyes stay clear
+            continue
         if hat:
-            y -= 0.1 if z > 0.55 else 0.0
+            y -= (0.34 if 'beanie' in L.get('acc', []) else 0.1) if z > 0.55 else 0.0
             ln *= 0.6 if z > 0.55 else 1.0
         col = darker(hc, (1.0, 0.88, 0.95, 0.82)[i % 4]) if i % 4 else rgb(hc)
         add(lock(w * 1.3 * u, ln * u, 0.34 * u, curl, col), hm @ T(x * u, y * u, z * u) @ Ry(turn) @ Rx(lean), bias=-0.05 if z > 0.55 else -0.02)
@@ -438,6 +479,14 @@ def _headwear(add, L, hm, u, hw, hh, hd, acc):
         add(rcyl(hw + 0.6 * u, 0.09 * u, hd + 0.6 * u, cc, rc=0.9 * u, rb=0.04 * u, n=8), hm @ T(0, hh / 2 + 0.02 * u, 0), bias=-0.03)
         add(rcyl(hw * 0.86, 0.95 * u, hd * 0.86, cc, rc=0.5 * u, rb=0.06 * u, n=8), hm @ T(0, hh / 2 + 0.52 * u, 0), bias=-0.03)
         add(rcyl(hw * 0.89, 0.18 * u, hd * 0.89, '#c0392b', rc=0.51 * u, rb=0.03 * u, n=8), hm @ T(0, hh / 2 + 0.16 * u, 0), bias=-0.04)
+    if 'crown' in acc:                           # sits on the hair, a little tilted
+        cc = L.get('crown', '#ffc81e')
+        cm = hm @ T(0.06 * u, hh / 2 + 0.34 * u, 0.05 * u) @ Rz(-0.1)
+        add(rcyl(1.06 * u, 0.26 * u, 1.0 * u, cc, rc=0.42 * u, rb=0.04 * u, n=8), cm, mat='matte', bias=-0.06).decals = {
+            'front': [(faces.ellipse(0, 0, 0.09 * u, 0.09 * u, 16), rgb(L.get('gem', '#e5263a')), True, 'matte')]}
+        for i, (x, z) in enumerate(((-0.42, 0.34), (0, 0.44), (0.42, 0.34), (0.42, -0.3), (0, -0.42), (-0.42, -0.3))):
+            add(rbox(0.24 * u, 0.24 * u, 0.09 * u, cc, r=0.02 * u, seg=1), cm @ T(x * u, 0.15 * u, z * u) @ Rz(0.785), mat='matte', bias=-0.055 if z > 0 else -0.045)
+            add(sphere(0.06 * u, cc, nu=8, nv=5), cm @ T(x * u, 0.36 * u, z * u), mat='matte', bias=-0.06 if z > 0 else -0.045)
     if 'beanie' in acc:
         cc = L.get('beanie', '#3a5a7a')
         add(rcyl(hw + 0.12 * u, 0.72 * u, hd + 0.12 * u, cc, rc=0.62 * u, rb=0.52 * u, n=8, seg=5), hm @ T(0, hh / 2 + 0.2 * u, 0), bias=-0.03)
