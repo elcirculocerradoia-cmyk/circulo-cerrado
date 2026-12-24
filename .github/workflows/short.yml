@@ -8,10 +8,10 @@
 name: Short del día
 
 on:
-  schedule:
-    # 9:45 Madrid = 7:45 UTC en verano y 8:45 UTC en invierno: el primer paso deja pasar solo la que cae a las 9:45.
-    - cron: "45 7 * * *"
-    - cron: "45 8 * * *"
+  # Subida diaria DETENIDA el 24/12/2026 a petición del dueño. Para reactivarla, volver a poner:
+  #   schedule:
+  #     - cron: "45 7 * * *"
+  #     - cron: "45 8 * * *"
   workflow_dispatch:
     inputs:
       idea:
